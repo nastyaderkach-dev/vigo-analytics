@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VIGO dashboard v2 · Methodology</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<style>
+body{margin:0;background:#f6f7f9;color:#14161a;font-family:Montserrat,system-ui,Arial,sans-serif;font-size:14px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:#4a505c;font-size:12.5px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e3e6eb;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-size:11.5px;color:#4a505c;padding:7px 8px;border-bottom:1px solid #e3e6eb;vertical-align:bottom}
+td{padding:8px;border-bottom:1px solid #eef0f3;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.g{background:#e6f4ec;color:#16834f}.a{background:#fdf1dc;color:#a86400}
+code{font-size:12.5px;background:#eef0f3;padding:1px 5px;border-radius:4px}
+a{color:#3157d5}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="index.html">← Back to the dashboard</a></p>
+<h1>Methodology and metric checks</h1>
+<div class="sub">VIGO D2C dashboard v2 · data August 1 – November 29, 2026 · updated December 6, 2026</div>
+
+<section class="card"><h2>Metric definitions</h2><div class="tw"><table>
+<thead><tr><th>Metric</th><th>Formula and base</th><th>Source and date basis</th></tr></thead><tbody>
+<tr><td>Shopify Net Sales</td><td>Gross sales − discounts − product refunds. D2C, 7 B2B orders excluded.</td><td>Shopify; refunds by processing date. The headline “how much the store sold”.</td></tr>
+<tr><td>D2C orders</td><td>All D2C orders incl. Shop app and manual orders, excl. B2B and 34 zero-value orders.</td><td>Shopify; order date.</td></tr>
+<tr><td>Order sales (margin base)</td><td>Value of the period’s orders after their cancellations and refunds.</td><td>Shopify order lines; order date. $379,883 for the whole period.</td></tr>
+<tr><td>Margin before marketing</td><td>Order sales − product cost (LC) − shipping − pick &amp; pack − payment fees (2.5% est.) + shipping paid by customers.</td><td>VIGO cost file per SKU (428 of 433 SKUs, 97% of sales). LC = all costs to the warehouse, excl. storage. Shipping and pick &amp; pack per unit; rates include residential and liftgate fees, averaged across zones.</td></tr>
+<tr><td>Margin after counted marketing</td><td>Margin before marketing − media (Google, Meta, Microsoft) − CJ commissions.</td><td>Ad accounts and CJ. Not included: salaries, warehouse storage, agency fees, partner-code commissions (unknown), Klaviyo and other tools.</td></tr>
+<tr><td>Break-even ROAS</td><td>1 ÷ margin before marketing. Base 25.2% → 4.0×; alternative ≈29.1% (if $300 LTL is per shipment, ≈$15K lower cost) → 3.4×.</td><td>Model.</td></tr>
+<tr><td>ROAS (Shopify + GA4 reconciliation)</td><td>Reconciled order value ÷ channel spend.</td><td>Each Shopify order assigned to one channel by GA4 source/medium and Shopify tags (Google → Microsoft → Meta), value after cancellations and refunds. From September 2 (GA4 did not record purchases before). Tends to understate ads: a buyer who clicked an ad and came back directly goes to Direct.</td></tr>
+<tr><td>ROMI (modelled, 25% margin)</td><td>(Reconciled value × 25% − spend) ÷ spend.</td><td>Model; not accounting profit and not measured lift.</td></tr>
+<tr><td>Account ROAS</td><td>Platform-reported value ÷ spend.</td><td>Google 30-day click; Meta 7-day click or 1-day view; Microsoft own window. For tuning campaigns only; accounts overlap and are never summed. Microsoft November conversions were not exported: its account ROAS is shown for September–October only.</td></tr>
+<tr><td>New customer / CAC</td><td>A buyer’s first non-cancelled Shopify order. CAC = media spend ÷ new customers whose order is reconciled to that channel.</td><td>Shopify + reconciliation. First-order margin = 25% of those customers’ own first orders.</td></tr>
+<tr><td>Share of sessions with a purchase</td><td>Sessions with a completed checkout ÷ all sessions.</td><td>Shopify sessions (human, excl. China), whole site. Not orders: 931 orders are reported separately.</td></tr>
+<tr><td>Product refund share</td><td>Product refunds processed in the period ÷ gross sales of the period (14.7% for the whole period).</td><td>Shopify. Separate from cancellations before shipping (order share) and returns after delivery (RMA).</td></tr>
+<tr><td>Channel shares</td><td>Orders and order value by last-visit channel, both shown.</td><td>Order value by order date after cancellations and refunds ($396.8K) — used only for shares. “Search” = organic + untagged ads; Google Shopping feed tag separate.</td></tr>
+</tbody></table></div></section>
+
+<section class="card"><h2>Periods</h2><ul>
+<li>Months: August 1–31, September 1–30, <b>October 1 – November 1 (32 days, marked Oct*)</b>. November in Monday–Sunday weeks: Nov 2–8, 9–15, 16–22, 23–29.</li>
+<li>Comparisons are per day when periods differ in length; percentages compare in percentage points.</li>
+<li>Calendar months for finance need a new Shopify export (planned); weekly mode stays for marketing management.</li>
+<li>November cancellations and returns are still coming in: the latest weeks are preliminary.</li>
+</ul></section>
+
+<section class="card"><h2>Metric checks from the review of v1 (snapshot November 30)</h2><div class="tw"><table>
+<thead><tr><th>Metric</th><th>Issue in v1</th><th>What v2 does</th><th>Status</th></tr></thead><tbody id="checks"></tbody></table></div></section>
+
+<section class="card"><h2>Update history</h2><ul>
+<li><b>December 6:</b> v2 built from the November 30 snapshot: five tabs, one definition per metric, Microsoft ROAS by matching periods, freight scenarios, VIGO answers on shipping, pick &amp; pack, returns, transit damage (December 3) and LC (November 25).</li>
+<li><b>November 30:</b> v1 — Black Friday week, all period through November 29.</li>
+</ul></section>
+</div>
+<script>
+const C=[["Microsoft Ads ROAS", "Account value $12,924 is September–October only, but sat next to spend for the whole period ($3,285).", "Account ROAS 5.2× is shown only for Sep–Oct ($2,489 spend) and compared with the reconciliation for the same months (×2.3). For the whole period only reconciled ROAS 2.52× is shown.", "Fixed"], ["Spend next to ROAS for \"All period\"", "v1 showed spend from August 1 next to ROAS from September 2 (e.g. Google $21,593 · 3.2×).", "In \"Acquisition\" all ROAS, CPA and CAC use Sep 2 – Nov 29 spend; August spend is shown separately as not reconciled.", "Fixed"], ["Sales bases", "$377,862 (Shopify Net Sales, processing date), $379,883 (order-based margin model) and $396.8K (order value by channel) were used side by side.", "The overview shows $377,862 only. Each tab names its base; the Finance tab reconciles the three.", "Fixed; $16.9K gap to explain"], ["Final KPI name", "\"Left after ads\" mixed media and partner commissions.", "Renamed \"Margin after counted marketing\"; media and partner commissions (CJ) are separate lines; excluded costs listed under the KPI.", "Fixed"], ["Break-even ROAS", "One threshold (4.0×) while the freight rate is unconfirmed.", "Base 25.2% → 4.0× and alternative ≈29.1% → 3.4× shown side by side.", "Fixed"], ["ROAS / ROMI labels", "Labels did not say how the number is measured.", "\"ROAS (Shopify + GA4 reconciliation)\", \"ROMI (modelled, 25% margin)\".", "Fixed"], ["Channel shares", "61% and 65% appeared for \"Direct and search\" in different blocks; shares of orders and of dollars were mixed.", "Channel table shows both share of orders and share of order value; \"Search\" = organic + untagged ads, Google Shopping feed shown separately.", "Fixed"], ["Funnel", "\"Orders per 100 visits\" used sessions with a purchase as the numerator; 931 orders, 52 ad visits and 99 reconciled orders sat in one funnel.", "One label: \"Share of sessions with a purchase\". The funnel ends at 795 sessions; 931 orders are in the business overview.", "Fixed"], ["Returns", "14.7% mixed refunds of money, cancellations and returns after delivery.", "Three separate measures: product refunds ÷ gross sales; orders cancelled before shipping; returns after delivery (RMA).", "Fixed"], ["Promo code denominator", "Code groups add up to 935 orders vs 931 D2C orders.", "Share \"39% with a code\" is kept with a note until the 4-order gap is reconciled.", "Open"], ["Ad-order margin sample", "Margin of ad orders uses 92 orders; the reconciliation has 97.", "Shown with a note; the 5-order gap is not explained on the current page.", "Open"], ["October includes November 1", "October is October 1 – November 1 (32 days).", "Labelled \"Oct*\" everywhere. Calendar months for finance need a new Shopify export.", "Open"]];
+document.getElementById('checks').innerHTML=C.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${/^Fixed$/.test(r[3])?'g':'a'}">${r[3]}</span></td></tr>`).join('');
+</script>
+</body>
+</html>

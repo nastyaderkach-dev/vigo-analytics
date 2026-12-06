@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VIGO · D2C performance (v2)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#14161a;--fg2:#4a505c;--mut:#7c8494;--line:#e3e6eb;--blue:#3157d5;--blue-l:#e9eefc;--green:#16834f;--green-l:#e6f4ec;--red:#c8323a;--red-l:#fbe9ea;--amber:#a86400;--amber-l:#fdf1dc;--grey-l:#eef0f3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:22px;font-weight:700;margin:0;letter-spacing:.01em}
+.sub{color:var(--fg2);font-size:12.5px;margin-top:4px}
+.sub b{color:var(--fg)}
+.links{font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px}
+.tab{border:0;background:none;padding:9px 14px;font:600 13px Montserrat,Arial;color:var(--fg2);border-radius:8px;cursor:pointer;white-space:nowrap}
+.tab .n{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--grey-l);color:var(--fg2);font-size:11px;line-height:18px;text-align:center;margin-right:6px}
+.tab[aria-selected="true"]{background:var(--fg);color:#fff}
+.tab[aria-selected="true"] .n{background:#fff;color:var(--fg)}
+.periods{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.periods .lbl{font-size:12px;color:var(--mut);margin-right:4px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:500 12.5px Montserrat,Arial;cursor:pointer;color:var(--fg2)}
+.chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-l);color:var(--blue);font-weight:600}
+.chip:focus-visible,.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pnote{font-size:12px;color:var(--mut);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:15px;font-weight:700;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.card h2 .num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--fg);color:#fff;font-size:11.5px;align-items:center;justify-content:center;flex:none}
+.card .q{color:var(--fg2);font-size:12.5px;margin:0 0 14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.kpi .l{font-size:12px;color:var(--fg2);font-weight:600}
+.kpi .t{font-size:11px;color:var(--mut)}
+.kpi .v{font-size:26px;font-weight:700;margin:6px 0 2px;letter-spacing:-.01em}
+.kpi .v small{font-size:15px;font-weight:600;color:var(--fg2);margin-left:6px}
+.kpi .d{font-size:12px}
+.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--mut)}
+.kpi .f{font-size:11.5px;color:var(--mut);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:11.5px;color:var(--fg2);font-weight:600;text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 8px;border-bottom:1px solid var(--grey-l);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+tr.tot td{font-weight:700;border-top:1px solid var(--line)}
+tr.sub td{color:var(--fg2)}
+tr.hl td{background:#fafbfd}
+td .s,th .s{display:block;font-size:11px;color:var(--mut);font-weight:400}
+table.txt td,table.txt th{text-align:left}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.p-g{background:var(--green-l);color:var(--green)}.p-r{background:var(--red-l);color:var(--red)}.p-a{background:var(--amber-l);color:var(--amber)}.p-n{background:var(--grey-l);color:var(--fg2)}.p-b{background:var(--blue-l);color:var(--blue)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.callout{border-left:3px solid var(--blue);background:var(--blue-l);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin-top:12px}
+.callout.warn{border-color:var(--amber);background:var(--amber-l)}
+.reasons{display:grid;gap:10px}
+.reason{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:13.5px}
+.reason b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--fg2);padding-top:2px}
+@media(max-width:640px){.reason{grid-template-columns:1fr;gap:2px}}
+.dec{display:grid;gap:10px;counter-reset:d}
+.dec>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;counter-increment:d}
+.dec h3{margin:0 0 4px;font-size:14px}
+.dec h3::before{content:counter(d) ". ";color:var(--blue)}
+.dec p{margin:0;font-size:13px;color:var(--fg2)}
+.dec .o{font-size:12px;color:var(--mut);margin-top:6px}
+.chart{overflow-x:auto}.chart svg{display:block;width:100%;min-width:640px;height:auto}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--fg2);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.wf{display:grid;gap:6px}
+.wf .row{display:grid;grid-template-columns:minmax(170px,1.2fr) 2fr 110px 60px;gap:10px;align-items:center;font-size:13px}
+.wf .bar-o{height:14px;background:var(--grey-l);border-radius:3px;position:relative}
+.wf .bar-o i{position:absolute;top:0;bottom:0;border-radius:3px}
+.wf .row.tot{font-weight:700}
+.wf .num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.wf .row{grid-template-columns:1fr 90px 50px}.wf .bar-o{display:none}}
+.fun{display:grid;gap:8px}
+.fun .st{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:13px}
+.fun .b{height:22px;background:var(--grey-l);border-radius:4px;position:relative;overflow:hidden}
+.fun .b i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);opacity:.85}
+.fun .b span{position:absolute;left:8px;top:2px;font-size:12px;font-weight:600;color:#fff;mix-blend-mode:normal}
+.fun .r{font-size:12px;color:var(--fg2);text-align:right}
+.obs{display:grid;gap:10px}
+.obs>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.obs h3{margin:0 0 4px;font-size:13.5px}
+.obs p{margin:0;font-size:13px;color:var(--fg2)}
+.hide{display:none}
+.grp-h td{background:var(--grey-l);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg2)}
+footer{font-size:12px;color:var(--mut);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>VIGO · D2C performance</h1>
+    <div class="sub">vigoindustries.com, D2C excluding 7 B2B orders · data <b>August 1 – November 29, 2026</b> · updated <b>December 6, 2026</b> · v2 draft</div>
+  </div>
+  <div class="links"><a href="methodology.html">Methodology and metric checks →</a><a href="https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/analytics/en/">Previous version (v1) →</a></div>
+</header>
+
+<div class="bar">
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-tab="overview" aria-selected="true"><span class="n">1</span>Business overview</button>
+    <button class="tab" role="tab" data-tab="finance" aria-selected="false"><span class="n">2</span>Finance and products</button>
+    <button class="tab" role="tab" data-tab="acq" aria-selected="false"><span class="n">3</span>Acquisition and budget</button>
+    <button class="tab" role="tab" data-tab="site" aria-selected="false"><span class="n">4</span>Site and conversion</button>
+    <button class="tab" role="tab" data-tab="dec" aria-selected="false"><span class="n">5</span>Decisions and execution</button>
+  </div>
+  <div class="periods" id="periods" role="group" aria-label="Period"><span class="lbl">Period</span></div>
+  <div class="pnote" id="pnote"></div>
+</div>
+
+<main id="main"></main>
+
+<footer>Sources: Shopify (orders, sessions, refunds), GA4, Google Ads, Meta Ads, Microsoft Ads, VIGO cost file. Margin is a model: it excludes salaries, warehouse storage, agency fees and unconfirmed partner commissions. Definitions, formulas and open checks — <a href="methodology.html">Methodology</a>.</footer>
+</div>
+
+<script>
+const P={"aug": {"label": "Aug", "long": "August 1–31", "days": 31, "prev": null, "net": 90162.69, "gross": 115271.88, "disc": 4204.98, "ret": 20904.21, "orders": 240, "sessions": 25604, "cart": 764, "chk": 548, "done": 200, "base": 90730, "mbm": 23050, "mkt": 11229, "after": 11821, "media": {"google": 9386.62, "meta": 757.46, "microsoft": 679.37}, "media_total": 10823.45, "partner": 405.55, "orders_ok": 212, "canc": [24, 10], "free": [4, 581], "ltl": 25, "ads": {"google": null, "meta": null, "microsoft": null}, "funnel_dev": {"phone": [14890, 297, 195, 83], "desktop": [10336, 455, 347, 114]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 112, "value": 47000.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 48, "value": 15800.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 25, "value": 12300.0}, {"name": "Google Ads", "grp": "paid", "orders": 0, "value": 0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 2, "value": 40.0}, {"name": "Meta Ads", "grp": "paid", "orders": 0, "value": 0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 8, "value": 3500.0}, {"name": "Shop app", "grp": "other", "orders": 5, "value": 638.0}, {"name": "AI assistants", "grp": "other", "orders": 3, "value": 1100.0}, {"name": "Email", "grp": "other", "orders": 2, "value": 934.0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 3, "value": 123.0}, {"name": "No visit data", "grp": "unknown", "orders": 32, "value": 13000.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 14700, "n": null}, {"name": "Cancelled at customer request", "grp": "canc", "value": 6100, "n": null}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 0, "n": null}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 685, "n": null}, {"name": "Delivery problem or delay", "grp": "ship", "value": 0, "n": null}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 0, "n": null}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 292, "n": null}], "refund_total": 21800, "newc": 200, "newc_ads": null, "fom": null}, "sep": {"label": "Sep", "long": "September 1–30", "days": 30, "prev": "aug", "net": 92312.61, "gross": 118955.62, "disc": 5006.03, "ret": 21636.98, "orders": 218, "sessions": 29273, "cart": 655, "chk": 509, "done": 182, "base": 93186, "mbm": 25310, "mkt": 3873, "after": 21438, "media": {"google": 1368.99, "meta": 1267.39, "microsoft": 1144.27}, "media_total": 3780.65, "partner": 92.35, "orders_ok": 194, "canc": [22, 10], "free": [11, 589], "ltl": 26, "ads": {"google": {"spend": 1368.99, "orders": 8, "value": 7220, "acc": {"conv": 7, "value": 3877, "spend": 1368.99, "note": ""}}, "meta": {"spend": 1267.39, "orders": 2, "value": 884, "acc": {"conv": 31, "value": 20600, "spend": 1267.39, "note": ""}}, "microsoft": {"spend": 1144.27, "orders": 8, "value": 2816, "acc": {"conv": 13, "value": 8732, "spend": 1144.27, "note": ""}}}, "funnel_dev": {"phone": [16483, 264, 206, 78], "desktop": [12371, 385, 297, 103]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 94, "value": 39300.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 47, "value": 20500.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 0, "value": 0}, {"name": "Google Ads", "grp": "paid", "orders": 8, "value": 7200.0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 8, "value": 2800.0}, {"name": "Meta Ads", "grp": "paid", "orders": 2, "value": 884.0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 7, "value": 4200.0}, {"name": "Shop app", "grp": "other", "orders": 12, "value": 3200.0}, {"name": "AI assistants", "grp": "other", "orders": 6, "value": 2100.0}, {"name": "Email", "grp": "other", "orders": 4, "value": 625.0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 7, "value": 1800.0}, {"name": "No visit data", "grp": "unknown", "orders": 23, "value": 13900.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 10300, "n": null}, {"name": "Cancelled at customer request", "grp": "canc", "value": 5100, "n": null}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 2200, "n": null}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 3600, "n": null}, {"name": "Delivery problem or delay", "grp": "ship", "value": 35, "n": null}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 417, "n": null}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 1551, "n": null}], "refund_total": 23200, "newc": 175, "newc_ads": 16, "fom": 157}, "oct": {"label": "Oct*", "long": "October 1 – November 1", "days": 32, "prev": "sep", "net": 89145.4, "gross": 109305.42, "disc": 3874.13, "ret": 16285.89, "orders": 221, "sessions": 30749, "cart": 750, "chk": 515, "done": 197, "base": 89702, "mbm": 23896, "mkt": 8552, "after": 15343, "media": {"google": 5257.48, "meta": 1718.96, "microsoft": 1344.76}, "media_total": 8321.2, "partner": 230.8, "orders_ok": 202, "canc": [13, 6], "free": [7, 380], "ltl": 28, "ads": {"google": {"spend": 5257.48, "orders": 28, "value": 12329, "acc": {"conv": 42, "value": 24839, "spend": 5257.48, "note": ""}}, "meta": {"spend": 1718.96, "orders": 1, "value": 348, "acc": {"conv": 22, "value": 17964, "spend": 1718.96, "note": ""}}, "microsoft": {"spend": 1344.76, "orders": 5, "value": 2892, "acc": {"conv": 8, "value": 4192, "spend": 1344.76, "note": ""}}}, "funnel_dev": {"phone": [17942, 324, 198, 92], "desktop": [12347, 417, 311, 103]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 89, "value": 35200.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 45, "value": 19200.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 11, "value": 3700.0}, {"name": "Google Ads", "grp": "paid", "orders": 28, "value": 12300.0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 5, "value": 2900.0}, {"name": "Meta Ads", "grp": "paid", "orders": 1, "value": 348.0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 4, "value": 1700.0}, {"name": "Shop app", "grp": "other", "orders": 8, "value": 2800.0}, {"name": "AI assistants", "grp": "other", "orders": 6, "value": 2800.0}, {"name": "Email", "grp": "other", "orders": 0, "value": 0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 11, "value": 3900.0}, {"name": "No visit data", "grp": "unknown", "orders": 13, "value": 8600.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 8300, "n": null}, {"name": "Cancelled at customer request", "grp": "canc", "value": 2200, "n": null}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 2500, "n": null}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 554, "n": null}, {"name": "Delivery problem or delay", "grp": "ship", "value": 2900, "n": null}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 492, "n": null}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 200, "n": null}], "refund_total": 17100, "newc": 196, "newc_ads": 31, "fom": 118}, "n1": {"label": "Nov 2–8", "long": "November 2–8", "days": 7, "prev": "oct", "net": 18653.65, "gross": 22427.66, "disc": 956.29, "ret": 2817.72, "orders": 42, "sessions": 6927, "cart": 156, "chk": 99, "done": 35, "base": 20693, "mbm": 5674, "mkt": 1788, "after": 3885, "media": {"google": 1305.04, "meta": 288.07, "microsoft": 195.06}, "media_total": 1788.17, "partner": -0.17, "orders_ok": 41, "canc": [1, 2], "free": [4, 373], "ltl": 26, "ads": {"google": {"spend": 1305.04, "orders": 6, "value": 2955, "acc": {"conv": 7, "value": 4695, "spend": 1305.04, "note": ""}}, "meta": {"spend": 288.07, "orders": 0, "value": 0, "acc": {"conv": 7, "value": 5468, "spend": 288.07, "note": ""}}, "microsoft": {"spend": 195.06, "orders": 2, "value": 690, "acc": null}}, "funnel_dev": {"phone": [3869, 68, 45, 17], "desktop": [2951, 84, 53, 17]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 14, "value": 5800.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 8, "value": 4900.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 1, "value": 935.0}, {"name": "Google Ads", "grp": "paid", "orders": 6, "value": 3000.0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 2, "value": 690.0}, {"name": "Meta Ads", "grp": "paid", "orders": 0, "value": 0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 1, "value": 414.0}, {"name": "Shop app", "grp": "other", "orders": 3, "value": 609.0}, {"name": "AI assistants", "grp": "other", "orders": 2, "value": 1400.0}, {"name": "Email", "grp": "other", "orders": 1, "value": 1500.0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 1, "value": 29.0}, {"name": "No visit data", "grp": "unknown", "orders": 3, "value": 1400.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 0, "n": null}, {"name": "Cancelled at customer request", "grp": "canc", "value": 1200, "n": null}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 0, "n": null}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 427, "n": null}, {"name": "Delivery problem or delay", "grp": "ship", "value": 879, "n": null}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 450, "n": null}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 0, "n": null}], "refund_total": 2900, "newc": 37, "newc_ads": 8, "fom": 114}, "n2": {"label": "Nov 9–15", "long": "November 9–15", "days": 7, "prev": "n1", "net": 25385.77, "gross": 28705.55, "disc": 1547.21, "ret": 1772.57, "orders": 55, "sessions": 7244, "cart": 180, "chk": 122, "done": 48, "base": 25480, "mbm": 4502, "mkt": 1849, "after": 2654, "media": {"google": 1349.77, "meta": 356.6, "microsoft": 142.58}, "media_total": 1848.95, "partner": 0.05, "orders_ok": 52, "canc": [3, 5], "free": [8, 1784], "ltl": 22, "ads": {"google": {"spend": 1349.77, "orders": 5, "value": 4023, "acc": {"conv": 8, "value": 4692, "spend": 1349.77, "note": ""}}, "meta": {"spend": 356.6, "orders": 0, "value": 0, "acc": {"conv": 7, "value": 2602, "spend": 356.6, "note": ""}}, "microsoft": {"spend": 142.58, "orders": 1, "value": 756, "acc": null}}, "funnel_dev": {"phone": [3977, 60, 40, 16], "desktop": [3189, 119, 82, 32]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 18, "value": 8400.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 15, "value": 4100.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 1, "value": 0}, {"name": "Google Ads", "grp": "paid", "orders": 5, "value": 4000.0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 1, "value": 756.0}, {"name": "Meta Ads", "grp": "paid", "orders": 0, "value": 0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 2, "value": 1500.0}, {"name": "Shop app", "grp": "other", "orders": 2, "value": 1200.0}, {"name": "AI assistants", "grp": "other", "orders": 1, "value": 18.0}, {"name": "Email", "grp": "other", "orders": 0, "value": 0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 3, "value": 1300.0}, {"name": "No visit data", "grp": "unknown", "orders": 7, "value": 4100.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 0, "n": null}, {"name": "Cancelled at customer request", "grp": "canc", "value": 0, "n": null}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 0, "n": null}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 281, "n": null}, {"name": "Delivery problem or delay", "grp": "ship", "value": 0, "n": null}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 1500, "n": null}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 143, "n": null}], "refund_total": 1900, "newc": 48, "newc_ads": 5, "fom": 231}, "n3": {"label": "Nov 16–22", "long": "November 16–22", "days": 7, "prev": "n2", "net": 27950.12, "gross": 31370.58, "disc": 1181.35, "ret": 2239.11, "orders": 73, "sessions": 7152, "cart": 223, "chk": 143, "done": 64, "base": 29701, "mbm": 8037, "mkt": 2094, "after": 5944, "media": {"google": 1568.13, "meta": 380.62, "microsoft": 144.89}, "media_total": 2093.64, "partner": 0.36, "orders_ok": 72, "canc": [1, 1], "free": [0, 0], "ltl": 21, "ads": {"google": {"spend": 1568.13, "orders": 11, "value": 4722, "acc": {"conv": 15, "value": 6571, "spend": 1568.13, "note": ""}}, "meta": {"spend": 380.62, "orders": 1, "value": 882, "acc": {"conv": 14, "value": 8747, "spend": 380.62, "note": ""}}, "microsoft": {"spend": 144.89, "orders": 0, "value": 0, "acc": null}}, "funnel_dev": {"phone": [4047, 103, 58, 29], "desktop": [2995, 116, 83, 33]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 28, "value": 10600.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 23, "value": 10400.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 1, "value": 42.0}, {"name": "Google Ads", "grp": "paid", "orders": 11, "value": 4700.0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 0, "value": 0}, {"name": "Meta Ads", "grp": "paid", "orders": 1, "value": 882.0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 0, "value": 0}, {"name": "Shop app", "grp": "other", "orders": 1, "value": 210.0}, {"name": "AI assistants", "grp": "other", "orders": 2, "value": 177.0}, {"name": "Email", "grp": "other", "orders": 0, "value": 0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 0, "value": 0}, {"name": "No visit data", "grp": "unknown", "orders": 6, "value": 2700.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 784, "n": null}, {"name": "Cancelled at customer request", "grp": "canc", "value": 532, "n": null}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 970, "n": null}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 0, "n": null}, {"name": "Delivery problem or delay", "grp": "ship", "value": 120, "n": null}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 0, "n": null}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 0, "n": null}], "refund_total": 2400, "newc": 67, "newc_ads": 11, "fom": 119}, "n4": {"label": "Nov 23–29", "long": "November 23–29 (Black Friday week)", "days": 7, "prev": "n3", "net": 34251.51, "gross": 38265.54, "disc": 1309.25, "ret": 2704.78, "orders": 82, "sessions": 6084, "cart": 226, "chk": 160, "done": 69, "base": 36272, "mbm": 9447, "mkt": 1995, "after": 7453, "media": {"google": 1356.58, "meta": 324.09, "microsoft": 313.87}, "media_total": 1994.54, "partner": 0.46, "orders_ok": 82, "canc": [0, 0], "free": [0, 0], "ltl": 23, "ads": {"google": {"spend": 1356.58, "orders": 14, "value": 7869, "acc": {"conv": 18, "value": 9690, "spend": 1356.58, "note": ""}}, "meta": {"spend": 324.09, "orders": 2, "value": 759, "acc": {"conv": 9, "value": 6076, "spend": 324.09, "note": ""}}, "microsoft": {"spend": 313.87, "orders": 3, "value": 1120, "acc": null}}, "funnel_dev": {"phone": [3619, 105, 69, 31], "desktop": [2381, 119, 91, 38]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 30, "value": 11600.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 14, "value": 7600.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 2, "value": 253.0}, {"name": "Google Ads", "grp": "paid", "orders": 14, "value": 7900.0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 3, "value": 1100.0}, {"name": "Meta Ads", "grp": "paid", "orders": 2, "value": 759.0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 0, "value": 0}, {"name": "Shop app", "grp": "other", "orders": 3, "value": 1700.0}, {"name": "AI assistants", "grp": "other", "orders": 3, "value": 1200.0}, {"name": "Email", "grp": "other", "orders": 3, "value": 565.0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 4, "value": 2100.0}, {"name": "No visit data", "grp": "unknown", "orders": 4, "value": 1500.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 0, "n": null}, {"name": "Cancelled at customer request", "grp": "canc", "value": 0, "n": null}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 0, "n": null}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 1700, "n": null}, {"name": "Delivery problem or delay", "grp": "ship", "value": 350, "n": null}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 0, "n": null}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 684, "n": null}], "refund_total": 2700, "newc": 74, "newc_ads": 18, "fom": 134}, "all": {"label": "All period", "long": "August 1 – November 29", "days": 121, "prev": null, "net": 377861.75, "gross": 464302.25, "disc": 18079.24, "ret": 68361.26, "orders": 931, "sessions": 113033, "cart": 2954, "chk": 2096, "done": 795, "base": 379883, "mbm": 95651, "mkt": 31380, "after": 64272, "media": {"google": 21592.61, "meta": 5093.1900000000005, "microsoft": 3964.8}, "media_total": 30650.6, "partner": 729.4, "orders_ok": 855, "canc": [64, 7], "free": [34, 3707], "ltl": 25, "ads": {"google": {"spend": 12205.99, "orders": 72, "value": 39117, "acc": {"conv": 97, "value": 54364, "spend": 12205.99, "note": ""}}, "meta": {"spend": 4335.7300000000005, "orders": 6, "value": 2873, "acc": {"conv": 90, "value": 61457, "spend": 4335.7300000000005, "note": ""}}, "microsoft": {"spend": 3285.43, "orders": 19, "value": 8273, "acc": {"conv": 21, "value": 12924, "spend": 2489.0299999999997, "note": "September–October only: November conversions were not exported", "recon_same": 5708}}}, "funnel_dev": {"phone": [64827, 1221, 811, 346], "desktop": [46570, 1695, 1264, 440]}, "ch": [{"name": "Direct", "grp": "direct", "orders": 385, "value": 157800.0}, {"name": "Search: organic + untagged ads", "grp": "search", "orders": 200, "value": 82600.0}, {"name": "Google Shopping (feed tag)", "grp": "search", "orders": 41, "value": 17200.0}, {"name": "Google Ads", "grp": "paid", "orders": 72, "value": 39100.0}, {"name": "Microsoft Ads", "grp": "paid", "orders": 21, "value": 8300.0}, {"name": "Meta Ads", "grp": "paid", "orders": 6, "value": 2900.0}, {"name": "Coupon and cashback sites", "grp": "other", "orders": 22, "value": 11300.0}, {"name": "Shop app", "grp": "other", "orders": 34, "value": 10400.0}, {"name": "AI assistants", "grp": "other", "orders": 23, "value": 8900.0}, {"name": "Email", "grp": "other", "orders": 10, "value": 3600.0}, {"name": "Other: social, referral, account", "grp": "other", "orders": 29, "value": 9400.0}, {"name": "No visit data", "grp": "unknown", "orders": 88, "value": 45300.0}], "refunds": [{"name": "Cancelled by the team", "grp": "canc", "value": 34100, "n": 33}, {"name": "Cancelled at customer request", "grp": "canc", "value": 15100, "n": 29}, {"name": "Cancelled: out of stock", "grp": "canc", "value": 5700, "n": 6}, {"name": "Returned after delivery (RMA)", "grp": "rma", "value": 7200, "n": 23}, {"name": "Delivery problem or delay", "grp": "ship", "value": 4300, "n": 8}, {"name": "Damaged or lost in transit", "grp": "ship", "value": 2800, "n": 5}, {"name": "Other (items removed, goodwill, tax, no comment)", "grp": "other", "value": 2900, "n": 14}], "refund_total": 72000, "newc": 597, "newc_ads": 89, "fom": 135}};const KEYS=["aug", "sep", "oct", "n1", "n2", "n3", "n4", "all"];const REASONS={"all": [["Money", "Of $379.9K in order sales, VIGO kept $95.7K (25.2%) after product cost, shipping, pick & pack and payment fees, and $64.3K (16.9%) after counted marketing. Shipping with pick & pack takes 33% of sales — more than four times the ads."], ["Ads", "Reconciled ROAS for Sep 2 – Nov 29 is 2.54× against a 4.0× break-even. A new customer from ads cost $223 while their first order earned ≈$135. Black Friday week was the first above break-even (4.9×, $111 vs $134), on a sample of 18 customers."], ["Operations and site", "Half of shower-enclosure orders were fully cancelled (24 of 51, 17 by the team). On mobile 1.9% of sessions add to cart vs 3.6% on desktop; one confirmed cause is on the product page."]], "aug": [["Money", "Lowest share left after marketing (13%): $11.2K of marketing, mostly Google campaigns set up before Netpeak."], ["Ads", "No channel reconciliation: GA4 was not collecting data yet. August spend is shown, but ROAS starts on September 2."], ["Losses", "10% of orders were cancelled before shipping; orders under $100 lost $3.1 each on average."]], "sep": [["Money", "Best month for what was left after marketing (23%): ad spend fell to a third of August."], ["Customers", "New customers fell only 12% (175 vs 200) on a third of the spend — a sign that ads add fewer customers than they claim. Confirm with a holdout test."], ["Data", "Google did not record purchases Sep 2–27, so the September account cannot be compared with the reconciliation."]], "oct": [["Ads", "Google spend quadrupled to $5.3K while reconciled ROAS fell to 2.3×; cost per new customer from ads $268 vs a $118 first-order margin."], ["Money", "17% of sales left after marketing; fewer cancellations before shipping (6%)."], ["Period", "October here is October 1 – November 1 (32 days)."]], "n1": [["Site", "Lowest share of sessions with a purchase (0.51%): sessions held up, but about 2.3% added to cart."], ["Money", "Margin before marketing 27.4%; $3.9K left after marketing."], ["Ads", "Google 2.3× vs a 4.0× break-even; Brand Search spent $369 with no reconciled orders."]], "n2": [["Margin", "Margin before marketing fell to 17.7%: 8 orders with a 100% code cost $1.8K. Part of them are transit-damage replacements that carrier claims may recover."], ["Discounts", "A discount code was used in 49% of orders — the most of any period."], ["Ads", "Google 3.0×, held up by brand; cost per new customer from ads $370, the highest in November."]], "n3": [["Site", "Growth came from conversion, not traffic: 3.1% of sessions added to cart, and the phone share of sessions with a purchase nearly doubled."], ["Money", "Margin before marketing 27.1%, $5.9K left after marketing; AOV fell to $414 as panel sales grew."], ["Ads", "PMax and Shopping 3.6× — closest to break-even; cost per new customer from ads $190."]], "n4": [["Sales", "Best week: 11.7 orders a day and 1.13% of sessions with a purchase, while sessions were down — growth came from conversion during the sale."], ["Ads", "Google 5.8× reconciled, above the 4.0× break-even; new customers from ads cost $111 vs a $134 first-order margin (18 customers — a small sample)."], ["Caveat", "Cancellations and returns on Black Friday orders are still to come; Black Friday ROAS cannot be carried over to December."]]};const DTOP=[["Approve a limited December ad test", "Raise budget only on campaigns that were above 4.0× reconciled in Black Friday week, with a review after 7 days and a stop rule: reconciled ROAS below 4.0× or cost per new customer above their first-order margin.", "VIGO budget · Netpeak"], ["Answer the freight rate question", "Is $300 LTL per unit or per shipment? It decides whether margin is 25% or ≈29% and the break-even 4.0× or 3.4× — and with it which campaigns pay back.", "VIGO (shipping)"], ["Stop team cancellations of enclosures", "24 of 51 enclosure orders were cancelled, 17 by the team. Give each cancellation a reason and list the SKUs VIGO can reliably ship; no enclosure ads until then.", "VIGO (operations)"]];const DEC=[["needs", "Freight rate: per unit or per shipment", "Margin 25.2% vs ≈29.1%; break-even 4.0× vs 3.4×", "VIGO (shipping)", "Asked Nov 25; partial answer Dec 3", "Waiting for VIGO", "Rate confirmed; model and break-even updated", "—"], ["needs", "December budget by channel", "Sep 2 – Nov 29: 2.54× vs 4.0× break-even; Black Friday 4.9×", "VIGO · Netpeak", "Dec 3", "Status to confirm", "Reconciled ROAS ≥ 4.0× for Google and Microsoft", "—"], ["needs", "Reasons for team cancellations, enclosure SKUs", "33 team cancellations, $34.1K; 24 of 51 enclosure orders cancelled", "VIGO (operations)", "Dec 15", "Waiting for VIGO", "Every cancellation has a reason; team cancellations of enclosures → 0", "—"], ["needs", "Shipping Protection: default on vs off (A/B)", "Protection share 23% → 46% (Sep → Nov) while cart → checkout fell 78% → 68%; signal, not proof", "VIGO · Ihor", "Test design in December", "Waiting for margin data", "Higher margin across all carts in the test group", "—"], ["needs", "Partner and ambassador code commissions", "$56.1K of gross sales through personal codes; costs not in the model", "VIGO", "Dec 15", "Waiting for VIGO", "All marketing costs counted in margin", "—"], ["work", "Mobile product page: Add to cart blocked when a variant is shown as selected", "Confirmed on the live site and in recordings; phone adds to cart half as often", "Ihor", "Proposed Dec 4", "Proposed", "Share of mobile sessions on affected product pages with a successful add to cart", "—"], ["work", "Events: blocked vs successful add to cart", "Clarity counts blocked taps as Add to cart, so the fix cannot be measured without it", "Ihor", "With the fix, ideally before", "Proposed", "Both events visible in GA4/Clarity", "—"], ["work", "PMax tROAS ≥ 460–500%, brand as a negative keyword in PMax", "PMax tROAS 300–400% sits below break-even", "Netpeak (PPC)", "From Dec 3", "Status to confirm", "PMax reconciled ROAS ≥ 4.0×", "—"], ["work", "Google tags in the final URL suffix", "Shopify records Google clicks as Direct or Search; 9.5% of orders have no visit data", "Netpeak (PPC)", "Dec 15", "Status to confirm", "Google Ads orders visible in Shopify by tag", "—"], ["work", "Klaviyo flow for shoppers who added to cart and left", "No flow on Added to Cart; 19–47 events a day", "Netpeak · Nastya", "Draft for approval", "Draft", "Orders from the flow in Shopify", "—"], ["work", "Meta retargeting test ($12–15 a day, 30 days)", "Retargeting campaign is paused; Meta judged on reach and visits from December", "Netpeak · Nastya", "Draft for approval", "Draft", "Shopify orders during the test vs before", "—"], ["work", "Progressive discount on finish collections (3/7/10%)", "Approved by Lenny on Nov 29", "Nastya · Ihor", "Jan–Feb 2027", "Approved, not launched", "More multi-item orders without lower margin per order", "—"], ["checked", "Black Friday week result", "Google 5.8× reconciled; ads customers $111 vs $134 first-order margin", "Nastya", "Nov 30", "Checked", "Above 4.0× break-even", "Met for one week; 18 new customers — small sample"]];
+const PG=[["Shower doors (LTL)", 175.0, 22], ["Faucets (all)", 68.2, "30–37"], ["Shower panels", 43.0, 39], ["Tub doors (LTL)", 37.8, 18], ["Liquidation SKUs (all)", 37.8, 18], ["Shower enclosures", 27.1, 28], ["Drains, hardware, accessories", 17.9, 13], ["Sinks", 11.5, 28], ["Shower and tub screens", 7.8, 4]];const OT=[["Freight (LTL) delivery", 230, 1011, 254, 25], ["Ground shipping only", 625, 246, 82, 34], ["Orders under $100", 161, 50, 4.6, 9], ["Orders $100–250", 234, 170, 61, 36], ["Orders $800–1,200", 162, 968, 277, 29]];const GC=[["ZZZ PMax · top 20% income", "PMax", 5387, 32.8, 18529], ["NP Brand Search", "Brand search", 4686, 57.0, 32719], ["NP PMax · top 20% income tROAS 300%", "PMax", 3758, 20.8, 10298], ["NP PMax · Competitor Audiences", "PMax", 2482, 19.0, 10481], ["ZZZ PMax · Competitor Audiences", "PMax", 2332, 19.5, 9716], ["NP PMax · Medium income tROAS 400%", "PMax", 1529, 5.2, 2475], ["ZZZ PMax · Medium income test", "PMax", 923, 8.4, 5634], ["NP Shopping · Low performers from PMax", "Shopping", 495, 9.0, 6077]];const MC=[["NP_Conversion_REM_USA", "Sales", 2080, 57, 44997], ["NP_Catalog_Builders_Interests_USA", "Sales", 1294, 23, 12225], ["NP_Traffic_Boosts_USA", "Traffic", 455, 1, 357], ["NP_Catalog_Interests_Design,Home impr_USA", "Sales", 363, 11, 6748], ["NP_Advantage_Offers", "Sales", 295, 10, 6639], ["NP_Catalog_Interests_Builders_USA", "Sales", 219, 5, 2445], ["NP_Catalog_Interests_Canada", "Sales", 198, 2, 100], ["NP_Message_Bestseller", "Engagement", 110, 0, 0], ["NP_Conversion_REM_Canada", "Sales", 79, 0, 0]];const JN=[["Direct", [300, 119762], [410, 168125]], ["Search: organic + untagged ads", [314, 134544], [213, 92463]], ["Google Shopping (feed tag)", [82, 37859], [55, 23682]], ["Google Ads (tagged)", [26, 14725], [23, 13522]], ["Microsoft Ads (tagged)", [19, 7018], [15, 4616]], ["Meta Ads (tagged)", [3, 723], [3, 709]], ["AI assistants", [31, 13267], [24, 10488]], ["Shop app", [34, 10372], [34, 10372]], ["Coupon and cashback sites", [0, 0], [26, 14163]], ["Email", [12, 3387], [11, 3999]]];const NCH={"google": [65, 141], "microsoft": [18, 115], "meta": [6, 120]};const BS={"brand": [3673, 25, 14237, 25034], "pmax": [8533, 47, 24881, 29331]};const BW={"n3": [1.76, 3.61], "n4": [5.74, 5.82]};
+const BE_BASE=95651/379883, BE_ALT=(95651+15000)/379883;
+let state={tab:'overview',k:'all'};
+try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('tab'))state.tab=h.get('tab');if(h.get('p')&&P[h.get('p')])state.k=h.get('p');}catch(e){}
+
+const $=s=>document.querySelector(s);
+const usd=(n,d=0)=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usdK=n=>{const a=Math.abs(n);return (n<0?'−':'')+(a>=1000?'$'+(a/1000).toFixed(1)+'K':'$'+Math.round(a))};
+const pct=(n,d=1)=>(n*100).toFixed(d)+'%';
+const x=(n,d=2)=>n==null||!isFinite(n)?'—':n.toFixed(d)+'×';
+const int=n=>Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function delta(cur,prev,mode){ // mode: 'pct' relative, 'pp' percentage points
+  if(prev==null||cur==null)return '<span class="flat">no comparison</span>';
+  if(mode==='pp'){const d=(cur-prev)*100;const c=Math.abs(d)<0.05?'flat':d>0?'up':'down';return `<span class="${c}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d).toFixed(1)} pp</span>`}
+  if(!prev)return '<span class="flat">—</span>';const d=cur/prev-1;const c=Math.abs(d)<0.005?'flat':d>0?'up':'down';return `<span class="${c}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d*100).toFixed(1)}%</span>`;
+}
+function roasPill(r,be){if(r==null)return '—';const c=r>=be?'p-g':r>=be*0.85?'p-a':'p-r';return `<span class="pill ${c}">${x(r)}</span>`}
+
+function renderPeriods(){
+  const el=$('#periods');el.querySelectorAll('.chip').forEach(c=>c.remove());
+  KEYS.forEach(k=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=P[k].label;b.setAttribute('aria-pressed',k===state.k);el.appendChild(b)});
+  const p=P[state.k];let t=`<b>${p.long}</b> · ${p.days} days`;
+  if(p.prev)t+=` · compared with ${P[p.prev].long}${p.days!==P[p.prev].days?' (per day, periods differ in length)':''}`;
+  if(state.k==='oct')t+=' · *October here includes November 1; calendar months need a new Shopify export';
+  if(state.tab==='acq'&&state.k==='all')t+=' · ad payback uses September 2 – November 29 (no reconciliation for August)';
+  $('#pnote').innerHTML=t;
+}
+
+/* ---------- 1. Overview ---------- */
+function overview(){
+  const p=P[state.k],q=p.prev?P[p.prev]:null;
+  const perDay=(v,pp)=>v/pp.days;
+  const k1=`<div class="kpi"><div class="l">Shopify Net Sales</div><div class="t">store sales after discounts and refunds, by processing date</div><div class="v">${usd(p.net)}</div><div class="d">${q?delta(perDay(p.net,p),perDay(q.net,q))+' per day':'<span class="flat">no comparison</span>'}</div><div class="f">${usd(p.net/p.days)} a day</div></div>`;
+  const k2=`<div class="kpi"><div class="l">D2C orders</div><div class="t">all channels incl. Shop and manual, excl. B2B</div><div class="v">${int(p.orders)}</div><div class="d">${q?delta(perDay(p.orders,p),perDay(q.orders,q))+' per day':'<span class="flat">no comparison</span>'}</div><div class="f">${(p.orders/p.days).toFixed(1)} a day · ${p.canc[0]} cancelled before shipping (${p.canc[1]}%)</div></div>`;
+  const m1=p.mbm/p.base,m2=p.after/p.base;
+  const k3=`<div class="kpi"><div class="l">Margin before marketing</div><div class="t">after product cost, shipping, pick &amp; pack, payment fees</div><div class="v">${usd(p.mbm)}<small>${pct(m1)}</small></div><div class="d">${q?delta(m1,q.mbm/q.base,'pp'):'<span class="flat">no comparison</span>'}</div><div class="f">base: ${usd(p.base)} of order sales · break-even ROAS ${x(1/m1,1)}</div></div>`;
+  const k4=`<div class="kpi"><div class="l">Margin after counted marketing</div><div class="t">after media (Google, Meta, Microsoft) and CJ commissions</div><div class="v">${usd(p.after)}<small>${pct(m2)}</small></div><div class="d">${q?delta(m2,q.after/q.base,'pp'):'<span class="flat">no comparison</span>'}</div><div class="f">not included: salaries, warehouse, agency, partner-code commissions</div></div>`;
+  const reasons=(REASONS[state.k]||[]).map(r=>`<div class="reason"><b>${r[0]}</b><div>${r[1]}</div></div>`).join('');
+  const dec=DTOP.map(d=>`<div><h3>${d[0]}</h3><p>${d[1]}</p><div class="o">Owner: ${d[2]}</div></div>`).join('');
+  return `
+  <section class="card"><h2><span class="num">1</span>Result in money · ${P[state.k].long}</h2><p class="q">Did the result improve in dollars?</p>
+    <div class="grid4">${k1}${k2}${k3}${k4}</div>
+    <p class="note">Shopify Net Sales and the margin model use different bases: Net Sales counts refunds on the day they are processed; the margin counts each period's own orders and their later cancellations. The two are reconciled in “Finance and products”.</p>
+  </section>
+  <section class="card"><h2><span class="num">2</span>Sales and margin by period</h2><p class="q">Per day, so months and weeks are comparable</p><div class="chart">${chart()}</div>
+    <div class="legend"><span><i style="background:#c9d3f3"></i>Shopify Net Sales per day</span><span><i style="background:var(--green)"></i>Margin after counted marketing per day</span><span><i style="background:var(--blue)"></i>selected period</span></div></section>
+  <section class="card"><h2><span class="num">3</span>Why the result changed</h2><p class="q">${state.k==='all'?'Whole period':'Selected period'}</p><div class="reasons">${reasons}</div></section>
+  <section class="card"><h2><span class="num">4</span>Decisions for Lenny</h2><p class="q">Up to three decisions that need VIGO's approval now. The full list with owners and status is in “Decisions and execution”.</p><div class="dec">${dec}</div></section>`;
+}
+function chart(){
+  const ks=KEYS.slice(0,-1),W=900,H=250,pl=56,pr=10,pt=14,pb=40;
+  const vals=ks.map(k=>({k,s:P[k].net/P[k].days,m:P[k].after/P[k].days}));
+  const max=Math.ceil(Math.max(...vals.map(v=>v.s))/1000)*1000;
+  const bw=(W-pl-pr)/ks.length;const y=v=>pt+(H-pt-pb)*(1-v/max);
+  let g='';for(let t=0;t<=max;t+=1000){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="#eef0f3"/><text x="${pl-8}" y="${y(t)+4}" font-size="11" text-anchor="end" fill="#7c8494">$${t/1000}K</text>`}
+  vals.forEach((v,i)=>{const cx=pl+bw*i+bw/2,sel=(state.k===v.k||state.k==='all');
+    g+=`<rect x="${cx-bw*0.3}" y="${y(v.s)}" width="${bw*0.6}" height="${y(0)-y(v.s)}" rx="3" fill="${state.k===v.k?'#3157d5':'#c9d3f3'}"/>`;
+    g+=`<text x="${cx}" y="${y(v.s)-5}" font-size="11" text-anchor="middle" fill="#4a505c">${usdK(v.s)}</text>`;
+    g+=`<circle cx="${cx}" cy="${y(v.m)}" r="5" fill="#16834f"/><text x="${cx+8}" y="${y(v.m)+4}" font-size="10.5" fill="#16834f">${usdK(v.m)}</text>`;
+    g+=`<text x="${cx}" y="${H-pb+16}" font-size="11.5" text-anchor="middle" fill="${state.k===v.k?'#3157d5':'#4a505c'}" font-weight="${state.k===v.k?700:500}">${P[v.k].label}</text>`;
+    g+=`<text x="${cx}" y="${H-pb+30}" font-size="10" text-anchor="middle" fill="#7c8494">${pct(P[v.k].after/P[v.k].base,0)} left</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net sales and margin after marketing per day by period">${g}</svg>`;
+}
+
+/* ---------- 2. Finance ---------- */
+function finance(){
+  const p=P[state.k];
+  const gn=`<div class="tw"><table><thead><tr><th>Shopify, by processing date</th><th>$</th><th>% of gross</th></tr></thead><tbody>
+    <tr><td>Gross sales</td><td>${usd(p.gross)}</td><td>100%</td></tr>
+    <tr class="sub"><td>Discounts</td><td>−${usd(p.disc)}</td><td>${pct(p.disc/p.gross)}</td></tr>
+    <tr class="sub"><td>Product refunds processed in the period<span class="s">cancellations and returns, products only — tax and shipping refunds excluded</span></td><td>−${usd(p.ret)}</td><td>${pct(p.ret/p.gross)}</td></tr>
+    <tr class="tot"><td>Shopify Net Sales</td><td>${usd(p.net)}</td><td>${pct(p.net/p.gross)}</td></tr></tbody></table></div>
+    <p class="note">The refund share is money refunded in the period ÷ gross sales of the period. It is not the share of buyers who returned something: a refund on an older order lands in the month it is processed.</p>`;
+  let mb;
+  if(state.k==='all'){
+    const rows=[['Order sales (period’s orders, after cancellations and refunds)',379883,'base'],['Product cost (LC)',-149860],['Shipping (VIGO file, per unit)',-110866],['Pick & pack (per unit)',-17820],['Payment fees (2.5% estimate)',-9759],['Shipping paid by customers',4073],['Margin before marketing',95651,'tot'],['Media: Google, Meta, Microsoft',-p.media_total],['Partner commissions: CJ',-p.partner],['Margin after counted marketing',64272,'tot']];
+    mb=`<div class="wf">${rows.map(r=>{const w=Math.abs(r[1])/379883*100;const col=r[2]==='tot'?'#16834f':r[2]==='base'?'#3157d5':r[1]<0?'#e7a2a6':'#9fd3b6';
+      return `<div class="row ${r[2]==='tot'?'tot':''}"><div>${r[0]}</div><div class="bar-o"><i style="left:0;width:${w}%;background:${col}"></i></div><div class="num">${r[1]<0?'−':''}${usd(Math.abs(r[1]))}</div><div class="num">${pct(Math.abs(r[1])/379883)}</div></div>`}).join('')}</div>`;
+  } else {
+    mb=`<div class="tw"><table><thead><tr><th>${p.long}</th><th>$</th><th>% of order sales</th></tr></thead><tbody>
+    <tr><td>Order sales (period’s orders)</td><td>${usd(p.base)}</td><td>100%</td></tr>
+    <tr class="tot"><td>Margin before marketing</td><td>${usd(p.mbm)}</td><td>${pct(p.mbm/p.base)}</td></tr>
+    <tr class="sub"><td>Media: Google, Meta, Microsoft</td><td>−${usd(p.media_total)}</td><td>${pct(p.media_total/p.base)}</td></tr>
+    <tr class="sub"><td>Partner commissions: CJ</td><td>−${usd(Math.max(0,p.partner))}</td><td>${pct(Math.max(0,p.partner)/p.base)}</td></tr>
+    <tr class="tot"><td>Margin after counted marketing</td><td>${usd(p.after)}</td><td>${pct(p.after/p.base)}</td></tr></tbody></table></div>
+    <p class="note">The cost breakdown (product, shipping, pick &amp; pack, fees) is published for the whole period only — select “All period”.</p>`;
+  }
+  const recon=`<div class="callout"><b>Three sales bases, one reconciliation (all period).</b> Shopify Net Sales <b>$377,862</b> (refunds by processing date) → margin model <b>$379,883</b> (+$2,021: the model counts each period’s own orders with their later cancellations, while Net Sales counts refunds on the day they are processed, including refunds on orders placed before August 1) → order value by channel <b>$396.8K</b> (+$16.9K: <b>not yet explained</b> — tax treatment and completeness of refunds in this base are being checked). Use $377,862 for “how much the store sold”, $379,883 for margin, $396.8K only for channel shares.</div>`;
+  const pg=`<div class="tw"><table><thead><tr><th>Product group · all period</th><th>Order sales</th><th>Margin before marketing</th><th>≈ Margin, $</th></tr></thead><tbody>
+    ${PG.map(r=>`<tr><td>${r[0]}</td><td>$${r[1].toFixed(1)}K</td><td>${typeof r[2]==='number'?r[2]+'%':r[2]+'%'}</td><td>${typeof r[2]==='number'?'$'+(r[1]*r[2]/100).toFixed(1)+'K':'$'+(r[1]*0.30).toFixed(1)+'–'+(r[1]*0.37).toFixed(1)+'K'}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tw" style="margin-top:14px"><table><thead><tr><th>Order type · all period, excl. cancelled</th><th>Orders</th><th>Average order</th><th>Margin per order</th><th>Margin, %</th></tr></thead><tbody>
+    ${OT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${usd(r[2])}</td><td>${typeof r[3]==='number'&&r[3]<10?'$'+r[3].toFixed(1):usd(r[3])}</td><td>${r[4]}%</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">Margin by product group is published as a percentage only; dollars are approximate (sales × %). Orders and margin per order by group need a re-cut of the margin model.</p>`;
+  const groups={canc:'Cancelled before shipping',rma:'Returned after delivery',ship:'Delivery problems and damage',other:'Other'};
+  let lt='';['canc','rma','ship','other'].forEach(g=>{const rs=p.refunds.filter(r=>r.grp===g);const sum=rs.reduce((a,r)=>a+r.value,0);
+    lt+=`<tr class="grp-h"><td colspan="3">${groups[g]} · ${usdK(sum)}</td></tr>`+rs.map(r=>`<tr><td>${r.name}</td><td>${r.value?usdK(r.value):'—'}</td><td>${r.n!=null?r.n:''}</td></tr>`).join('')});
+  const losses=`<div class="grid2"><div class="tw"><table><thead><tr><th>Refunded money by reason, by refund date</th><th>$</th><th>${state.k==='all'?'Refunds':''}</th></tr></thead><tbody>${lt}
+    <tr class="tot"><td>Total refunded (incl. tax and shipping)</td><td>${usdK(p.refund_total)}</td><td>${state.k==='all'?118:''}</td></tr></tbody></table><p class="note">By refund date, so it includes refunds on orders placed earlier. The card on the right counts the period’s own orders — the two counts differ by design.</p></div>
+    <div><div class="kpi"><div class="l">Orders cancelled before shipping</div><div class="t">share of the period’s orders</div><div class="v">${p.canc[0]}<small>${p.canc[1]}%</small></div></div>
+    <div class="kpi" style="margin-top:12px"><div class="l">Orders with a 100% code</div><div class="t">gifts and transit-damage replacements; carrier claims may recover part</div><div class="v">${p.free[0]}<small>${usd(p.free[1])}</small></div></div>
+    <div class="callout warn">Shower enclosures: 24 of 51 orders since August 1 were fully cancelled, 17 of them by the team. Before promoting the category VIGO needs the reasons and a list of SKUs it can reliably ship.</div></div></div>`;
+  const sc=`<div class="grid2"><div class="tw"><table><thead><tr><th>Freight scenario · all period</th><th>Margin before marketing</th><th>Break-even ROAS</th></tr></thead><tbody>
+    <tr><td>Base: $300 LTL per unit (VIGO file)<span class="s">rates include residential and liftgate fees, vary by zone</span></td><td>${usd(95651)} · ${pct(BE_BASE)}</td><td><b>${x(1/BE_BASE,1)}</b></td></tr>
+    <tr><td>Alternative: $300 per shipment<span class="s">≈$15K lower shipping cost (multi-door orders)</span></td><td>${usd(110651)} · ${pct(BE_ALT)}</td><td><b>${x(1/BE_ALT,1)}</b></td></tr></tbody></table>
+    <p class="note">Asked on November 25; on December 3 VIGO confirmed fees and zones but not per unit vs per shipment. Campaigns between 3.4× and 4.0× (e.g. Microsoft 3.6× on Nov 23–29) pay back only under the alternative.</p></div>
+    <div class="tw"><table><thead><tr><th>Discount codes · all period</th><th>Value</th></tr></thead><tbody>
+    <tr><td>Discounts, % of gross sales</td><td>3.9%</td></tr>
+    <tr><td>D2C orders with a code<span class="s">code groups add up to 935 orders vs 931 D2C orders — 4 to reconcile</span></td><td>39.0%</td></tr>
+    <tr><td>VIGO5 (public code)</td><td>149 orders</td></tr>
+    <tr><td>Personal partner and ambassador codes<span class="s">commissions unknown — not in the margin</span></td><td>91 orders · $56.1K gross</td></tr>
+    <tr><td>Coupon and cashback sites<span class="s">never the first visit, only the last</span></td><td>22 orders</td></tr></tbody></table></div></div>`;
+  return `
+  <section class="card"><h2><span class="num">1</span>From gross to net sales · ${p.long}</h2><p class="q">How much of gross sales stays after discounts and refunds?</p>${gn}</section>
+  <section class="card"><h2><span class="num">2</span>From order sales to margin · ${p.long}</h2><p class="q">Where the margin goes</p>${mb}${recon}</section>
+  <section class="card"><h2><span class="num">3</span>Products and order types</h2><p class="q">Which products are profitable to sell?</p>${pg}</section>
+  <section class="card"><h2><span class="num">4</span>Losses · ${p.long}</h2><p class="q">Team cancellations, customer cancellations, returns after delivery, damage</p>${losses}</section>
+  <section class="card"><h2><span class="num">5</span>Shipping scenarios and discount codes</h2><p class="q">Where a price, discount or fulfilment change gives more money</p>${sc}</section>`;
+}
+
+/* ---------- 3. Acquisition ---------- */
+const CHN={google:'Google Ads',microsoft:'Microsoft Ads',meta:'Meta Ads'};
+function custTable(tsp){const P0=P.all;return `<div class="tw" style="margin-top:12px"><table><thead><tr><th>New customers from ads · Sep 2 – Nov 29</th><th>New customers</th><th>Spend</th><th>CAC</th><th>Their 1st-order margin<span class="s">25% of their own first orders</span></th><th>Difference per customer</th></tr></thead><tbody>
+${Object.keys(CHN).map(c=>{const n=NCH[c],sp=P0.ads[c].spend,cac=sp/n[0],d=n[1]-cac;return `<tr><td>${CHN[c]}</td><td>${n[0]}</td><td>${usd(sp)}</td><td>${usd(cac)}</td><td>${usd(n[1])}</td><td class="${d>=0?'up':'down'}">${d>=0?'+':'−'}${usd(Math.abs(d))}</td></tr>`}).join('')}
+<tr class="tot"><td>All ads</td><td>89</td><td>${usd(tsp)}</td><td>${usd(tsp/89)}</td><td>$135</td><td class="down">−${usd(Math.abs(135-tsp/89))}</td></tr></tbody></table></div>`}
+function acq(){
+  const p=P[state.k];
+  const spendRows=Object.keys(CHN).map(c=>`<tr><td>${CHN[c]}</td><td>${usd(p.media[c])}</td><td>${pct(p.media[c]/p.media_total,0)}</td><td>${usd(p.media[c]/p.days)}</td></tr>`).join('');
+  let s1=`<div class="tw"><table><thead><tr><th>Media spend · ${p.long}</th><th>Spend</th><th>Share</th><th>Per day</th></tr></thead><tbody>${spendRows}
+    <tr class="tot"><td>Total media</td><td>${usd(p.media_total)}</td><td>100%</td><td>${usd(p.media_total/p.days)}</td></tr>
+    <tr class="sub"><td>Partner commissions (CJ)</td><td>${usd(Math.max(0,p.partner))}</td><td></td><td></td></tr>
+    <tr class="sub"><td>Media, % of order sales</td><td>${pct(p.media_total/p.base)}</td><td></td><td></td></tr></tbody></table></div>`;
+  if(state.k==='all')s1+=`<p class="note">August spend (${usd(P.aug.media_total)}) has no reconciliation — GA4 was not collecting purchases. Payback below uses September 2 – November 29 spend: ${usd(Object.values(p.ads).reduce((a,c)=>a+c.spend,0))}.</p>`;
+  let s2;
+  if(state.k==='aug'){s2=`<div class="callout warn">August has no Shopify + GA4 reconciliation (GA4 was not collecting purchases), so ROAS, CAC and payback start on September 2. Account numbers for August: Google ${x(41563/9386.62,1)} (account), Meta ${x(12054/757.46,1)} (account, mostly view-through).</div>`}
+  else{
+    const be=1/BE_BASE,beA=1/BE_ALT;
+    const rows=Object.keys(CHN).map(c=>{const a=p.ads[c];const r=a.spend?a.value/a.spend:null;const romi=a.spend?(a.value*0.25-a.spend)/a.spend:null;
+      let acc='—';if(a.acc){const ar=a.acc.value/a.acc.spend;acc=`${usdK(a.acc.value)} · ${x(ar,1)}`+(a.acc.note?`<span class="s">${a.acc.note}; vs reconciliation for the same months ×${(a.acc.value/a.acc.recon_same).toFixed(1)}</span>`:`<span class="s">${a.value?'×'+(a.acc.value/a.value).toFixed(1)+' of reconciled value':'reconciled value is 0'}</span>`)}
+      else if(c==='microsoft')acc='<span class="s">November conversions not exported</span>';
+      let nc='',cac='',fom='';if(state.k==='all'){const n=NCH[c];nc=n[0];cac=usd(a.spend/n[0]);fom=usd(n[1]);}
+      return `<tr><td>${CHN[c]}</td><td>${usd(a.spend)}</td><td>${a.orders}</td><td>${usd(a.value)}</td><td>${roasPill(r,be)}</td><td>${romi==null?'—':(romi*100).toFixed(0)+'%'}</td><td>${acc}</td></tr>`}).join('');
+    const tsp=Object.values(p.ads).reduce((a,c)=>a+c.spend,0),tv=Object.values(p.ads).reduce((a,c)=>a+c.value,0),to=Object.values(p.ads).reduce((a,c)=>a+c.orders,0);
+    const tr=tv/tsp;
+    s2=`<div class="tw"><table><thead><tr><th>Channel · ${state.k==='all'?'Sep 2 – Nov 29':p.long}</th><th>Spend</th><th>Orders<span class="s">reconciled</span></th><th>Order value<span class="s">reconciled</span></th><th>ROAS<span class="s">Shopify + GA4</span></th><th>ROMI<span class="s">modelled, 25%</span></th><th>Account claims<span class="s">own window, for tuning only</span></th></tr></thead><tbody>${rows}
+      <tr class="tot"><td>All paid</td><td>${usd(tsp)}</td><td>${to}</td><td>${usd(tv)}</td><td>${roasPill(tr,be)}</td><td>${((tv*0.25-tsp)/tsp*100).toFixed(0)}%</td><td><span class="s">not summed: one purchase can sit in several accounts</span></td></tr></tbody></table></div>${state.k==='all'?custTable(tsp):''}
+      <div class="grid4" style="margin-top:12px">
+        <div class="kpi"><div class="l">Break-even ROAS</div><div class="t">base 25.2% margin / alternative ≈29.1%</div><div class="v">${x(be,1)}<small>/ ${x(beA,1)}</small></div><div class="f">Microsoft orders carry ≈34% margin → ≈3× for that channel; Meta — 6 orders, too few</div></div>
+        <div class="kpi"><div class="l">New customers from ads</div><div class="t">first non-cancelled order, reconciled channel</div><div class="v">${p.newc_ads}<small>of ${p.newc} new</small></div><div class="f">${p.newc_ads<20?'small sample — read as a direction, not a result':'channel split only for the whole period'}</div></div>
+        <div class="kpi"><div class="l">Cost per new customer (CAC)</div><div class="t">media spend ÷ new customers from ads</div><div class="v">${usd(tsp/p.newc_ads)}</div><div class="f">their first-order margin ≈${usd(p.fom)} → ${(p.fom-tsp/p.newc_ads)>=0?'+':'−'}${usd(Math.abs(p.fom-tsp/p.newc_ads))} per customer</div></div>
+      </div>`;
+  }
+  let s3=`<div class="tw"><table><thead><tr><th>Google · Sep 2 – Nov 29</th><th>Spend</th><th>Orders</th><th>Order value</th><th>ROAS<span class="s">reconciled</span></th><th>Account ROAS</th></tr></thead><tbody>
+    <tr><td>Brand Search<span class="s">people already searching for VIGO — part would buy anyway</span></td><td>${usd(BS.brand[0])}</td><td>${BS.brand[1]}</td><td>${usd(BS.brand[2])}</td><td>${roasPill(BS.brand[2]/BS.brand[0],1/BE_BASE)}</td><td>${x(BS.brand[3]/BS.brand[0],1)}</td></tr>
+    <tr><td>PMax + Shopping<span class="s">brand not excluded from PMax yet</span></td><td>${usd(BS.pmax[0])}</td><td>${BS.pmax[1]}</td><td>${usd(BS.pmax[2])}</td><td>${roasPill(BS.pmax[2]/BS.pmax[0],1/BE_BASE)}</td><td>${x(BS.pmax[3]/BS.pmax[0],1)}</td></tr></tbody></table></div>`;
+  if(BW[state.k])s3+=`<p class="note">${p.long}: Brand ${x(BW[state.k][0])} · PMax + Shopping ${x(BW[state.k][1])} (reconciled).</p>`;
+  const totO=p.ch.reduce((a,c)=>a+c.orders,0),totV=p.ch.reduce((a,c)=>a+c.value,0);
+  const s4=`<div class="tw"><table><thead><tr><th>Last-visit channel · ${p.long}</th><th>Orders</th><th>Share of orders</th><th>Order value</th><th>Share of value</th></tr></thead><tbody>
+    ${p.ch.map(c=>`<tr class="${c.grp==='paid'?'hl':''}"><td>${c.name}</td><td>${c.orders}</td><td>${pct(c.orders/totO)}</td><td>${usdK(c.value)}</td><td>${pct(c.value/totV)}</td></tr>`).join('')}
+    <tr class="tot"><td>All D2C orders</td><td>${totO}</td><td>100%</td><td>${usdK(totV)}</td><td>100%</td></tr></tbody></table></div>
+    <p class="note">Base: order value by order date after cancellations and refunds ($396.8K for the whole period) — used only for shares. “Search” is organic search plus ad clicks that lost their tags; Google Shopping by feed tag is shown separately. Because Google tags were in the tracking template, part of Google’s ad clicks sit in Direct and Search, so “Direct and search carry sales” is a weaker conclusion than it looks.</p>
+    <div class="tw" style="margin-top:14px"><table><thead><tr><th>Path to purchase · all period, Shopify visit path</th><th>First visit: orders</th><th>Last visit: orders</th><th>Role</th></tr></thead><tbody>
+    ${JN.map(r=>{const a=r[1][0],b=r[2][0];const role=a===0?'intercepts':a>b*1.3?'brings in':b>a*1.3?'closes':'brings in and closes';return `<tr><td>${r[0]}</td><td>${a} · ${usdK(r[1][1])}</td><td>${b} · ${usdK(r[2][1])}</td><td>${role}</td></tr>`}).join('')}
+    <tr class="sub"><td>Path not saved</td><td colspan="2">88 orders · $45.3K (9.5% of orders, 11.4% of value)</td><td></td></tr></tbody></table></div>
+    <p class="note">The visit path is not the reconciliation: it sees only tagged ad clicks (e.g. 23 Google Ads last visits vs 72 reconciled orders).</p>`;
+  const s5=`<div class="grid2"><div class="tw"><table><thead><tr><th>Google campaigns · account data, Aug 1 – Nov 29</th><th>Spend</th><th>Conv.</th><th>Account ROAS</th></tr></thead><tbody>
+    ${GC.map(r=>`<tr><td>${r[0]}<span class="s">${r[1]}</span></td><td>${usd(r[2])}</td><td>${r[3]}</td><td>${x(r[4]/r[2],1)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Meta campaigns · account data, Aug 1 – Nov 29</th><th>Spend</th><th>Purch.</th><th>Account ROAS</th></tr></thead><tbody>
+    ${MC.map(r=>`<tr><td>${r[0]}<span class="s">${r[1]}</span></td><td>${usd(r[2])}</td><td>${r[3]}</td><td>${x(r[4]/r[2],1)}</td></tr>`).join('')}</tbody></table></div></div>
+    <p class="note">Account numbers use each platform’s own window (Google 30-day click; Meta 7-day click or 1-day view) and are for campaign tuning only — not business results. Meta’s account value is mostly view-through: 43 of 53 purchases in Sep–Oct. Campaign-level reconciled ROAS: Google PMax top 20% and Brand are in the v1 dashboard.</p>`;
+  return `
+  <section class="card"><h2><span class="num">1</span>Spend and budget split</h2><p class="q">Where the money went</p>${s1}</section>
+  <section class="card"><h2><span class="num">2</span>Channel comparison: payback and customers</h2><p class="q">Which budget to keep, where to test more, and when to stop</p>${s2}</section>
+  <section class="card"><h2><span class="num">3</span>Google Brand vs PMax and Shopping</h2><p class="q">Brand mostly captures existing demand; PMax and Shopping should find new buyers</p>${s3}</section>
+  <section class="card"><h2><span class="num">4</span>Where orders came from</h2><p class="q">Shares of orders and of dollars, side by side</p>${s4}</section>
+  <section class="card"><h2><span class="num">5</span>Campaign details (ad accounts)</h2><p class="q">For tuning campaigns, not for business decisions</p>${s5}</section>`;
+}
+
+/* ---------- 4. Site ---------- */
+function site(){
+  const p=P[state.k];
+  const steps=[['Sessions',0],['Added to cart',1],['Reached checkout',2],['Purchased',3]];
+  const fun=(name,a)=>`<div><h3 style="margin:0 0 8px;font-size:13.5px">${name}</h3><div class="fun">${steps.map(([l,i])=>{const w=i===0?100:a[i]/a[0]*100*20;const conv=i===0?'':pct(a[i]/a[i-1]);return `<div class="st"><div>${l}</div><div class="b"><i style="width:${Math.max(2,Math.min(100,w))}%"></i><span style="color:${w>12?'#fff':'#14161a'};left:${w>12?8:Math.min(100,w)+2}%">${int(a[i])}</span></div><div class="r">${i===0?'':conv+' of prev.'}</div></div>`}).join('')}
+    <div class="st"><div><b>Share of sessions with a purchase</b></div><div></div><div class="r"><b>${pct(a[3]/a[0],2)}</b></div></div></div></div>`;
+  const ph=p.funnel_dev.phone,dk=p.funnel_dev.desktop;
+  const atcP=ph[1]/ph[0],atcD=dk[1]/dk[0],ckP=ph[3]/ph[2],ckD=dk[3]/dk[2];
+  const s1=`<div class="grid2">${fun('Phone',ph)}${fun('Desktop',dk)}</div>
+    <p class="note">Bars after “Sessions” are scaled ×20 so the later steps are visible. Whole site: ${int(p.sessions)} sessions → ${int(p.cart)} with a cart → ${int(p.chk)} with checkout → ${int(p.done)} with a purchase (${pct(p.done/p.sessions,2)}). Tablets are in the total but not shown. The ${int(p.orders)} D2C orders (incl. Shop app and manual orders) are in “Business overview”.</p>`;
+  const s2=`<div class="grid4">
+    <div class="kpi"><div class="l">Add to cart: phone vs desktop</div><div class="t">share of sessions that added a product</div><div class="v">${pct(atcP,2)}<small>vs ${pct(atcD,2)}</small></div><div class="f">phone reaches ${(atcP/atcD*100).toFixed(0)}% of the desktop level</div></div>
+    <div class="kpi"><div class="l">Purchase after checkout: phone vs desktop</div><div class="t">sessions with a purchase ÷ sessions with checkout</div><div class="v">${pct(ckP)}<small>vs ${pct(ckD)}</small></div><div class="f">${ckP>=ckD?'phone is not worse once in checkout':'phone loses buyers in checkout too'}</div></div></div>
+    <div class="callout">The biggest gap is <b>before the cart</b>: choosing a product and variant on the product page. Checkout itself works on the phone. First research priority: the mobile product page.</div>`;
+  const s3=`<div class="obs">
+    <div><h3>Add to cart is blocked on mobile when a variant is already shown as selected <span class="pill p-r">confirmed</span></h3><p>On screens up to 767 px the first tap returns “Please select required options” and the cart stays empty, even with “Finish: Matte Black” selected and when the shopper arrived from Google Shopping with the variant in the link. Reproduced on the live site on December 4 and seen in recordings (Davidson, Bristol, Hart, Elan). Desktop does not have this step. Size of the effect is unknown.</p></div>
+    <div><h3>Clarity counts blocked taps as “Add to cart” <span class="pill p-a">analytics</span></h3><p>Mobile Add to cart in Clarity is overstated, so the fix above cannot be measured without separate blocked and successful add-to-cart events.</p></div>
+    <div><h3>Shipping Protection is switched on by the cart script <span class="pill p-a">test</span></h3><p>The script turns protection on once per session; its price shows twice. The share of orders with protection rose from 23% to 46% (Sep → Nov) while cart → checkout fell from 78% to 68% — a signal, not proof. Proposed: an A/B test of default on vs off, decided on margin across all carts.</p></div>
+    <div><h3>The product description line in search and catalog cards is not clickable <span class="pill p-n">low impact</span></h3><p>At least 84 dead taps in 30 days on mobile search — about a quarter of all dead taps there. Shoppers lose a tap, not a purchase.</p></div></div>
+    <p class="note">Full write-up with screenshots and recording links: “VIGO mobile site errors” document (December 4).</p>`;
+  const s4=`<div class="tw"><table class="txt"><thead><tr><th>Test</th><th>Main metric</th><th>Status</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Mobile product page: first tap adds the selected SKU; clear “Select a finish” before a choice</td><td>Share of mobile sessions on affected product pages with a successful add to cart</td><td><span class="pill p-n">proposed</span></td><td>—</td></tr>
+    <tr><td>Shipping Protection default on vs off (same presentation)</td><td>Margin across all carts in each group</td><td><span class="pill p-n">needs margin data</span></td><td>—</td></tr>
+    <tr><td>Progressive discount on finish collections (3/7/10%)</td><td>Multi-item orders and margin per order</td><td><span class="pill p-b">approved, Jan–Feb</span></td><td>—</td></tr></tbody></table></div>`;
+  return `
+  <section class="card"><h2><span class="num">1</span>Phone and desktop funnels · ${p.long}</h2><p class="q">Sessions → cart → checkout → purchase, count and step conversion</p>${s1}</section>
+  <section class="card"><h2><span class="num">2</span>Biggest gap</h2><p class="q">Which change can bring more purchases from the traffic we already have?</p>${s2}</section>
+  <section class="card"><h2><span class="num">3</span>What the Clarity recordings show</h2><p class="q">Mobile, last 30 days, checked December 3–4</p>${s3}</section>
+  <section class="card"><h2><span class="num">4</span>Tests</h2><p class="q">What is running, what it is measured by, and what it gave</p>${s4}</section>`;
+}
+
+/* ---------- 5. Decisions ---------- */
+function dec(){
+  const G={needs:'Needs a decision from VIGO',work:'In progress',checked:'Result checked'};
+  const st=s=>{const c=/Checked/.test(s)?'p-g':/Waiting/.test(s)?'p-a':/Approved/.test(s)?'p-b':'p-n';return `<span class="pill ${c}">${s}</span>`};
+  let rows='';['needs','work','checked'].forEach(g=>{rows+=`<tr class="grp-h"><td colspan="7">${G[g]}</td></tr>`+DEC.filter(d=>d[0]===g).map(d=>`<tr><td><b>${d[1]}</b><span class="s">${d[2]}</span></td><td>${d[3]}</td><td>${d[4]}</td><td>${st(d[5])}</td><td>${d[6]}</td><td>${d[7]}</td></tr>`).join('')});
+  return `<section class="card"><h2><span class="num">1</span>Decisions and execution</h2><p class="q">Who takes the next step, and when we will see whether it worked. Owners and deadlines marked “to confirm” are proposals until VIGO and Netpeak confirm them.</p>
+    <div class="tw"><table class="txt"><thead><tr><th>Decision · basis</th><th>Owner</th><th>Deadline</th><th>Status</th><th>Success criterion</th><th>Actual result</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
+function render(){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===state.tab));
+  renderPeriods();
+  const f={overview,finance,acq,site,dec}[state.tab]||overview;
+  $('#main').innerHTML=f();
+  $('#periods').style.display=state.tab==='dec'?'none':'flex';$('#pnote').style.display=state.tab==='dec'?'none':'block';
+  try{history.replaceState(null,'','#tab='+state.tab+'&p='+state.k)}catch(e){}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){state.tab=t.dataset.tab;render();window.scrollTo({top:0});return}
+  const c=e.target.closest('.chip');if(c){state.k=c.dataset.k;render();}});
+render();
+</script>
+</body>
+</html>
