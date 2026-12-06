@@ -63,7 +63,8 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 <section class="card" id="shipping"><h2>3 · Shipping</h2><ul>
 <li>Shipping and pick &amp; pack per unit from VIGO’s cost file (rates include residential and liftgate fees, averaged across zones); customer-paid shipping from Shopify.</li>
 <li><b>Scenario:</b> if $300 LTL is per shipment, cost is ≈$15K lower: margin 25.2% → 29.1%, break-even 4.0× → 3.4×. Verify on carrier invoices for multi-door orders.</li>
-<li><b>Next:</b> carrier invoices by order to build the LTL / Ground table (shipments, units, invoice, paid by customer, net cost per shipment, damage, compensation, margin per order).</li></ul></section>
+<li><b>LTL vs Ground (added December 6):</b> Shopify sales by SKU and day (export of December 6) joined with the VIGO cost file: ship type, shipping rate, pick &amp; pack and LC per unit, applied to net items sold (after cancellations and returns; refunds on the day processed). Payment fees 2.5% of net sales. Includes the 7 B2B orders. Whole period reconciles to the margin model within 0.4% (shipping $110,377 vs $110,866; pick &amp; pack $17,735 vs $17,820). Margin is by product, not by order; Shipping/Glass Protection and refunds without a SKU are shown separately.</li>
+<li><b>Next:</b> carrier invoices by order (actual LTL and Ground cost per shipment, damage, compensation) and shipping paid by customers by type.</li></ul></section>
 <section class="card" id="marketing"><h2>4 · Marketing payback</h2><ul>
 <li>Window September 2 – November 29 (reconciliation available). Reconciled sales — Shopify + GA4, after cancellations and refunds.</li>
 <li><b>ROMI</b> = (reconciled sales × 25% − spend) ÷ spend. <b>CAC</b> = spend ÷ new customers from the channel. <b>1st-order margin</b> = 25% of those customers’ own first orders. <b>Left after CAC</b> = 1st-order margin − CAC.</li>
