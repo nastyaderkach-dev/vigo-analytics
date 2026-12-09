@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>VIGO · Marketing plan, December 2026 – March 2027</title>
+<title>VIGO · Marketing activities calendar: December – February</title>
 <style>
 :root{--fg:#0f1115;--fg2:#555b66;--fg3:#8b919c;--line:#e8eaee;--bg:#f6f6f4;--card:#fff;--red:#d6453d;--green:#23845a;--green-l:#eaf6ef}
 *{box-sizing:border-box}
@@ -185,7 +185,7 @@ details.big[open]>summary{margin-bottom:20px}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><b>VIGO · Plan Dec – Mar</b><nav id="nav"></nav><select id="whosel" aria-label="Highlight a participant"><option value="">Everyone</option></select></div></header>
+<header class="top"><div class="in"><b>VIGO · Marketing calendar</b><nav id="nav"></nav><select id="whosel" aria-label="Highlight a participant"><option value="">Everyone</option></select></div></header>
 <div class="wrap" id="app"></div>
 <script>
 const O={
@@ -434,8 +434,8 @@ let sel=null;
 /* sections */
 function secOverview(){
  const rows=ORDER.map(k=>{const s=S[k],[c]=IC[k];return `<a class="it" href="#s-${k}" style="--c:${c}"><div class="n">${s.n}</div><div class="tt">${SHORT[k]}</div><div class="pn"><b>${PROB[k][0]}</b><span>${PROB[k][1]}</span></div><div class="gl">${GOAL[k]}</div><div class="wh">${WHEN[k][0]}<span>${WHEN[k][1]}</span></div></a>`}).join('');
- return `<section class="sl" id="overview"><p class="eb">VIGO · Marketing plan · December 2026 – March 2027</p><h1>Six initiatives.<br>One calendar.</h1>
- <p class="lead">What we do, in what order, who does it — and the one number each initiative has to move.</p>
+ return `<section class="sl" id="overview"><p class="eb">VIGO · December 2026 – February 2027</p><h1>Marketing activities calendar</h1>
+ <p class="lead">December, January, February: what we do, in what order, who does it — and the one number each activity has to move.</p>
  <div class="big4"><div><b>Jan 5</b><span>ads relaunch on the new geography with the sets offer</span></div><div><b>4</b><span>launch dates: Jan 5 · Jan 11 · Jan 12 · Feb 2</span></div><div><b>10</b><span>approvals from VIGO, first batch Dec 16</span></div><div><b>11</b><span>people and teams, ≈ 3 months</span></div></div>
  <div class="list"><div class="hd"><div>#</div><div>Initiative</div><div>The problem</div><div>Goal</div><div>When</div></div>${rows}</div></section>`}
 function secRoadmap(){
