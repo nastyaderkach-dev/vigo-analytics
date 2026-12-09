@@ -195,7 +195,6 @@ const O={
  ppc:['Netpeak PPC','#2b8a3e'],
  ret:['Netpeak Retention (Klaviyo)','#7048e8'],
  cro:['Netpeak CRO','#0c8599'],
- seo:['Netpeak SEO','#5c940d'],
  agency:['Cold email agency','#9c36b5'],
  vigo:['VIGO · Lenny & Terry','#343a40'],
  sales:['VIGO · B2B manager (to agree)','#e67700'],
@@ -219,29 +218,26 @@ const L={
 /* task: [stream, title, owners[], start, end, hours, kind] kind: 'm' milestone, 'd' done */
 const T=[
  ['prep','Plan to the team; owners confirm dates and hours',['nastya'],'2026-12-10','2026-12-11',3],
- ['prep','Owners confirm or correct their tasks and hours',['ihor','mariia','ppc','ret','cro','seo'],'2026-12-10','2026-12-11',3],
+ ['prep','Owners confirm or correct their tasks and hours',['ihor','mariia','ppc','ret','cro'],'2026-12-10','2026-12-11',3],
  ['prep','Plan to Lenny and Terry with the approvals list',['nastya'],'2026-12-11','2026-12-11',1,'m'],
  ['prep','Approvals from VIGO, in two batches (Dec 16 and Dec 23)',['vigo'],'2026-12-14','2026-12-23',4],
  ['prep','Plan v2 with approvals; weekly status from here',['nastya'],'2026-12-17','2026-12-17',1,'m'],
 
- ['mob','Mobile conversion research (dashboard section)',['nastya'],'2026-12-01','2026-12-09',10,'d'],
- ['mob','Fix: first tap adds the selected variant on mobile product pages',['ihor'],'2026-12-10','2026-12-18',8],
- ['mob','Events: blocked vs successful add to cart (GA4, Clarity)',['ihor','cro'],'2026-12-10','2026-12-18',6],
- ['mob','QA of the fix on phones; before/after check',['cro'],'2026-12-17','2026-12-22',4],
- ['mob','Mobile retargeting creatives: vertical, product + finish',['mariia'],'2026-12-14','2026-12-18',8],
- ['mob','Warm-up emails: added to cart, browsed product, abandoned checkout',['ret'],'2026-12-14','2026-12-30',12],
- ['mob','Approval: retargeting test budget and email copy',['vigo'],'2026-12-16','2026-12-16',1,'m'],
- ['mob','Meta retargeting test, mobile placements, $12–15/day, 30 days',['ppc'],'2026-12-22','2027-01-21',6],
- ['mob','Weekly read-out in the dashboard',['nastya'],'2027-01-04','2027-02-26',8],
 
- ['geo','Geography: margin after shipping by state and province; Canada funnel',['nastya'],'2026-12-10','2026-12-15',8],
- ['geo','Canada checkout test: currency, shipping, duties, address',['cro'],'2026-12-10','2026-12-15',4],
- ['geo','Approval: Canada in acquisition; offer calendar for ads; January media split',['vigo'],'2026-12-16','2026-12-16',1,'m'],
+
+ ['bg','Fix: first tap adds the selected variant on mobile product pages',['ihor'],'2026-12-10','2026-12-18',8],
+ ['bg','Check the fix on phones (add-to-cart events)',['cro'],'2026-12-17','2026-12-22',4],
+ ['bg','Standard Klaviyo flows: added to cart, browsed product, abandoned checkout',['ret'],'2026-12-14','2027-01-08',12],
+ ['geo','Margin after shipping by state — input for Terry’s geography',['nastya'],'2026-12-10','2026-12-15',6],
+ ['geo','Request: updated ad geography from Terry — where VIGO sells and ships',['nastya'],'2026-12-10','2026-12-10',1],
+ ['geo','Updated ad geography (Terry)',['vigo'],'2026-12-16','2026-12-16',1,'m'],
  ['geo','Offer calendar in ads: December Sale → sets → collections; Pro for trade audiences',['nastya','ppc'],'2026-12-10','2026-12-15',4],
- ['geo','Meta targeting: exclude warranty and order-tracking visitors and recent buyers; buyer lookalikes',['ppc'],'2026-12-17','2026-12-23',6],
  ['geo','Shopping feed: drop SKUs that cannot ship; finish and size in titles',['ppc','ops'],'2026-12-14','2027-01-08',8],
- ['geo','December Sale ends; switch ads to evergreen copy (Jan 1–4)',['ppc'],'2026-12-31','2026-12-31',1,'m'],
- ['geo','Monthly geo, targeting and offer review',['ppc','nastya'],'2027-02-08','2027-02-08',2,'m'],
+ ['geo','Rebuild Google, Meta and Microsoft campaigns on the new geography',['ppc'],'2026-12-17','2026-12-30',10],
+ ['geo','Meta targeting: exclude warranty and order-tracking visitors and recent buyers; buyer lookalikes',['ppc'],'2026-12-17','2026-12-23',6],
+ ['geo','December Sale ends; ads switch to evergreen copy (Jan 1–4)',['ppc'],'2026-12-31','2026-12-31',1,'m'],
+ ['geo','Relaunch live on the new geography',['ppc'],'2027-01-05','2027-01-05',0,'m'],
+ ['geo','Monthly geography, targeting and offer review',['ppc','nastya'],'2027-02-08','2027-02-08',2,'m'],
 
  ['sets','Price audit: every VIGO set vs its parts bought separately',['nastya'],'2026-12-09','2026-12-14',6],
  ['sets','Approval: set pricing rule; accessories as the add-on; “Sets” menu section',['vigo'],'2026-12-16','2026-12-16',1,'m'],
@@ -294,7 +290,7 @@ const T=[
  ['srch','Search data + letter to Ihor',['nastya'],'2026-12-09','2026-12-09',3,'d'],
  ['srch','Answers: Search Console access or 404 list; who does what',['ihor'],'2026-12-10','2026-12-16',2],
  ['srch','List of discontinued models with a replacement for each',['ops'],'2026-12-17','2027-01-08',6],
- ['srch','301 redirects from old product URLs',['seo'],'2027-01-11','2027-01-22',8],
+ ['srch','301 redirects from old product URLs (Shopify URL redirects, CSV)',['ihor'],'2027-01-11','2027-01-22',8],
  ['srch','Search: numbers without “VG”, synonyms, no-results block',['cro'],'2027-01-11','2027-01-22',8],
  ['srch','Parts and support page with search by model number',['ihor','ops'],'2027-02-01','2027-02-26',16],
  ['srch','Check: share of searches with no results',['nastya'],'2027-02-23','2027-02-23',1,'m'],
@@ -306,34 +302,20 @@ const T=[
  ['run','Monthly results review: plan vs targets',['vigo','nastya'],'2027-03-10','2027-03-10',2,'m']
 ];
 const S={
- mob:{goal:'Phone add to cart from 2.25% to 2.6% of shopping sessions by January 31 (a quarter of the gap to desktop’s 3.70%); phone purchases from 0.64% to 0.73%.',n:1,t:'Mobile conversion: fix, then win back phone shoppers',dates:'Fix Dec 10–22 · retargeting and emails from Dec 22',
-  why:'The largest pool of margin in this plan: phones bring most shopping sessions and buy at two thirds of the desktop rate.',
-  math:['Without bots, team tests, warranty registration and order tracking (16% of phone sessions): phone 0.64% of sessions buy vs desktop 1.01% (August 1 – December 6).',
-   'Add to cart: 2.25% on phone vs 3.70% on desktop (61%). After checkout starts, the phone is not worse: 43% vs 38% buy. The loss is before the cart.',
-   'Confirmed cause: on mobile the first Add to cart tap is blocked when a variant is shown as selected.',
-   'Not device switching: only 9 of 455 desktop buyers came from the phone first; phone and desktop buyers need the same 2 visits (median).',
-   'Volume: ≈ 13,500 phone shopping sessions a month; ≈ 217 phone carts and 113 phone checkouts a month end without a purchase.'],
-  res:['Fix: closing a quarter of the add-to-cart gap ≈ 23 orders and $2.5K margin a month (97 orders, $10.4K over Aug 1 – Dec 6).',
-   'Warm-up emails: each 5% of the 217 lost phone carts = 11 orders, ≈ $4.4K sales and $1.1K margin a month (5% is a planning assumption; replaced by the flow’s actual rate after 4 weeks).',
-   'Retargeting test $360–450 a month pays back at 4–5 extra orders ($102 margin each). Audiences exclude warranty and order-tracking visitors, so budget goes to shoppers.',
-   'Read-out: successful add-to-cart share on the fixed pages (week 1), then phone session → purchase on shopping sessions (weekly).'],
-  dec:['By Dec 16: retargeting test budget ($360–450 for 30 days) and email copy.'],
-  risk:'Warm-up emails need cart and browse events in Klaviyo, which Netpeak is still setting up; if they are not live by December 21, emails start in January.',
-  links:[['Mobile research in the dashboard',L.mob],['How it was calculated',L.met],['Decisions & action plan',L.dec]]},
- geo:{goal:'January reconciled ROAS at or above the 4.0× break-even without a site-wide sale; Canada either converts carts at ≥ 25% or is out of acquisition campaigns.',n:2,t:'Ads: geography, targeting and offers',dates:'Dec 10 – Jan 8, then monthly',
-  why:'Ads should send money where orders can be completed, to people who are shopping, with an offer that does not depend on a site-wide discount.',
-  math:['Canada: 12.5% of US + Canada sessions; adds to cart 4.4% vs 2.8% in the US, but only 13% of Canadian carts end in a purchase vs 32% in the US. Average Canadian order $225 vs $405.',
-   'Meta Canada campaigns: $277 spend, 2 purchases for $100 in total.',
-   'Break-even ROAS at 25.1% margin: 4.0×; Google ad orders carry 21.9% → 4.6×. September 2 – December 6 reconciled ROAS 2.70×; Black Friday week and December Sale week 1 above break-even on Google.',
+ geo:{goal:'Ads relaunched on Terry’s updated geography from January 5; January ROAS at or above the 4.0× break-even without a site-wide sale.',n:1,t:'Ads: new geography, targeting and offers',dates:'Geography from Terry Dec 16 · rebuild Dec 17–30 · live Jan 5',
+  why:'Ads should run only where VIGO sells and ships at a margin. Terry is updating the geography; we rebuild the campaigns on it before the January offer starts.',
+  math:['Reconciled ROAS for September 2 – December 6 is 2.70× against a 4.0× break-even at 25.1% margin; Google ad orders carry 21.9% margin, so 4.6×.',
    '16% of phone sessions are warranty registration and order tracking — retargeting audiences built on “all visitors” pay to reach them.',
-   'Offers: the December Sale ends on December 31. The test of January is whether sales hold without a site-wide discount; compare with September ($92.3K Net Sales) and October ($89.1K in 32 days), the months without a big sale.'],
-  res:['Canada: find the checkout blocker first. At half the US cart-to-purchase rate (16%), +4 orders a month; at the US rate, +24 orders, ≈ $5.4K sales a month.',
-   'Offer calendar: Dec 9–31 December Sale · Jan 1–4 evergreen (no promo) · Jan 5 – Feb 1 Only at VIGO sets · Feb 2 – Mar 1 finish collections · from Jan 11 VIGO Pro for trade audiences.',
-   'Each funded campaign at or above its break-even ROAS; no ads on SKUs that cannot ship (24 of 51 shower-enclosure orders were cancelled).'],
-  dec:['By Dec 16: pause Canada in acquisition until the checkout check.','By Dec 16: offer calendar for ads — January without a site-wide discount, with a fallback offer agreed in advance.','By Dec 23: January media split by channel, incl. sets and the retargeting test.'],
-  risk:'January demand without a discount is unknown; weekly read-out against September–October per day, with a fallback offer agreed in advance.',
+   'August 1 – November 29: 24 of 51 shower-enclosure orders were fully cancelled, 17 by the team — ads keep selling SKUs that cannot ship.',
+   'The December Sale ends on December 31. January tests whether sales hold without a site-wide discount; compare with September ($92.3K Net Sales) and October ($89.1K in 32 days).'],
+  res:['Google, Meta and Microsoft campaigns rebuilt on the new geography and live from January 5, together with the sets offer.',
+   'Each funded campaign at or above its break-even ROAS: 4.0× at 25.1% margin, 4.6× for Google ad orders.',
+   'No ads on SKUs that cannot ship; team cancellations of enclosures → 0.',
+   'Offer calendar: Dec 9–31 December Sale · Jan 1–4 evergreen · Jan 5 – Feb 1 Only at VIGO sets · Feb 2 – Mar 1 finish collections · from Jan 11 VIGO Pro for trade audiences.'],
+  dec:['By Dec 16: updated ad geography from Terry — states and regions where VIGO sells and ships.','By Dec 16: January without a site-wide discount, with a fallback offer agreed in advance.','By Dec 23: January media split by channel.'],
+  risk:'If the geography comes after December 16, the rebuild slips past January 5 and the sets launch runs on the old campaigns.',
   links:[['Ad payback in the dashboard',L.acq],['Decisions & action plan',L.dec]]},
- sets:{goal:'At least 10% of door orders in January include an add-on, with margin per door order not lower than in December.',n:3,t:'Only at VIGO sets · January',dates:'Prepare Dec 9 – Jan 4 · live Jan 5 – Feb 1',
+ sets:{goal:'At least 10% of door orders in January include an add-on, with margin per door order not lower than in December.',n:2,t:'Only at VIGO sets · January',dates:'Prepare Dec 9 – Jan 4 · live Jan 5 – Feb 1',
   why:'The January offer instead of a discount, shown as “Shop the Look” (Lenny agreed on December 7 that it fits the sets work). A set has to cost less than its parts — today half of VIGO’s door sets cost more.',
   math:['Checked on vigoindustries.com on December 9: in <b>87 of 172</b> door, enclosure and screen sets (51%) the set costs more than the door plus the included drain or hardware bought separately; median <b>+$105</b>, up to +$285.',
    'Example: VG6042MBCL36K2 set <b>$969.90</b> vs door $789.90 + Elan 24 in. linear drain $79.90 = <b>$869.80</b>. The product text calls the drain “complimentary”.',
@@ -345,7 +327,7 @@ const S={
   dec:['By Dec 16: pricing rule, proposal — set price = door + accessories − 10…15% on the accessories (−15% leaves ≈ 12.4% margin at the 25.1% average; check accessory margins first).','By Dec 16: which accessories go into sets; “Sets” as a menu section.'],
   risk:'Repricing has to be done by December 23; creatives wait for final prices, so the pricing approval by December 16 is on the critical path.',
   links:[['Our sets page',L.sets],['Current VIGO door sets',L.vsets]]},
- quiz:{goal:'Decide by February 10, on numbers, whether the quiz goes on the site: it wins if its cost per add to cart is at least 25% lower than catalog ads at equal spend, with at least as many orders.',n:4,t:'“Which shower door fits my space?” quiz: test in ads first',dates:'Plan to Lenny Dec 11 · build Dec 17 – Jan 9 · test Jan 12 – Feb 8',
+ quiz:{goal:'Decide by February 10, on numbers, whether the quiz goes on the site: it wins if its cost per add to cart is at least 25% lower than catalog ads at equal spend, with at least as many orders.',n:3,t:'“Which shower door fits my space?” quiz: test in ads first',dates:'Plan to Lenny Dec 11 · build Dec 17 – Jan 9 · test Jan 12 – Feb 8',
   why:'Lenny agreed on December 7 to test the quiz in ads before building it into the site and asked for a short plan: how it works, how long the test runs, the budget and how we measure.',
   math:['Shower doors and enclosures: at least $228K of sales in August 1 – December 6, more than half of the total; a sliding shower door order brings ≈ $890, ≈ $223 margin before marketing.',
    '“Will it fit?” is the first question for a door: every door title carries a width range (e.g. 56–60 in.) that a shopper has to match to their opening.',
@@ -357,7 +339,7 @@ const S={
   dec:['By Dec 16: approve the test plan — 4 weeks from January 12, $25 a day per arm from the January Meta budget.'],
   risk:'The quiz has to run on vigoindustries.com so that the pixel, UTM and Shopify orders are measured; that needs about 10 hours of Ihor’s time in the first week of January.',
   links:[['VIGO shower doors today','https://vigoindustries.com/collections/shower-doors'],['Our sets page (matching sets in results)',L.sets]]},
- b2b:{goal:'By March 3: 6 approved Pro accounts and 3 first orders, each at ≥ 12% margin.',n:5,t:'VIGO Pro (B2B): page now, cold email in January, accounts and social in February',dates:'Terms Dec 16 · emails from Jan 11 · accounts Feb',
+ b2b:{goal:'By March 3: 6 approved Pro accounts and 3 first orders, each at ≥ 12% margin.',n:4,t:'VIGO Pro (B2B): page now, cold email in January, accounts and social in February',dates:'Terms Dec 16 · emails from Jan 11 · accounts Feb',
   why:'VIGO’s trade program gives contractors nothing today. We compete on convenience, not on a public discount.',
   math:['Today: the B2B catalog (233 company locations) has −5% overridden by 1,197 fixed prices equal to retail, so all 7 B2B orders in August – December paid the site price; payment terms “none”.',
    'Margin by level: Pro 10% → 17.1%; Pro Plus 12% → 15.3%; Partner — personal terms with a floor of 12% margin, i.e. at most ≈ 15.4% off.',
@@ -370,7 +352,7 @@ const S={
   dec:['By Dec 23: levels and discounts, 90-day price hold.','By Dec 23: the B2B manager — answers replies, calls, approves accounts within 1 business day.','By Dec 23: agency scope and cost per contact or per meeting.','By Jan 27: Net 30 for Partners — provider and credit check.'],
   risk:'Without a named B2B manager the cold email has nowhere to land — sending does not start until one is agreed.',
   links:[['VIGO Pro page',L.pro],['Contractor account',L.cab],['Project & estimate',L.prj],['Current VIGO professional page',L.vpro]]},
- coll:{goal:'Share of orders with 2+ products at least 3 pp above the January baseline in February, margin per order not lower.',n:6,t:'Finish collections with a progressive discount · February',dates:'Prepare Jan 5 – Feb 1 · live Feb 2 – Mar 1',
+ coll:{goal:'Share of orders with 2+ products at least 3 pp above the January baseline in February, margin per order not lower.',n:5,t:'Finish collections with a progressive discount · February',dates:'Prepare Jan 5 – Feb 1 · live Feb 2 – Mar 1',
   why:'Approved by Lenny on November 29: each next item in one finish costs less — 3%, 7%, then 10%. Moves VIGO from site-wide discounts to added value.',
   math:['Margin on a discounted item: 3% → 22.9%, 7% → 19.7%, 10% → 17.1% (from 25.1%).',
    'One extra second item at 3% earns ≈ 22.9% of its price — enough to pay the 3% discount on 7.6 second items that would have been bought anyway.',
@@ -379,7 +361,7 @@ const S={
   dec:['By Jan 13: finishes in scope at launch; no stacking with promo codes.'],
   risk:'The page needs finishes beyond Matte Black; product photos by finish come from VIGO.',
   links:[['Collection page: Matte Black',L.coll]]},
- srch:{goal:'Searches with no results from 14% to 7% or less by February 26.',n:7,t:'Site search and discontinued models',dates:'Dec 10 – Feb 26',
+ srch:{goal:'Searches with no results from 14% to 7% or less by February 26.',n:6,t:'Site search and discontinued models',dates:'Dec 10 – Feb 26',
   why:'One search in seven finds nothing; most are model numbers of older products.',
   math:['910 of 6,671 searches in 90 days found nothing (14%, ≈ 300 a month); 77% are model or SKU numbers, ≈ 9% discontinued names (Aylesbury, Palazzo, Ferrara …).',
    '“vg6041” finds 77 products, “6041” finds 0 — numbers without the prefix are not searchable.',
@@ -389,23 +371,13 @@ const S={
   risk:'Redirects depend on VIGO’s list of discontinued models and replacements.',
   links:[['Shopify: searches with no results',L.srch]]}
 };
-const SUM=[
- ['mob','1','Phone buys at 64% of desktop; add to cart blocked on mobile','≈ $2.5K from the fix + ≈ $1.1K per 5% of carts won back','Ihor, CRO, Retention, PPC, Mariia','Dec 10 – Feb 26'],
- ['geo','2','13% of Canadian carts buy vs 32% in the US; December Sale ends Dec 31','Up to ≈ $1.3K (Canada at US rate); less wasted spend','PPC, CRO, Nastya, VIGO ops','Dec 10 – Feb 8'],
- ['sets','3','Half of door sets cost more than their parts (87 of 172)','+$60–170 direct; the January offer without a sale','Ihor, Mariia, PPC, Retention, VIGO','Dec 9 – Feb 3'],
- ['quiz','4','Lenny asked for a test plan on Dec 7; Meta catalog ads: 8 orders for $4,582','Decision on numbers; $1,400 from the January Meta budget','Nastya, Ihor, Mariia, PPC, Retention','Dec 10 – Feb 10'],
- ['b2b','5','7 B2B orders since August, all at retail price','≈ $770 in the first 60 days (assumption); new channel','Nastya, agency, B2B manager, Ihor, Mariia, PPC','Dec 10 – Mar 3'],
- ['coll','6','Approved Nov 29; 3/7/10% keeps 22.9/19.7/17.1% margin','Measured: multi-item orders at equal margin per order','Nastya, Ihor, Mariia, PPC, Retention','Jan 5 – Mar 3'],
- ['srch','7','14% of searches find nothing, ≈ 300 a month','≈ $200; service and SEO value','Ihor, VIGO ops, SEO, CRO','Dec 10 – Feb 26']
-];
 const APPR=[
  ['Dec 16','Set pricing rule','Set = door + accessories − 10…15% on the accessories; reprice by Dec 23','87 of 172 sets cost more than their parts; −15% keeps ≈ 12.4% margin on the accessory','Sets go live Jan 5','Lenny, Terry'],
  ['Dec 16','Accessories in sets; “Sets” menu section','Yes; drains and hardware first','Pop-up drain is in 102 orders — the most common add-on','Sets page and creatives','Lenny'],
- ['Dec 16','Canada in acquisition campaigns','Pause until the checkout check','13% of Canadian carts buy vs 32% in the US; Meta Canada $277 → $100','Ad changes Dec 17–23','Lenny, Terry'],
+ ['Dec 16','Updated ad geography (Terry)','States and regions where VIGO sells and ships; campaigns are rebuilt on it','Reconciled ROAS 2.70× vs 4.0× break-even; the relaunch needs 2 weeks before Jan 5','Ads relaunch on Jan 5','Terry'],
  ['Dec 16','January without a site-wide discount','Yes, sets as the offer; a fallback offer agreed in advance','Break-even ROAS 4.0×; September–October ≈ $84–92K Net Sales a month without a big sale','Ads from Jan 1','Lenny, Terry'],
- ['Dec 16','Retargeting test and warm-up emails','$360–450 for 30 days; email copy','217 phone carts a month end without a purchase','Test from Dec 22; emails by Dec 30','Lenny'],
  ['Dec 16','Shower door fit quiz test','4 weeks from Jan 12, $25 a day per arm, from the January Meta budget','You asked for this plan on Dec 7; Meta catalog ads brought 8 tracked orders for $4,582 in Sep–Dec','Quiz build and test','Lenny'],
- ['Dec 23','January media split by channel','Within the current monthly budget: sets, retargeting test, Pro audiences','Each campaign at or above its break-even ROAS','January campaigns','Lenny, Terry'],
+ ['Dec 23','January media split by channel','Within the current monthly budget: relaunch on the new geography, sets, quiz test, Pro audiences','Each campaign at or above its break-even ROAS','January campaigns','Lenny, Terry'],
  ['Dec 23','VIGO Pro terms','Pro 10%, Pro Plus 12% from $10K, Partner personal ≥ 12% margin; prices after sign-in; 90-day price hold','All 7 B2B orders at retail price; margin 17.1% / 15.3%','Pro page on the site Jan 15','Lenny, Terry'],
  ['Dec 23','B2B manager and the agency scope','One named person; agency starts sending after that','Replies need an answer within 1 business day','Cold email from Jan 11','Lenny, Terry'],
  ['Jan 13','Collections: finishes and stacking','Finishes with photos ready; no stacking with promo codes','3/7/10% keeps 22.9/19.7/17.1% margin','Collections live Feb 2','Lenny'],
@@ -413,16 +385,16 @@ const APPR=[
 ];
 
 const IC={mob:['#e8590c','#fff1e6'],geo:['#2b8a3e','#e9f7ec'],sets:['#1c7ed6','#e7f3ff'],quiz:['#e09f00','#fff8db'],b2b:['#7048e8','#f1edff'],coll:['#c2255c','#ffeef5'],srch:['#0c8599','#e3f8fb']};
-const ORDER=['mob','geo','sets','quiz','b2b','coll','srch'];
-const SHORT={mob:'Mobile conversion',geo:'Ads: geography, targeting, offers',sets:'Only at VIGO sets',quiz:'Shower door fit quiz (test)',b2b:'VIGO Pro (B2B)',coll:'Finish collections 3/7/10%',srch:'Search & discontinued models'};
+const ORDER=['geo','sets','quiz','b2b','coll','srch'];
+const SHORT={mob:'Mobile conversion',geo:'Ads: new geography, targeting, offers',sets:'Only at VIGO sets',quiz:'Shower door fit quiz (test)',b2b:'VIGO Pro (B2B)',coll:'Finish collections 3/7/10%',srch:'Search & discontinued models'};
 const NAVN={mob:'Mobile',geo:'Ads',sets:'Sets',quiz:'Quiz',b2b:'VIGO Pro',coll:'Collections',srch:'Search'};
-const WHEN={mob:['Dec 22','fix live'],geo:['Dec 17','changes live'],sets:['Jan 5','launch'],quiz:['Jan 12','test starts'],b2b:['Jan 11','emails start'],coll:['Feb 2','launch'],srch:['Jan 22','search fixed']};
-const PROB={mob:['0.64% vs 1.01%','phone vs desktop: sessions that buy'],geo:['13% vs 32%','Canadian vs US carts that buy'],sets:['87 of 172','sets cost more than their parts'],quiz:['8 orders','from Meta catalog ads for $4,582'],b2b:['7 orders','B2B since August, all at retail price'],coll:['22.9 · 19.7 · 17.1%','margin left at 3 · 7 · 10% off'],srch:['14%','of site searches find nothing']};
-const GOAL={mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'January ROAS at or above the 4.0× break-even — without a site-wide sale',sets:'At least 10% of door orders in January come with an add-on',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes on the site',b2b:'6 Pro accounts and 3 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
-const GOAL2={mob:'Phone purchases from 0.64% to 0.73% of shopping sessions.',geo:'Canada either converts at least 25% of carts or leaves acquisition campaigns.',sets:'Margin per door order not lower than in December.',quiz:'With at least as many orders as catalog ads.'};
+const WHEN={mob:['Dec 22','fix live'],geo:['Jan 5','relaunch'],sets:['Jan 5','launch'],quiz:['Jan 12','test starts'],b2b:['Jan 11','emails start'],coll:['Feb 2','launch'],srch:['Jan 22','search fixed']};
+const PROB={mob:['0.64% vs 1.01%','phone vs desktop: sessions that buy'],geo:['2.70× vs 4.0×','ad ROAS vs break-even, Sep–Dec'],sets:['87 of 172','sets cost more than their parts'],quiz:['8 orders','from Meta catalog ads for $4,582'],b2b:['7 orders','B2B since August, all at retail price'],coll:['22.9 · 19.7 · 17.1%','margin left at 3 · 7 · 10% off'],srch:['14%','of site searches find nothing']};
+const GOAL={mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'Ads relaunched on Terry’s new geography by January 5; January ROAS ≥ 4.0×',sets:'At least 10% of door orders in January come with an add-on',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes on the site',b2b:'6 Pro accounts and 3 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
+const GOAL2={mob:'Phone purchases from 0.64% to 0.73% of shopping sessions.',geo:'Without a site-wide sale, and no ads on SKUs that cannot ship.',sets:'Margin per door order not lower than in December.',quiz:'With at least as many orders as catalog ads.'};
 const PN={
  mob:[['0.64% vs 1.01%','of phone vs desktop shopping sessions buy','bad'],['2.25% vs 3.70%','add to cart — the loss is before the cart','bad'],['217 a month','phone carts that end without a purchase','']],
- geo:[['13% vs 32%','of Canadian vs US carts end in a purchase','bad'],['$277 → $100','Meta Canada: spend → sales','bad'],['4.0×','break-even ROAS at 25.1% margin','']],
+ geo:[['2.70× vs 4.0×','reconciled ad ROAS (Sep 2 – Dec 6) vs break-even','bad'],['16%','of phone sessions are warranty and order tracking, not shoppers','bad'],['24 of 51','shower-enclosure orders cancelled — ads sell SKUs that cannot ship','bad']],
  sets:[['87 of 172','door sets cost more than their parts','bad'],['+$105','median overpay for a set (up to +$285)','bad'],['102 orders','with a pop-up drain — the top add-on','']],
  quiz:[['$228K+','shower doors and enclosures — over half of sales','' ],['8 orders','from Meta catalog ads for $4,582 (Sep–Dec)','bad'],['“Will it fit?”','the first question for any door','']],
  b2b:[['7 orders','B2B since August — all paid the site price','bad'],['$19M vs $1M','retailers vs D2C — so no public discount',''],['17.1% · 15.3%','margin at Pro 10% · Pro Plus 12%','']],
@@ -430,7 +402,7 @@ const PN={
  srch:[['910 of 6,671','searches in 90 days found nothing','bad'],['“6041” → 0','numbers without “VG” not found','bad'],['1.28% vs 0.70%','search sessions buy vs all sessions','']]};
 const RS={
  mob:[['≈ $2.5K / month','margin from the fix (≈ 23 orders)'],['≈ $1.1K / month','for every 5% of lost phone carts won back'],['4–5 orders','pay back the $360–450 retargeting test']],
- geo:[['+4 to +24','Canadian orders a month once checkout works'],['≥ 4.0×','ROAS in January without a sale'],['0','ads on SKUs that cannot ship']],
+ geo:[['Jan 5','campaigns live on the new geography'],['≥ 4.0×','ROAS in January without a sale'],['0','ads on SKUs that cannot ship']],
  sets:[['6–11 sets','a month at a 10–20% take rate'],['+$480–1,000','add-on sales a month'],['≥ 10%','door orders with an add-on']],
  quiz:[['$1,400','4 weeks · 2 × $25/day · January Meta budget'],['−25%','cost per add to cart = quiz wins'],['Feb 10','build into the site, or stop']],
  b2b:[['1,000 → 20 → 6 → 3','contacts → replies → accounts → orders (assumption)'],['≈ $4.5K','sales in 60 days, ≈ $770 margin'],['≥ 12%','margin on every B2B order']],
@@ -438,14 +410,14 @@ const RS={
  srch:[['≤ 7%','searches with no results'],['≈ 2 orders','≈ $800 sales a month'],['301','old product URLs redirected']]};
 const PH={
  mob:[['Fix','2026-12-10','2026-12-22','p'],['Win back: retargeting + emails','2026-12-22','2027-02-26','l']],
- geo:[['Audit','2026-12-10','2026-12-16','p'],['Targeting, feed, offers','2026-12-17','2027-01-15','l'],['Review','2027-02-08','2027-02-08','m']],
+ geo:[['Geography from Terry, rebuild','2026-12-10','2027-01-04','p'],['Live on the new geography','2027-01-05','2027-02-08','l'],['Review','2027-02-08','2027-02-08','m']],
  sets:[['Reprice, page, creatives','2026-12-09','2027-01-04','p'],['Live','2027-01-05','2027-02-01','l'],['Review','2027-02-03','2027-02-03','m']],
  quiz:[['Plan, prototype','2026-12-10','2027-01-09','p'],['A/B test in Meta','2027-01-12','2027-02-08','l'],['Decision','2027-02-10','2027-02-10','m']],
  b2b:[['Terms, agency, lists','2026-12-10','2027-01-10','p'],['Cold email','2027-01-11','2027-01-31','l'],['Accounts + social','2027-02-01','2027-03-07','l'],['Review','2027-03-03','2027-03-03','m']],
  coll:[['Pages, discount, creatives','2027-01-05','2027-02-01','p'],['Live','2027-02-02','2027-03-01','l'],['Review','2027-03-03','2027-03-03','m']],
  srch:[['Answers, model list','2026-12-10','2027-01-08','p'],['Redirects','2027-01-11','2027-01-22','l'],['Parts page','2027-02-01','2027-02-26','l']]};
 const OFFERS=[['December Sale','2026-12-07','2026-12-31','#5c636e'],['','2027-01-01','2027-01-04','#b9bec6'],['Only at VIGO sets','2027-01-05','2027-02-01','#1c7ed6'],['Finish collections 3/7/10%','2027-02-02','2027-03-01','#c2255c']];
-const ROLE={nastya:'Plan, analysis, briefs',ihor:'Site and Shopify',mariia:'Creatives',ppc:'Google, Meta, Microsoft',ret:'Klaviyo emails',cro:'Tracking, QA, search',seo:'Redirects',agency:'Cold email',vigo:'Approvals, reviews',sales:'B2B replies, accounts',ops:'Prices, SKUs, content',iggy:'Visual style'};
+const ROLE={nastya:'Plan, analysis, briefs',ihor:'Site and Shopify',mariia:'Creatives',ppc:'Google, Meta, Microsoft',ret:'Klaviyo emails',cro:'Tracking, QA, search',agency:'Cold email',vigo:'Approvals, reviews',sales:'B2B replies, accounts',ops:'Prices, SKUs, content',iggy:'Visual style'};
 const NICE={nastya:'Nastya',ihor:'Ihor',mariia:'Mariia',ppc:'Netpeak PPC',ret:'Netpeak Retention',cro:'Netpeak CRO',seo:'Netpeak SEO',agency:'Cold email agency',vigo:'Lenny & Terry',sales:'B2B manager (VIGO, to agree)',ops:'VIGO product & ops',iggy:'Iggy, creative director'};
 const SHORTN={nastya:'Nastya',ihor:'Ihor',mariia:'Mariia',ppc:'PPC',ret:'Retention',cro:'CRO',seo:'SEO',agency:'Agency',vigo:'Lenny & Terry',sales:'B2B mgr',ops:'VIGO ops',iggy:'Iggy'};
 const INI={nastya:'N',ihor:'I',mariia:'M',ppc:'PPC',ret:'RET',cro:'CRO',seo:'SEO',agency:'CE',vigo:'LT',sales:'B2B',ops:'OPS',iggy:'IG'};
@@ -462,9 +434,9 @@ let sel=null;
 /* sections */
 function secOverview(){
  const rows=ORDER.map(k=>{const s=S[k],[c]=IC[k];return `<a class="it" href="#s-${k}" style="--c:${c}"><div class="n">${s.n}</div><div class="tt">${SHORT[k]}</div><div class="pn"><b>${PROB[k][0]}</b><span>${PROB[k][1]}</span></div><div class="gl">${GOAL[k]}</div><div class="wh">${WHEN[k][0]}<span>${WHEN[k][1]}</span></div></a>`}).join('');
- return `<section class="sl" id="overview"><p class="eb">VIGO · Marketing plan · December 2026 – March 2027</p><h1>Seven initiatives.<br>One calendar.</h1>
+ return `<section class="sl" id="overview"><p class="eb">VIGO · Marketing plan · December 2026 – March 2027</p><h1>Six initiatives.<br>One calendar.</h1>
  <p class="lead">What we do, in what order, who does it — and the one number each initiative has to move.</p>
- <div class="big4"><div><b>≈ $4–5K</b><span>extra margin a month at target (initiatives 1, 2, 3, 7)</span></div><div><b>4</b><span>launches: Jan 5 · Jan 11 · Jan 12 · Feb 2</span></div><div><b>11</b><span>approvals from VIGO, first batch Dec 16</span></div><div><b>12</b><span>people and teams, ≈ 3 months</span></div></div>
+ <div class="big4"><div><b>Jan 5</b><span>ads relaunch on the new geography with the sets offer</span></div><div><b>4</b><span>launch dates: Jan 5 · Jan 11 · Jan 12 · Feb 2</span></div><div><b>10</b><span>approvals from VIGO, first batch Dec 16</span></div><div><b>11</b><span>people and teams, ≈ 3 months</span></div></div>
  <div class="list"><div class="hd"><div>#</div><div>Initiative</div><div>The problem</div><div>Goal</div><div>When</div></div>${rows}</div></section>`}
 function secRoadmap(){
  const ms=[['December','2026-12-07','2027-01-01'],['January','2027-01-01','2027-02-01'],['February','2027-02-01','2027-03-01'],['March','2027-03-01','2027-03-29']];
@@ -480,8 +452,8 @@ function secRoadmap(){
  <div class="key"><span><i style="background:#e7f3ff"></i>Preparation</span><span><i style="background:#1c7ed6"></i>Live</span><span>◆ Review or approval</span><span><i style="background:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 4px,transparent 4px 8px)"></i>US holidays</span><span><i style="background:var(--red);width:3px"></i>Today</span></div></section>`}
 function secApprovals(){
  const by={};APPR.forEach(a=>(by[a[0]]=by[a[0]]||[]).push(a));
- const unl={'Dec 16':'Unblocks sets, Canada, January ads, retargeting, quiz','Dec 23':'Unblocks January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
- return `<section class="sl" id="approvals"><p class="eb">Approvals</p><h2>What we need from VIGO</h2><p class="lead">11 decisions on 4 dates. Each one unblocks the launch after it — if it comes later, the launch moves too.</p>
+ const unl={'Dec 16':'Unblocks the ads relaunch, sets, January offer, quiz','Dec 23':'Unblocks January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
+ return `<section class="sl" id="approvals"><p class="eb">Approvals</p><h2>What we need from VIGO</h2><p class="lead">10 decisions on 4 dates. Each one unblocks the launch after it — if it comes later, the launch moves too.</p>
  <div class="ap">${Object.entries(by).map(([d,list])=>`<div class="apc"><div class="d">${d}</div><div class="u">${unl[d]}</div><ul>${list.map(a=>`<li><b>${a[1]}</b><span>${a[2]}</span><em>Because: ${a[3]}</em></li>`).join('')}</ul></div>`).join('')}</div></section>`}
 function secTeam(){
  const H=loadMap();
@@ -490,7 +462,7 @@ function secTeam(){
  return `<section class="sl" id="team"><p class="eb">Team</p><h2>Who does what</h2><p class="lead">Tap a person to light up their tasks on every page.</p><div class="team">${cards}</div><div id="who"></div></section>`}
 function whoBox(){const b=document.getElementById('who');if(!b)return;if(!sel){b.innerHTML='';return}
  const ts=T.filter(t=>t[2].includes(sel)).sort((a,b)=>a[3]<b[3]?-1:1);
- b.innerHTML=`<h3 style="margin:0 0 12px;font-size:18px">${NICE[sel]} · ${ts.length} tasks</h3><div class="tw"><table><tbody>${ts.map(t=>`<tr><td style="white-space:nowrap;font-weight:700">${range(t[3],t[4])}</td><td>${t[1]}${t[6]==='m'?' ◆':''}${t[6]==='d'?' · done':''}</td><td style="color:var(--fg3);white-space:nowrap">${S[t[0]]?NAVN[t[0]]:(t[0]==='prep'?'Plan':'Team')}</td><td style="white-space:nowrap">${t[5]?'~'+t[5]+'h':''}</td></tr>`).join('')}</tbody></table></div>`}
+ b.innerHTML=`<h3 style="margin:0 0 12px;font-size:18px">${NICE[sel]} · ${ts.length} tasks</h3><div class="tw"><table><tbody>${ts.map(t=>`<tr><td style="white-space:nowrap;font-weight:700">${range(t[3],t[4])}</td><td>${t[1]}${t[6]==='m'?' ◆':''}${t[6]==='d'?' · done':''}</td><td style="color:var(--fg3);white-space:nowrap">${S[t[0]]?NAVN[t[0]]:(t[0]==='prep'?'Plan':t[0]==='bg'?'Housekeeping':'Team')}</td><td style="white-space:nowrap">${t[5]?'~'+t[5]+'h':''}</td></tr>`).join('')}</tbody></table></div>`}
 function secInit(k){const s=S[k],[c,cl]=IC[k];
  const steps=T.filter(t=>t[0]===k).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0).map(t=>`<div class="st${t[6]==='m'?' m':''}${t[6]==='d'?' d':''}${sel&&t[2].includes(sel)?' on':''}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}${t[6]==='d'?' · done':''}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('');
  return `<section class="sl" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div></div></div>
@@ -501,12 +473,16 @@ function secInit(k){const s=S[k],[c,cl]=IC[k];
  <div class="tl"><h3>Steps</h3><div class="rail"></div>${steps}</div>
  <div class="chips2"><div class="chip2 apv"><b>Approval needed</b>${s.dec.join(' ')}</div><div class="chip2 rk"><b>Risk</b>${s.risk}</div></div>
  <details class="more"><summary>The math behind it</summary><ul>${s.math.concat(s.res).map(x=>`<li>${x}</li>`).join('')}</ul><div class="lnk">${s.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></details></section>`}
+function secBg(){const ts=T.filter(t=>t[0]==='bg');
+ return `<section class="sl" id="bg"><p class="eb">Also running · not a priority</p><h2>Housekeeping</h2><p class="lead">Small fixes and standard flows that run alongside. No targets set: we don’t expect them to move results much on their own.</p>
+ <div class="tl" style="--c:#8b919c"><div class="rail"></div>${ts.map(t=>`<div class="st${sel&&t[2].includes(sel)?' on':''}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('')}</div>
+ <p class="note">Background: on mobile the first Add to cart tap is blocked when a variant is shown as selected — a defect worth fixing even without a conversion target. <a href="../index.html#tab=site&p=all">Mobile research in the dashboard</a>.</p></section>`}
 function secCalendar(){
  const ms=[['Dec 2026','2026-12-07','2027-01-01'],['Jan 2027','2027-01-01','2027-02-01'],['Feb 2027','2027-02-01','2027-03-01'],['Mar 2027','2027-03-01','2027-03-29']];
  const mcols=ms.map(m=>(pos(m[2])-pos(m[1])).toFixed(3)+'fr').join(' ');
  let h=`<div class="hd"><div class="lab" style="font-weight:700">Task · owners</div><div><div class="mon" style="grid-template-columns:${mcols}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div><div class="wk" style="grid-template-columns:repeat(${weeks.length},1fr)">${weeks.map(w=>`<div>${w.getDate()}</div>`).join('')}</div></div></div>`;
  const hol=`<div class="hol" style="left:${pos('2026-12-24')}%;width:${pos('2027-01-02')-pos('2026-12-24')}%"></div>`,td=`<div class="today" style="left:${pos('2026-12-10')}%"></div>`,bg=`background-size:${100/weeks.length}% 100%`;
- ['prep',...ORDER,'run'].forEach(s=>{const c=IC[s]?IC[s][0]:'#5c636e';h+=`<div class="row" style="min-height:0"><div class="grp" style="--c:${c}"><i></i>${S[s]?S[s].n+' · '+SHORT[s]:(s==='prep'?'Plan roll-out and approvals':'Team and visual style')}</div></div>`;
+ ['prep',...ORDER,'bg','run'].forEach(s=>{const c=IC[s]?IC[s][0]:'#5c636e';h+=`<div class="row" style="min-height:0"><div class="grp" style="--c:${c}"><i></i>${S[s]?S[s].n+' · '+SHORT[s]:(s==='prep'?'Plan roll-out and approvals':s==='bg'?'Housekeeping (not a priority)':'Team and visual style')}</div></div>`;
   T.filter(t=>t[0]===s).forEach(t=>{const on=sel&&t[2].includes(sel)?' on':'';const multi=t[2].length>1?`linear-gradient(90deg,${t[2].map((k,i)=>`${O[k][1]} ${i*100/t[2].length}% ${(i+1)*100/t[2].length}%`).join(',')})`:O[t[2][0]][1];
    const mark=t[6]==='m'?`<div class="ms" style="left:${pos(t[3])+0.45}%;background:${multi}"></div>`:`<div class="bar${t[6]==='d'?' done':''}" title="${t[1]} · ${range(t[3],t[4])}" style="left:${pos(t[3])}%;width:${Math.max(0.6,pos(t[4])-pos(t[3])+100/SPAN)}%;background:${multi}"></div>`;
    h+=`<div class="row${on}"><div class="lab">${t[1]}<span class="own">${t[2].map(k=>SHORTN[k]).join(', ')} · ${range(t[3],t[4])}${t[5]?` · ~${t[5]}h`:''}</span></div><div class="track" style="${bg}">${hol}${td}${mark}</div></div>`})});
@@ -519,19 +495,19 @@ function secRhythm(){return `<section class="sl" id="rhythm"><p class="eb">How w
  <div><b>Every Monday</b><span>Tactical call: this calendar, ad changes, blockers</span></div>
  <div><b>Jan 13 · Feb 10 · Mar 10</b><span>Results review with Lenny and Terry: each goal — continue, change or stop</span></div>
  <div><b>Every week</b><span>Numbers in the <a href="../index.html">analytics dashboard</a> · <a href="../methodology.html">how they are calculated</a></span></div></div>
- <p class="note">Margin model: 25.1% margin before marketing, average order $408 (≈ $102 per order), August 1 – December 6. A discount d leaves (25.1% − 0.973·d) ÷ (1 − d). The quiz, B2B and collections are measured after launch and are not in the $4–5K estimate.</p></section>`}
+ <p class="note">Margin model: 25.1% margin before marketing, average order $408 (≈ $102 per order), August 1 – December 6. A discount d leaves (25.1% − 0.973·d) ÷ (1 − d).</p></section>`}
 const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
 function render(){
  document.body.classList.toggle('f',!!sel);obs.disconnect();
  const openCal=document.querySelector('#calendar details')&&document.querySelector('#calendar details').open;
- document.getElementById('app').innerHTML=secOverview()+secRoadmap()+secApprovals()+secTeam()+ORDER.map(secInit).join('')+secCalendar()+secRhythm();
+ document.getElementById('app').innerHTML=secOverview()+secRoadmap()+secApprovals()+secTeam()+ORDER.map(secInit).join('')+secBg()+secCalendar()+secRhythm();
  if(openCal)document.querySelector('#calendar details').open=true;
  whoBox();
  document.querySelectorAll('section.sl').forEach(s=>obs.observe(s));
  document.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.who?null:b.dataset.who;document.getElementById('whosel').value=sel||'';render();document.getElementById('team').scrollIntoView()});
  try{history.replaceState(null,'',sel?'#who='+sel:location.pathname)}catch(e){}
 }
-const NAV=[['overview','Overview'],['roadmap','Roadmap'],['approvals','Approvals'],['team','Team'],...ORDER.map(k=>['s-'+k,`<i style="background:${IC[k][0]}"></i>${NAVN[k]}`]),['calendar','Calendar']];
+const NAV=[['overview','Overview'],['roadmap','Roadmap'],['approvals','Approvals'],['team','Team'],...ORDER.map(k=>['s-'+k,`<i style="background:${IC[k][0]}"></i>${NAVN[k]}`]),['bg','Other'],['calendar','Calendar']];
 document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
 const ws=document.getElementById('whosel');Object.keys(O).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NICE[k];ws.appendChild(o)});
 ws.onchange=()=>{sel=ws.value||null;render()};
