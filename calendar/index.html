@@ -65,12 +65,19 @@ body.f #selbar{display:block}
 .cost{margin:14px 0 0;font-size:13.5px;color:#30543f;border-top:1px solid #cfe9da;padding-top:10px}
 .bud td,.bud th{font-size:14px;padding:10px 10px}
 .bud td:nth-child(3),.bud td:nth-child(4),.bud td:nth-child(5),.bud td:nth-child(7){white-space:nowrap}
+.bud td:nth-child(6){min-width:260px}
 .bud tbody tr:hover{background:#fafafa}
 .lr{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 @media(max-width:900px){.lr{grid-template-columns:repeat(2,1fr)}}
 .lr div{background:#f6f6f4;border-radius:12px;padding:12px}
 .lr b{display:block;font-size:17px}
 .lr span{font-size:13px;color:var(--fg2);line-height:1.3}
+.rl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media(max-width:900px){.rl{grid-template-columns:1fr}}
+.rl div{border:1px solid #e6e6e2;border-radius:12px;padding:12px 14px}
+.rl b{display:block;font-size:14px;margin-bottom:4px}
+.rl span{font-size:13px;color:var(--fg2);line-height:1.4}
+.bud tr.nowr td{background:#f6f6f4;color:var(--fg2)}
 .list{display:flex;flex-direction:column}
 .it{display:grid;grid-template-columns:56px 1.25fr 1fr 1.25fr 110px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .it:hover .tt{text-decoration:underline}
@@ -267,8 +274,8 @@ const T=[
 
 
  ['warm','Retargeting audiences by stage: viewed product, added to cart, started checkout; exclude warranty and order-tracking visitors and buyers — built with the rebuild',['ppc'],'2026-12-15','2026-12-18',6],
- ['warm','Approval: retargeting from Dec 21 on catalog ads, ≈ $400 a month in Meta',['vigo'],'2026-12-16','2026-12-16',1,'m'],
- ['warm','Retargeting live on catalog ads',['ppc'],'2026-12-21','2026-12-21',0,'m'],
+ ['warm','Approval: remarketing split by stage from Dec 21, within its current budget',['vigo'],'2026-12-16','2026-12-16',1,'m'],
+ ['warm','Remarketing by stage live (the current campaign, same budget)',['ppc'],'2026-12-21','2026-12-21',0,'m'],
  ['warm','Klaviyo flows: browsed product, added to cart, abandoned checkout',['ret'],'2026-12-14','2027-01-02',12],
  ['warm','Approval: win-back email copy',['vigo'],'2026-12-23','2026-12-23',1,'m'],
  ['warm','Win-back emails live',['ret'],'2027-01-05','2027-01-05',0,'m'],
@@ -281,7 +288,7 @@ const T=[
  ['geo','Request: updated ad geography from Terry — where VIGO sells and ships',['nastya'],'2026-12-10','2026-12-10',1],
  ['geo','Updated ad geography (Terry)',['vigo'],'2026-12-14','2026-12-14',1,'m'],
  ['geo','Offer and budget calendar for ads: December Sale → sets → collections',['nastya','ppc'],'2026-12-10','2026-12-15',4],
- ['geo','Rebuild Google, Meta and Microsoft campaigns on the new geography',['ppc'],'2026-12-15','2026-12-17',12],
+ ['geo','Rebuild Google, Meta and Microsoft campaigns on the new geography; brand excluded from PMax; Meta traffic, engagement and Canada campaigns off',['ppc'],'2026-12-15','2026-12-17',12],
  ['geo','Relaunch live on the new geography (December Sale copy)',['ppc'],'2026-12-18','2026-12-18',0,'m'],
  ['geo','Shopping feed: drop SKUs that cannot ship; finish and size in titles',['ppc','ops'],'2026-12-21','2027-01-08',8],
  ['geo','December Sale ends; ads switch to evergreen copy (Jan 1–4)',['ppc'],'2026-12-31','2026-12-31',1,'m'],
@@ -313,7 +320,7 @@ const T=[
  ['b2b','Approval: Net 30 for Partners (provider, credit check)',['vigo'],'2027-01-27','2027-01-27',1,'m'],
  ['b2b','Pro account roll-out: Shopify B2B catalogs by level, payment terms',['ihor','ops'],'2027-02-01','2027-02-26',24],
  ['b2b','B2B lead-gen creatives',['mariia'],'2027-01-25','2027-02-05',10],
- ['b2b','B2B lead generation from social: Meta lead forms, ≈ $20 a day',['ppc'],'2027-02-09','2027-03-08',10],
+ ['b2b','B2B lead generation from social: Meta lead forms, ≈ $15 a day, after the quiz test',['ppc'],'2027-02-16','2027-03-15',10],
  ['b2b','Result review: accounts, first orders, margin',['nastya','vigo'],'2027-03-03','2027-03-03',2,'m'],
 
  ['quiz','Quiz plan for Lenny’s approval: how the quiz works, where the lead goes, test, budget, measurement',['nastya'],'2026-12-10','2026-12-11',2],
@@ -363,7 +370,7 @@ const S={
    'Media rules for the first two weeks after the rebuild: no tROAS changes, budget changes of at most 20% at a time, Microsoft imported from Google after the rebuild, every change written in one change log.',
    'Each funded campaign at or above its break-even ROAS: 4.0× at 25.1% margin, 4.6× for Google ad orders.',
    'No ads on SKUs that cannot ship; team cancellations of enclosures → 0.',
-   'Offer calendar: to Dec 31 December Sale · Jan 1–4 no promo · Jan 5 – Feb 1 Only at VIGO sets · Feb 2 – Mar 1 finish collections. VIGO Pro is not advertised in January (cold email only); Meta lead forms from February 9.'],
+   'Offer calendar: to Dec 31 December Sale · Jan 1–4 no promo · Jan 5 – Feb 1 Only at VIGO sets · Feb 2 – Mar 1 finish collections. VIGO Pro is not advertised in January (cold email only); Meta lead forms from February 16.'],
   dec:['By Dec 14: updated ad geography from Terry — states and regions where VIGO sells and ships.','By Dec 16: January without a site-wide discount; fallback offer starts if Net Sales stay below $2.3K a day for 7 days in a row (80% of the September–October average of $2.9K a day).','By Dec 23: January media split by channel.'],
   risk:'If the geography comes after December 14, the relaunch slips into the holidays; then it moves to January 2, and the sets launch on January 5 lands on a fresh rebuild.',
   links:[['Ad payback in the dashboard',L.acq],['Decisions & action plan',L.dec]]},
@@ -373,11 +380,11 @@ const S={
    'The window is short: buyers need a median of 2 visits, and 72% buy within a day of the first visit — the first days after a cart matter most.',
    '16% of phone sessions are warranty registration and order tracking; retargeting built on “all visitors” pays to reach them.',
    'Klaviyo cart and checkout flows are still being set up by Netpeak.'],
-  res:['Retargeting windows: viewed a product 1–14 days, added to cart 1–7 days, started checkout 1–3 days; buyers excluded for 30 days; frequency up to about 3 a week; ≈ $400 a month (20–25% of Meta).',
+  res:['Retargeting windows: viewed a product 1–14 days, added to cart 1–7 days, started checkout 1–3 days; buyers excluded for 30 days; frequency up to about 3 a week; ≈ $500 a month — the current remarketing budget, now split by stage.',
    'Every 5% of lost carts won back ≈ 25 orders a month, ≈ $10K sales, ≈ $2.6K margin (average order $408, 25.1%). 5% is a planning assumption, replaced by actual rates after 4 weeks.',
-   'Retargeting ≈ $400 a month in Meta (≈ $140 for Dec 21–31); each stage audience is judged on cost per order against ≈ $102 margin per order.',
+   'No new money: the current Meta remarketing (≈ $16–19 a day) is split by stage; each stage audience is judged on cost per order against ≈ $102 margin per order.',
    'Weekly read-out in the dashboard.'],
-  dec:['By Dec 16: retargeting from December 21 on catalog ads, ≈ $400 a month in Meta.','By Dec 23: win-back email copy.'],
+  dec:['By Dec 16: remarketing split by stage from December 21, within its current budget.','By Dec 23: win-back email copy.'],
   risk:'Flows need cart and checkout events in Klaviyo, which Netpeak is still setting up; if they are not live by December 30, emails start mid-January.',
   links:[['Funnel in the dashboard',L.mob]]},
  sets:{goal:'At least 10% of door orders in January include an add-on, with margin per door order not lower than in December.',n:4,t:'Only at VIGO sets · January',dates:'Prepare Dec 9 – Jan 4 · live Jan 5 – Feb 1',
@@ -396,7 +403,7 @@ const S={
   why:'Lenny agreed on December 7 to test the quiz in ads before building it into the site and asked for a short plan: how it works, how long the test runs, the budget and how we measure.',
   math:['Shower doors and enclosures: at least $228K of sales in August 1 – December 6, more than half of the total; a sliding shower door order brings ≈ $890, ≈ $223 margin before marketing.',
    '“Will it fit?” is the first question for a door: every door title carries a width range (e.g. 56–60 in.) that a shopper has to match to their opening.',
-   'Meta ads that send people to the catalog brought 8 Shopify-tracked orders for $4,582 in September 2 – December 6. A 4-week test will not have enough orders to judge on purchases alone, so add to cart and quiz leads are the main measures, and orders are counted for 30 days after.',
+   'All Meta ads brought 8 Shopify-tracked orders for $4,582 in September 2 – December 6. A 4-week test will not have enough orders to judge on purchases alone, so add to cart and quiz leads are the main measures, and orders are counted for 30 days after.',
    'How it works: 4 questions — opening type (alcove, tub, corner), width, height limit, finish → the doors that fit, with price, a link to the product and the matching set; email to get the matches and the measuring guide by mail.',
    'Where the lead goes: Klaviyo list “Quiz” with the answers as tags (opening, size, finish) → instant email with the matches, day 2 measuring guide and the matching set, day 5 reminder; buyers leave the flow. Answer “I’m a contractor” → B2B manager and an invitation to VIGO Pro.'],
   res:['Soft launch January 12–18 at $15 a day (≈ $105), a week after the sets launch, so the two do not overlap: check that the quiz works on phones, leads arrive in Klaviyo with their answers and Shopify sees the UTM.',
@@ -415,7 +422,7 @@ const S={
    'Channel: ≈ $19M wholesale through retailers vs ≈ $1M D2C. Prices stay behind sign-in (MAP); the page sells convenience — one account, project pricing, delivery to site, samples, a person to call.'],
   res:['Funnel: agency email → reply → B2B manager call → Pro application → approved account → first order. Every reply reaches the B2B manager the same day.',
    'Planning assumptions: 1,000 contacts → 2% positive replies (20) → 6 Pro accounts → 3 first orders in 60 days × $1,500 ≈ $4.5K sales, ≈ $770 margin at 17.1%. Replaced by actual rates after the first 300 emails.',
-   'February: accounts with level prices live; Meta lead forms from February 9 at ≈ $20 a day (≈ $560 for 4 weeks) → applications at a cost per approved account agreed before launch.',
+   'February: accounts with level prices live; Meta lead forms from February 16, after the quiz test, at ≈ $15 a day (≈ $420 for 4 weeks) → applications at a cost per approved account agreed before launch.',
    'Main KPI: approved accounts and first orders; margin per B2B order ≥ 12%.'],
   dec:['By Dec 23: levels and discounts, 90-day price hold.','By Dec 23: the B2B manager — answers replies, calls, approves accounts within 1 business day.','By Dec 23: agency scope and cost per contact or per meeting.','By Jan 27: Net 30 for Partners — provider and credit check.'],
   risk:'Without a named B2B manager the cold email has nowhere to land — sending does not start until one is agreed.',
@@ -443,11 +450,11 @@ const APPR=[
  ['Dec 14','Updated ad geography (Terry)','States and regions where VIGO sells and ships; campaigns are rebuilt on it Dec 15–17','Reconciled ROAS 2.70× vs 4.0× break-even; the relaunch has to happen before the holidays','Ads relaunch on Dec 18','Terry'],
  ['Dec 16','Set pricing rule','Set = door + accessories − 10…15% on the accessories; reprice by Dec 23','87 of 172 sets cost more than their parts; −15% keeps ≈ 12.4% margin on the accessory','Sets go live Jan 5','Lenny, Terry'],
  ['Dec 16','Accessories in sets; “Sets” menu section','Yes; drains and hardware first','Pop-up drain is in 102 orders — the most common add-on','Sets page and creatives','Lenny'],
- ['Dec 16','Retargeting from Dec 21','On catalog ads, ≈ $400 a month in Meta; buyers and service visits excluded','≈ 510 carts a month end without a purchase','Retargeting live Dec 21','Lenny'],
+ ['Dec 16','Remarketing by stage from Dec 21','The current Meta remarketing, same budget, split by stage; buyers and service visits excluded','≈ 510 carts a month end without a purchase','Remarketing by stage Dec 21','Lenny'],
  ['Dec 16','January without a site-wide discount','Yes, sets as the offer; fallback offer if Net Sales stay below $2.3K a day for 7 days','Break-even ROAS 4.0×; September–October ≈ $84–92K Net Sales a month without a big sale','Ads from Jan 1','Lenny, Terry'],
- ['Dec 16','Shower door fit quiz test and lead path','Soft launch Jan 12 ($15/day), A/B test Jan 19 – Feb 15 ($25/day per arm); leads to Klaviyo, contractors to the B2B manager','You asked for this plan on Dec 7; Meta catalog ads brought 8 tracked orders for $4,582 in Sep–Dec','Quiz build and test','Lenny'],
+ ['Dec 16','Shower door fit quiz test and lead path','Soft launch Jan 12 ($15/day), A/B test Jan 19 – Feb 15 ($25/day per arm); leads to Klaviyo, contractors to the B2B manager','You asked for this plan on Dec 7; all Meta ads brought 8 tracked orders for $4,582 in Sep–Dec','Quiz build and test','Lenny'],
  ['Dec 23','Win-back emails','Copy for browse, cart and checkout flows','≈ 510 carts a month end without a purchase','Flows live Jan 5','Lenny'],
- ['Dec 23','January media split by channel','≈ $8.2K a month, as now: Google ≈ $5.5K, Microsoft ≈ $1.1K, Meta ≈ $1.6K; Meta’s extra comes from Google campaigns below break-even','Each campaign at or above its break-even ROAS','January campaigns','Lenny, Terry'],
+ ['Dec 23','January media split by channel','≈ $275 a day, as now: Google ≈ $190, Microsoft ≈ $30, Meta ≈ $55; Meta’s extra comes from Google PMax below break-even; Meta traffic, engagement and Canada campaigns off','Each campaign at or above its break-even ROAS','January campaigns','Lenny, Terry'],
  ['Dec 23','VIGO Pro terms','Pro 10%, Pro Plus 12% from $10K, Partner personal ≥ 12% margin; prices after sign-in; 90-day price hold','All 7 B2B orders at retail price; margin 17.1% / 15.3%','Pro page on the site Jan 15','Lenny, Terry'],
  ['Dec 23','B2B manager and the agency scope','One named person; agency starts sending after that','Replies need an answer within 1 business day','Cold email from Jan 11','Lenny, Terry'],
  ['Jan 13','Collections: finishes and stacking','Finishes with photos ready; no stacking with promo codes','3/7/10% keeps 22.9/19.7/17.1% margin','Collections live Feb 2','Lenny'],
@@ -460,7 +467,7 @@ const GROUPS=[['ads','Ad changes',['geo','warm','quiz']],['new','New directions'
 const SHORT={warm:'Win back cold traffic: retargeting + emails',mob:'Mobile conversion',geo:'Ads: new geography, targeting, offers',sets:'Only at VIGO sets',quiz:'Shower door fit quiz (test)',b2b:'VIGO Pro (B2B)',coll:'Finish collections 3/7/10%',srch:'Site fixes: search and the mobile cart'};
 const NAVN={warm:'Win-back',mob:'Mobile',geo:'Ads',sets:'Sets',quiz:'Quiz',b2b:'VIGO Pro',coll:'Collections',srch:'Site fixes'};
 const WHEN={warm:['Dec 21','retargeting'],mob:['Dec 22','fix live'],geo:['Dec 18','relaunch'],sets:['Jan 5','launch'],quiz:['Jan 12','soft launch'],b2b:['Jan 11','emails start'],coll:['Feb 2','launch'],srch:['Jan 22','search fixed']};
-const PROB={warm:['≈ 510 a month','carts end without a purchase'],mob:['0.64% vs 1.01%','phone vs desktop: sessions that buy'],geo:['2.70× vs 4.0×','ad ROAS vs break-even, Sep–Dec'],sets:['87 of 172','sets cost more than their parts'],quiz:['8 orders','from Meta catalog ads for $4,582'],b2b:['7 orders','B2B since August, all at retail price'],coll:['22.9 · 19.7 · 17.1%','margin left at 3 · 7 · 10% off'],srch:['14%','of site searches find nothing']};
+const PROB={warm:['≈ 510 a month','carts end without a purchase'],mob:['0.64% vs 1.01%','phone vs desktop: sessions that buy'],geo:['2.70× vs 4.0×','ad ROAS vs break-even, Sep–Dec'],sets:['87 of 172','sets cost more than their parts'],quiz:['8 orders','from all Meta ads for $4,582'],b2b:['7 orders','B2B since August, all at retail price'],coll:['22.9 · 19.7 · 17.1%','margin left at 3 · 7 · 10% off'],srch:['14%','of site searches find nothing']};
 const GOAL={warm:'Win back at least 5% of abandoned carts — ≈ 25 orders a month',mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'Ads relaunched on Terry’s new geography by December 18; January ROAS ≥ 4.0×',sets:'At least 10% of door orders in January come with an add-on',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes on the site',b2b:'6 Pro accounts and 3 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
 const GOAL2={warm:'Retargeting by stage and emails; each audience pays back at ≈ $102 margin per order.',srch:'Plus: the first Add to cart tap works on mobile (a bug fix, no separate target).',mob:'Phone purchases from 0.64% to 0.73% of shopping sessions.',geo:'Without a site-wide sale, and no ads on SKUs that cannot ship.',sets:'Margin per door order not lower than in December.',quiz:'With at least as many orders as catalog ads; every lead lands in Klaviyo with its answers.'};
 const PN={
@@ -468,7 +475,7 @@ const PN={
  mob:[['0.64% vs 1.01%','of phone vs desktop shopping sessions buy','bad'],['2.25% vs 3.70%','add to cart — the loss is before the cart','bad'],['217 a month','phone carts that end without a purchase','']],
  geo:[['2.70× vs 4.0×','reconciled ad ROAS (Sep 2 – Dec 6) vs break-even','bad'],['Dec 31','December Sale ends; January runs without a site-wide discount',''],['24 of 51','shower-enclosure orders cancelled — ads sell SKUs that cannot ship','bad']],
  sets:[['87 of 172','door sets cost more than their parts','bad'],['+$105','median overpay for a set (up to +$285)','bad'],['102 orders','with a pop-up drain — the top add-on','']],
- quiz:[['$228K+','shower doors and enclosures — over half of sales','' ],['8 orders','from Meta catalog ads for $4,582 (Sep–Dec)','bad'],['“Will it fit?”','the first question for any door','']],
+ quiz:[['$228K+','shower doors and enclosures — over half of sales','' ],['8 orders','from all Meta ads for $4,582 (Sep–Dec)','bad'],['“Will it fit?”','the first question for any door','']],
  b2b:[['7 orders','B2B since August — all paid the site price','bad'],['$19M vs $1M','retailers vs D2C — so no public discount',''],['17.1% · 15.3%','margin at Pro 10% · Pro Plus 12%','']],
  coll:[['3 · 7 · 10%','off the 2nd, 3rd, 4th+ item in one finish',''],['22.9 · 19.7 · 17.1%','margin left at each step',''],['7.6','“anyway” items one extra sale pays for','']],
  srch:[['910 of 6,671','searches in 90 days found nothing','bad'],['“6041” → 0','numbers without “VG” not found','bad'],['1.28% vs 0.70%','search sessions buy vs all sessions','']]};
@@ -480,7 +487,7 @@ const RS={
  coll:[['+3 pp','more orders with 2+ products in February'],['Same or higher','margin per order'],['Mar 3','extend to all finishes, or stop']],
  b2b:[['6 accounts · 3 orders','by March 3 (planning assumption)'],['≈ $4.5K sales','≈ $770 margin in the first 60 days'],['≥ 12%','margin on every B2B order']],
  srch:[['≤ 7%','of searches find nothing (now 14%)'],['≈ 2 orders a month','≈ $800 sales from searches that now find products'],['Mobile cart works','the first Add to cart tap adds the product']]};
-const COST={geo:'no extra budget — current campaigns are rebuilt.',warm:'retargeting ≈ $400 a month in Meta from Dec 21; emails have no media cost.',quiz:'≈ $1,500 over January 12 – February 15 for both arms (soft launch $105 + A/B test $1,400); the quiz itself adds ≈ $805, the catalog arm is normal prospecting — see Offer and budget.',sets:'accessories 10–15% cheaper inside a set.',coll:'3% / 7% / 10% off the 2nd, 3rd and 4th+ item only.',b2b:'agency fee (to agree), up to 12% trade discount, Meta lead forms ≈ $560 in February.',srch:'site work by Ihor and CRO; no media budget.'};
+const COST={geo:'no extra budget — current campaigns are rebuilt.',warm:'no new money — the current Meta remarketing (≈ $500 a month) is split by stage; emails have no media cost.',quiz:'≈ $1,500 over January 12 – February 15 for both arms (soft launch $105 + A/B test $1,400); the quiz itself adds ≈ $805, the catalog arm is normal prospecting — see Offer and budget.',sets:'accessories 10–15% cheaper inside a set.',coll:'3% / 7% / 10% off the 2nd, 3rd and 4th+ item only.',b2b:'agency fee (to agree), up to 12% trade discount, Meta lead forms ≈ $15 a day from Feb 16 (≈ $420 for 4 weeks).',srch:'site work by Ihor and CRO; no media budget.'};
 const LBL={showing:'Highlighted',tasks:n=>n+(n===1?' task':' tasks'),inInit:n=>'in '+n+(n===1?' initiative':' initiatives'),clear:'Show everyone ✕',list:'Full task list',none:'No tasks for',cost:'Cost'};
 const PH={
  warm:[['Audiences, flows','2026-12-14','2026-12-20','p'],['Retargeting from Dec 21 · emails from Jan 5','2026-12-21','2027-02-26','l'],['Review','2027-02-10','2027-02-10','m']],
@@ -532,15 +539,23 @@ function secRoadmap(){
  <div class="tw"><div class="rm"><div class="head"><div></div><div class="months" style="--mc:${mc}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div></div>${offers}${ap}<div class="sep"></div>${lanes}</div></div>
  <div class="key"><span><i style="background:#e7f3ff"></i>Preparation</span><span><i style="background:#1c7ed6"></i>Live</span><span>◆ Review or approval</span><span><i style="background:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 4px,transparent 4px 8px)"></i>US holidays</span><span><i style="background:var(--red);width:3px"></i>Today</span></div></section>`}
 function secBudget(){
- const rows=[['December','to Dec 31: December Sale','≈ $6.0K','≈ $1.15K','≈ $1.07K','prospecting ≈ $930 · retargeting from Dec 21 ≈ $140','≈ $8.2K'],
-  ['January','Jan 1–4: no promo · from Jan 5: Only at VIGO sets','≈ $5.5K','≈ $1.1K','≈ $1.6K','prospecting ≈ $775 · quiz ≈ $430 · retargeting ≈ $400','≈ $8.2K'],
-  ['February','from Feb 2: finish collections 3% / 7% / 10%','≈ $5.2K','≈ $1.1K','≈ $1.9K','prospecting ≈ $700 · quiz ≈ $375 · retargeting ≈ $400 · B2B lead forms ≈ $400','≈ $8.2K']];
- const L=[['Dec 18','Relaunch on the new geography'],['Dec 21','Retargeting on catalog ads'],['Jan 5','Sets as new ads in running campaigns'],['Jan 12','Quiz soft launch, $15 a day'],['Jan 19','Quiz A/B test'],['Feb 2','Collections as new ads'],['Feb 9','B2B lead forms']];
- return `<section class="sl" id="budget"><p class="eb">Offer and budget</p><h2>What we advertise, and what it costs</h2><p class="lead">The total stays at today’s ≈ $8.2K a month. Meta grows by ≈ $0.5–0.8K for retargeting and the quiz test; that money comes from Google campaigns below break-even after the rebuild, not from a bigger budget.</p>
- <div class="tw"><table class="bud"><thead><tr><th>Month</th><th>Offer in ads</th><th>Google</th><th>Microsoft</th><th>Meta</th><th>What Meta pays for</th><th>Total</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b>${r[4]}</b></td><td>${r[5]}</td><td><b>${r[6]}</b></td></tr>`).join('')}</tbody></table></div>
- <p class="note">Today’s spend: last full week (Nov 30 – Dec 6) × 4.35 — Google $1,378, Microsoft $267, Meta $247 a week. VIGO Pro is not advertised in January (cold email only). Final split is approved on December 23.</p>
+ const L=[['Dec 18','Relaunch on the new geography'],['Dec 21','Remarketing split by stage'],['Jan 5','Sets as new ads in running campaigns'],['Jan 12','Quiz soft launch, $15 a day'],['Jan 19','Quiz A/B test'],['Feb 2','Collections as new ads'],['Feb 16','B2B lead forms']];
+ const now=['Now','avg. Nov 2 – Dec 6','$199','$30','$46','remarketing ≈ $19 · catalog ≈ $19 · traffic, engagement, Canada ≈ $8','$275','—'];
+ const rows=[['December','to Dec 31: December Sale','≈ $6.2K','≈ $0.93K','≈ $1.43K','remarketing ≈ $570, by stage from Dec 21 · catalog ≈ $860 (+ the traffic, engagement and Canada money)','≈ $8.5K','$275/day'],
+  ['January','Jan 1–4: no promo · from Jan 5: Only at VIGO sets','≈ $5.9K','≈ $0.93K','≈ $1.7K','remarketing ≈ $500 · catalog ≈ $775 · quiz ≈ $430','≈ $8.5K','$275/day'],
+  ['February','from Feb 2: finish collections 3% / 7% / 10%','≈ $5.15K','≈ $0.84K','≈ $1.72K','remarketing ≈ $450 · quiz test to Feb 15 ≈ $750 (both arms) · winner after Feb 15 ≈ $325 · B2B lead forms from Feb 16 ≈ $195','≈ $7.7K','$275/day · 28 days']];
+ const R=[['Same money per day','≈ $275 a day in total, as in the last 5 weeks. February only looks smaller: it has 28 days.'],
+  ['Meta: stop the waste first','Traffic boosts, engagement and Canada campaigns are switched off now: $842 since August for 3 purchases in the ad account. That ≈ $8 a day goes to catalog ads.'],
+  ['Remarketing is not new money','It already runs and is the largest Meta campaign. From Dec 21 the same budget is split by stage, without warranty and order-tracking visitors and without buyers.'],
+  ['Where Meta’s extra $9–15 a day comes from','Google PMax campaigns below break-even after the rebuild, first “Medium income tROAS 400%” (1.6× account ROAS). Brand terms are excluded from PMax; Brand Search stays at its budget.'],
+  ['Microsoft is held, not cut','Best return in the last 5 weeks: $1.29 of margin per $1. +$10 a day only if it loses more than 10% of impressions to budget.'],
+  ['How we change budgets','No tROAS changes for 2 weeks after the rebuild; at most ±20% at a time; review every Monday; a campaign below its break-even for 2 weeks with $300+ spend gets −20%.']];
+ return `<section class="sl" id="budget"><p class="eb">Offer and budget</p><h2>What we advertise, and what it costs</h2><p class="lead">The budget stays at today’s pace, ≈ $275 a day. Inside it, ≈ $9–15 a day moves from Google campaigns below break-even to Meta for the quiz test and B2B lead forms; Microsoft, the best channel, is held.</p>
+ <div class="tw"><table class="bud"><thead><tr><th>Month</th><th>Offer in ads</th><th>Google</th><th>Microsoft</th><th>Meta</th><th>What Meta pays for</th><th>Total</th><th>Pace</th></tr></thead><tbody><tr class="nowr"><td><b>${now[0]}</b></td><td>${now[1]}</td><td>${now[2]} a day</td><td>${now[3]} a day</td><td>${now[4]} a day</td><td>${now[5]}</td><td><b>${now[6]} a day</b></td><td>${now[7]}</td></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b>${r[4]}</b></td><td>${r[5]}</td><td><b>${r[6]}</b></td><td>${r[7]}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Now: actual spend Nov 2 – Dec 6 (35 days): Google $6,957, Microsoft $1,062, Meta $1,596. Margin per $1 of ads, orders reconciled with Shopify, Sep 2 – Dec 6: Microsoft 0.94 (last 5 weeks 1.29) · Google 0.73 (0.98) · Meta 0.24 (0.45). The final split is approved on December 23.</p>
+ <div class="rl">${R.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
  <h3 style="margin:26px 0 10px;font-size:17px">One big ad launch a week, at most</h3><div class="lr">${L.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
- <p class="note">Each launch gets a week before the next one, so we can see what it did. Retargeting on Dec 21 is the exception: a small separate ad set for people who already visited, so it does not mix with the relaunch. Emails, the site and B2B cold email run separately and do not touch the ad accounts.</p></section>`}
+ <p class="note">Each launch gets a week before the next one, so we can see what it did. Remarketing on Dec 21 is the exception: the same campaign and budget, only split by stage. Emails, the site and B2B cold email run separately and do not touch the ad accounts.</p></section>`}
 function secApprovals(){
  const by={};APPR.forEach(a=>(by[a[0]]=by[a[0]]||[]).push(a));
  const unl={'Dec 14':'Unblocks the ads relaunch on Dec 18','Dec 16':'Unblocks retargeting, sets, January offer, quiz','Dec 23':'Unblocks win-back emails, January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
