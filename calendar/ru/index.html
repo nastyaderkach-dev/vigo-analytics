@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VIGO · Календарь маркетинговых активностей: декабрь – февраль</title>
+<style>
+:root{--fg:#0f1115;--fg2:#555b66;--fg3:#8b919c;--line:#e8eaee;--bg:#f6f6f4;--card:#fff;--red:#d6453d;--green:#23845a;--green-l:#eaf6ef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;background:rgba(15,17,21,.96);color:#fff;backdrop-filter:blur(6px)}
+.top .in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:16px}
+.top b{font-size:13px;letter-spacing:.02em;white-space:nowrap;opacity:.9}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.top nav a{color:#aeb3bc;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:7px;white-space:nowrap}
+.top nav a:hover,.top nav a.cur{background:#262a31;color:#fff}
+.top nav a i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.top select{background:#262a31;color:#fff;border:0;border-radius:7px;padding:6px 8px;font:inherit;font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px 100px}
+section.sl{background:var(--card);border-radius:20px;padding:48px 52px;margin:24px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+@media(max-width:760px){section.sl{padding:26px 18px;border-radius:14px}.wrap{padding:0 12px 60px}}
+.eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:700;margin:0 0 10px}
+h1{font-size:52px;line-height:1.04;margin:0 0 14px;letter-spacing:-.03em;font-weight:800}
+h2{font-size:34px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;font-weight:800}
+.lead{font-size:19px;color:var(--fg2);max-width:780px;margin:0 0 32px;line-height:1.45}
+@media(max-width:760px){h1{font-size:32px}h2{font-size:25px}.lead{font-size:16px}}
+/* overview */
+.big4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 36px}
+.big4 div{padding:22px 20px 22px 0}
+.big4 div+div{padding-left:22px;border-left:1px solid var(--line)}
+.big4 b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:800;margin-bottom:8px}
+.big4 span{font-size:14px;color:var(--fg2)}
+@media(max-width:860px){.big4{grid-template-columns:1fr 1fr}.big4 div:nth-child(3){padding-left:0;border-left:0}.big4 div{border-top:1px solid var(--line)}}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 34px}
+@media(max-width:900px){.pages{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pages{grid-template-columns:1fr}}
+.pg{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;background:#fff}
+.pg:hover{border-color:var(--fg)}
+.pg i{width:10px;height:36px;border-radius:4px;background:var(--c);flex:none}
+.pg b{display:block;font-size:15px;line-height:1.2}
+.pg span{font-size:12.5px;color:var(--fg2)}
+.pg em{margin-left:auto;font-style:normal;font-weight:800;font-size:18px;color:var(--fg3)}
+.pgh{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:700;margin:0 0 10px}
+.golink{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--c);border-radius:9px;padding:6px 12px}
+.list{display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:56px 1.25fr 1fr 1.25fr 110px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.it:hover .tt{text-decoration:underline}
+.it .n{width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.it .tt{font-weight:700;font-size:18px;line-height:1.2}
+.it .pn b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--c);line-height:1.05}
+.it .pn span,.it .gl span{font-size:13px;color:var(--fg2)}
+.it .gl{font-size:15px;line-height:1.35}
+.it .gl em{display:block;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);font-weight:700;margin-bottom:2px}
+.it .wh{text-align:right;font-weight:700;font-size:14px;white-space:nowrap}
+.it .wh span{display:block;font-weight:400;color:var(--fg3);font-size:12px}
+.list .hd{display:grid;grid-template-columns:56px 1.25fr 1fr 1.25fr 110px;gap:18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);font-weight:700;padding:0 0 8px}
+.list .hd div:last-child{text-align:right}
+@media(max-width:860px){.list .hd{display:none}.it{grid-template-columns:48px 1fr;gap:6px 14px}.it .pn,.it .gl,.it .wh{grid-column:2}.it .wh{text-align:left}}
+/* roadmap */
+.rm{min-width:880px}
+.rm .head,.rm .lane{display:grid;grid-template-columns:220px 1fr;align-items:center}
+.rm .months{display:grid;grid-template-columns:var(--mc)}
+.rm .months div{font-size:13px;font-weight:700;color:var(--fg2);padding:0 0 8px 10px;border-left:1px solid var(--line)}
+.rm .lane{min-height:50px}
+.rm .ln{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;padding-right:12px;line-height:1.2}
+.rm .ln i{width:10px;height:10px;border-radius:3px;flex:none;background:var(--c)}
+.rm .tr{position:relative;height:50px}
+.rm .tr:before{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/var(--mw) 100%;opacity:.0}
+.rm .ml{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.rm .ph{position:absolute;top:11px;height:28px;border-radius:8px;font-size:12px;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm .ph.p{background:var(--cl);color:var(--c)}
+.rm .ph.l{background:var(--c);color:#fff}
+.rm .dm{position:absolute;top:17px;width:16px;height:16px;transform:translateX(-8px) rotate(45deg);background:var(--c,#111);border:3px solid #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.rm .dl{position:absolute;top:-2px;font-size:11px;font-weight:700;color:var(--fg2);transform:translateX(-50%);white-space:nowrap}
+.rm .today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red);z-index:2}
+.rm .hol{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.035) 0 5px,transparent 5px 10px)}
+.rm .sep{height:10px}
+.key{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--fg2);margin-top:16px}
+.key i{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:7px}
+/* approvals */
+.ap{display:grid;grid-template-columns:1.6fr 1.1fr .8fr .8fr;gap:16px}
+@media(max-width:1000px){.ap{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ap{grid-template-columns:1fr}}
+.apc{background:#fbf7ee;border-radius:16px;padding:20px}
+.apc .d{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.apc .u{font-size:13px;color:var(--fg2);margin:6px 0 14px}
+.apc ul{margin:0;padding:0;list-style:none}
+.apc li{padding:10px 0;border-top:1px solid #ece3cf;font-size:14px;line-height:1.35}
+.apc li b{display:block;font-size:15px}
+.apc li span{color:var(--fg2)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:1000px){.team{grid-template-columns:1fr 1fr}}
+.tm{border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;display:flex;gap:12px;align-items:center}
+.tm:hover{border-color:#bbb}
+.tm[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 2px var(--fg) inset}
+.tm .av{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
+.tm .nm{font-weight:700;font-size:15px;line-height:1.2}
+.tm .r{font-size:12.5px;color:var(--fg2);line-height:1.3}
+.tm .h{margin-left:auto;text-align:right;font-weight:800;font-size:18px;white-space:nowrap}
+.tm .h span{display:block;font-size:11px;color:var(--fg3);font-weight:600}
+#who{display:none;margin-top:20px;border-radius:16px;background:#f3f4f6;padding:20px 22px}
+body.f #who{display:block}
+/* initiative */
+.ih{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px}
+.ih .n{width:56px;height:56px;border-radius:15px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;flex:none}
+.ih h2{margin:2px 0 6px}
+.ih .when{font-size:14px;color:var(--fg2);font-weight:600}
+.goal{font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:0 0 30px;padding-left:20px;border-left:5px solid var(--c);max-width:900px}
+.goal span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.goal small{display:block;font-size:15px;font-weight:500;color:var(--fg2);margin-top:4px;letter-spacing:0}
+.why{font-size:17px;color:var(--fg2);max-width:900px;margin:-14px 0 24px;line-height:1.45}
+.apc li em{display:block;font-style:normal;font-size:12px;color:var(--fg3);margin-top:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
+@media(max-width:900px){.pair{grid-template-columns:1fr}}
+.panel{border-radius:16px;padding:20px 22px}
+.panel.prob{background:#f6f6f4}
+.panel.res{background:var(--green-l)}
+.panel h3{margin:0 0 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.panel.res h3{color:var(--green)}
+.nums{display:flex;flex-direction:column;gap:14px}
+.nums div b{display:block;font-size:28px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.nums div span{font-size:14px;color:var(--fg2);line-height:1.35}
+.prob .nums b.bad{color:var(--red)}
+.res .nums b{color:var(--green)}
+.tl{position:relative;margin:0 0 26px}
+.tl h3{margin:0 0 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.st{display:grid;grid-template-columns:120px 18px 1fr auto;gap:12px;align-items:start;padding:7px 0}
+.st .dt{font-size:13px;font-weight:700;color:var(--fg2);text-align:right;padding-top:1px;white-space:nowrap}
+.st .dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c);margin-top:4px;position:relative;z-index:1}
+.st.m .dot{border-radius:2px;transform:rotate(45deg);background:var(--c)}
+.st.d{opacity:.45}
+.st .tx{font-size:15px;line-height:1.35}
+.st .ow{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.st .ow span{font-size:11.5px;font-weight:700;color:#fff;background:var(--oc);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tl .rail{position:absolute;left:143px;top:38px;bottom:12px;width:2px;background:var(--line)}
+@media(max-width:700px){.st{grid-template-columns:70px 14px 1fr}.st .ow{grid-column:3;justify-content:flex-start}.tl .rail{left:89px}.st .dt{white-space:normal}}
+body.f .st:not(.on){opacity:.25}
+body.f .st.on .tx{font-weight:700}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.chip2{font-size:14px;border-radius:12px;padding:10px 14px;line-height:1.35;max-width:100%}
+.chip2 b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.chip2.apv{background:#fbf7ee}.chip2.apv b{color:#a1701a}
+.chip2.rk{background:#fdf0ef}.chip2.rk b{color:var(--red)}
+details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--fg2);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"+";display:inline-block;width:20px;font-weight:800}
+details.more[open] summary:before{content:"–"}
+details.more ul{margin:12px 0 0;padding-left:20px;font-size:14.5px;color:#30343b;max-width:960px}
+details.more li{margin:6px 0}
+details.more .lnk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+details.more .lnk a{font-size:13.5px;border:1px solid var(--line);border-radius:9px;padding:7px 12px;text-decoration:none;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:14px;background:var(--fg);color:#fff;border-radius:10px;padding:9px 14px;text-decoration:none;font-weight:600}
+/* gantt (collapsed) */
+.g{min-width:1060px;font-size:12.5px}
+.g .hd,.g .row{display:grid;grid-template-columns:300px 1fr;align-items:stretch}
+.g .hd{border-bottom:1px solid var(--line)}
+.g .mon{display:grid;font-size:11.5px;color:var(--fg2);font-weight:700}
+.g .mon div{padding:4px 6px;border-left:1px solid var(--line)}
+.g .wk{display:grid;font-size:10.5px;color:var(--fg3)}
+.g .wk div{padding:2px 4px;border-left:1px solid #f0f1f3}
+.g .grp{grid-column:1/-1;padding:12px 6px 6px;font-weight:800;font-size:13px;display:flex;gap:8px;align-items:center}
+.g .grp i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.g .row{border-bottom:1px solid #f3f4f6;min-height:28px}
+.g .lab{padding:4px 8px 4px 6px;display:flex;flex-direction:column;justify-content:center}
+.g .lab .own{font-size:11px;color:var(--fg3)}
+.g .track{position:relative;background-image:linear-gradient(to right,#f3f4f6 1px,transparent 1px)}
+.g .bar{position:absolute;top:7px;height:14px;border-radius:4px;min-width:6px}
+.g .bar.done{opacity:.4}
+.g .ms{position:absolute;top:7px;width:12px;height:12px;transform:translateX(-6px) rotate(45deg);border-radius:2px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.g .today{position:absolute;top:0;bottom:0;width:2px;background:var(--red);opacity:.6;z-index:1}
+.g .hol{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.035) 0 6px,transparent 6px 12px)}
+body.f .g .row:not(.on){opacity:.18}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-size:11.5px;color:var(--fg2);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #f0f1f3;vertical-align:top}
+.load td,.load th{text-align:center;padding:6px 4px;font-size:12px}
+.load td:first-child,.load th:first-child{text-align:left;padding-left:8px;white-space:nowrap}
+body.f .load tr.p:not(.on){opacity:.25}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note{font-size:13px;color:var(--fg3);margin:14px 0 0}
+details.big>summary{cursor:pointer;list-style:none;font-size:15px;font-weight:700;background:var(--fg);color:#fff;display:inline-block;padding:11px 18px;border-radius:11px}
+details.big>summary::-webkit-details-marker{display:none}
+details.big[open]>summary{margin-bottom:20px}
+.rh{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.rh{grid-template-columns:1fr}}
+.rh div{background:#f6f6f4;border-radius:16px;padding:20px}
+.rh b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.rh span{font-size:14px;color:var(--fg2)}
+@media print{.top{display:none}section.sl{break-after:page;box-shadow:none}details{display:block}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><b>VIGO · Маркетинговый календарь</b><nav id="nav"></nav><a href="../" style="color:#fff;font-size:13px;font-weight:700;text-decoration:none;background:#262a31;border-radius:7px;padding:6px 10px">EN</a><select id="whosel" aria-label="Highlight a participant"><option value="">Все</option></select></div></header>
+<div class="wrap" id="app"></div>
+<script>
+const O={
+ nastya:['Настя · маркетинг','#2f5bd3'],
+ ihor:['Игорь · сайт','#d9480f'],
+ mariia:['Мария · креативы','#c2255c'],
+ ppc:['Netpeak PPC','#2b8a3e'],
+ ret:['Netpeak Retention (Klaviyo)','#7048e8'],
+ cro:['Netpeak CRO','#0c8599'],
+ agency:['Агентство холодных писем','#9c36b5'],
+ vigo:['VIGO · Ленни и Терри','#343a40'],
+ sales:['VIGO · B2B-менеджер (согласовать)','#e67700'],
+ ops:['VIGO · продукт и операции','#868e96'],
+ iggy:['Игги · креативный директор (VIGO)','#8d5524']
+};
+const L={
+ sets:'https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/sets/',
+ coll:'https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/collections/matte-black/',
+ pro:'https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/pro-v2/',
+ cab:'https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/pro-v2/cabinet.html',
+ prj:'https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/pro-v2/project.html',
+ mob:'../../index.html#tab=site&p=all',
+ dec:'../../index.html#tab=dec',
+ acq:'../../index.html#tab=acq&p=all',
+ met:'../../methodology.html#mobile',
+ vsets:'https://vigoindustries.com/collections/shower-door-sets',
+ vpro:'https://vigoindustries.com/pages/professional',
+ srch:'https://admin.shopify.com/store/vigoindustries-3261/analytics/reports/searches_with_no_results'
+};
+const T=[
+ ['prep','План команде; каждый подтверждает даты и часы',['nastya'],'2026-12-10','2026-12-11',3],
+ ['prep','Исполнители подтверждают или правят свои задачи и часы',['ihor','mariia','ppc','ret','cro'],'2026-12-10','2026-12-11',3],
+ ['prep','План Ленни и Терри со списком согласований',['nastya'],'2026-12-11','2026-12-11',1,'m'],
+ ['prep','Согласования от VIGO, два пакета (16 и 23 декабря)',['vigo'],'2026-12-14','2026-12-23',4],
+ ['prep','План v2 с согласованиями; дальше еженедельный статус',['nastya'],'2026-12-17','2026-12-17',1,'m'],
+
+ ['bg','Исправить: первое нажатие добавляет выбранный вариант на мобильных карточках товара',['ihor'],'2026-12-10','2026-12-18',8],
+ ['bg','Проверить исправление на телефонах (события добавления в корзину)',['cro'],'2026-12-17','2026-12-22',4],
+ ['bg','Стандартные цепочки Klaviyo: корзина, просмотренный товар, брошенная оплата',['ret'],'2026-12-14','2027-01-08',12],
+ ['geo','Маржа после доставки по штатам — вводные для географии Терри',['nastya'],'2026-12-10','2026-12-15',6],
+ ['geo','Запрос Терри: обновлённая география рекламы — где VIGO продаёт и куда доставляет',['nastya'],'2026-12-10','2026-12-10',1],
+ ['geo','Обновлённая география рекламы (Терри)',['vigo'],'2026-12-16','2026-12-16',1,'m'],
+ ['geo','Календарь офферов в рекламе: December Sale → комплекты → коллекции; Pro для профессионалов',['nastya','ppc'],'2026-12-10','2026-12-15',4],
+ ['geo','Shopping-фид: убрать товары, которые нельзя отгрузить; финиш и размер в названиях',['ppc','ops'],'2026-12-14','2027-01-08',8],
+ ['geo','Пересобрать кампании Google, Meta и Microsoft под новую географию',['ppc'],'2026-12-17','2026-12-30',10],
+ ['geo','Таргетинг Meta: исключить тех, кто регистрирует гарантию или отслеживает заказ, и недавних покупателей; похожие на покупателей',['ppc'],'2026-12-17','2026-12-23',6],
+ ['geo','December Sale заканчивается; реклама переходит на тексты без акции (1–4 января)',['ppc'],'2026-12-31','2026-12-31',1,'m'],
+ ['geo','Перезапуск на новой географии',['ppc'],'2027-01-05','2027-01-05',0,'m'],
+ ['geo','Ежемесячный разбор географии, таргетинга и офферов',['ppc','nastya'],'2027-02-08','2027-02-08',2,'m'],
+
+ ['sets','Аудит цен: каждый комплект VIGO против его частей по отдельности',['nastya'],'2026-12-09','2026-12-14',6],
+ ['sets','Согласование: правило цены комплекта; аксессуары как дополнение; раздел «Sets» в меню',['vigo'],'2026-12-16','2026-12-16',1,'m'],
+ ['sets','Переоценить текущие комплекты в Shopify по согласованному правилу',['ihor','ops'],'2026-12-17','2026-12-23',4],
+ ['sets','«Sets» отдельным разделом в меню; страница комплектов в Shopify по прототипу',['ihor'],'2026-12-17','2027-01-02',12],
+ ['sets','Бриф на креативы для комплектов (оффер, форматы, размеры)',['nastya'],'2026-12-17','2026-12-17',2],
+ ['sets','Креативы для комплектов: реклама, письма, Instagram; 6 статик × 3 размера, 2 коротких видео',['mariia'],'2026-12-18','2026-12-30',16],
+ ['sets','Кампании: товары-комплекты в Shopping / PMax, набор в каталоге Meta',['ppc'],'2026-12-28','2027-01-04',6],
+ ['sets','Письмо по базе + блок комплектов в текущих цепочках',['ret'],'2026-12-28','2027-01-06',5],
+ ['sets','Запуск: комплекты Only at VIGO',['nastya','ppc','ret','ihor'],'2027-01-05','2027-01-05',0,'m'],
+ ['sets','Посты и рилс о комплектах в Instagram',['mariia'],'2027-01-05','2027-01-30',6],
+ ['sets','Промежуточная проверка (19 янв) и разбор результата (3 фев)',['nastya'],'2027-01-19','2027-02-03',3],
+
+ ['b2b','Страница VIGO Pro (v2) и прототип кабинета',['nastya'],'2026-12-01','2026-12-08',20,'d'],
+ ['b2b','Обоснование: почему удобство, а не публичная скидка; условия',['nastya'],'2026-12-10','2026-12-14',6],
+ ['b2b','Согласование: уровни, фиксация цены на 90 дней, B2B-менеджер, объём работ агентства',['vigo'],'2026-12-23','2026-12-23',2,'m'],
+ ['b2b','Бриф агентству: кому пишем, оффер, условия, правила ответов',['nastya'],'2026-12-24','2026-12-30',4],
+ ['b2b','Агентство: базы (ремонтные компании, монтажники, дизайнеры), домен и прогрев',['agency'],'2026-12-21','2027-01-08',0],
+ ['b2b','Агентство: цепочки писем; утверждают Настя и B2B-менеджер',['agency','nastya','sales'],'2027-01-04','2027-01-08',3],
+ ['b2b','Страница VIGO Pro в Shopify; заявка → B2B-менеджеру',['ihor'],'2027-01-04','2027-01-15',12],
+ ['b2b','Отправка холодных писем',['agency'],'2027-01-11','2027-02-05',0],
+ ['b2b','Ответы, звонки, одобрение аккаунтов в течение 1 рабочего дня',['sales'],'2027-01-11','2027-02-27',21],
+ ['b2b','Согласование: Net 30 для партнёров (провайдер, проверка платёжеспособности)',['vigo'],'2027-01-27','2027-01-27',1,'m'],
+ ['b2b','Запуск кабинетов Pro: каталоги Shopify B2B по уровням, условия оплаты',['ihor','ops'],'2027-02-01','2027-02-26',24],
+ ['b2b','Креативы для B2B-лидогенерации',['mariia'],'2027-01-25','2027-02-05',10],
+ ['b2b','B2B-лиды из соцсетей: лид-формы Meta, Instagram',['ppc'],'2027-02-08','2027-03-07',10],
+ ['b2b','Разбор результата: аккаунты, первые заказы, маржа',['nastya','vigo'],'2027-03-03','2027-03-03',2,'m'],
+
+ ['quiz','Короткий план Ленни: как работает квиз, тест на 4 недели, бюджет, как меряем',['nastya'],'2026-12-10','2026-12-11',2],
+ ['quiz','Согласование плана теста квиза',['vigo'],'2026-12-16','2026-12-16',1,'m'],
+ ['quiz','Данные для подбора: ширина, высота и тип проёма для каждой двери',['nastya','ops'],'2026-12-14','2026-12-18',6],
+ ['quiz','Прототип квиза: 4 вопроса → подходящие двери и комплекты к ним; email по желанию',['nastya'],'2026-12-17','2026-12-30',16],
+ ['quiz','Квиз на vigoindustries.com: страница Shopify, пиксель, UTM, email в Klaviyo',['ihor','cro'],'2027-01-04','2027-01-09',10],
+ ['quiz','Письмо «Двери, которые вам подходят» + гайд по замерам',['ret'],'2027-01-04','2027-01-09',4],
+ ['quiz','Креативы «Will it fit your shower?» для варианта с квизом',['mariia'],'2027-01-04','2027-01-08',8],
+ ['quiz','A/B-тест в Meta: квиз против каталога, одна аудитория и бюджет, 4 недели',['ppc'],'2027-01-12','2027-02-08',6],
+ ['quiz','Итоги и решение: встраиваем в сайт или останавливаем',['nastya','vigo'],'2027-02-10','2027-02-10',2,'m'],
+
+ ['coll','Страницы коллекций по финишам: тексты, финиши кроме Matte Black, правила',['nastya'],'2027-01-05','2027-01-16',10],
+ ['coll','Точка отсчёта: доля заказов с 2+ товарами, маржа на заказ',['nastya'],'2027-01-12','2027-01-16',2],
+ ['coll','Согласование: финиши на старте, без суммирования с промокодами, комплект = одна позиция',['vigo'],'2027-01-13','2027-01-13',1,'m'],
+ ['coll','Shopify: страницы коллекций + автоматическая скидка 3% / 7% / 10%',['ihor'],'2027-01-18','2027-01-29',12],
+ ['coll','Креативы для коллекций: реклама, письма, Instagram',['mariia'],'2027-01-14','2027-01-27',14],
+ ['coll','Письма: запуск + цепочка «дополните свой финиш» для недавних покупателей',['ret'],'2027-01-25','2027-02-02',6],
+ ['coll','Кампании: страницы коллекций в Google и Meta',['ppc'],'2027-01-26','2027-02-02',5],
+ ['coll','Запуск: коллекции с прогрессивной скидкой',['nastya','ppc','ret','ihor'],'2027-02-02','2027-02-02',0,'m'],
+ ['coll','Instagram: посты по финишам',['mariia'],'2027-02-02','2027-02-27',6],
+ ['coll','Разбор результата',['nastya','vigo'],'2027-03-03','2027-03-03',2,'m'],
+
+ ['srch','Данные по поиску + письмо Игорю',['nastya'],'2026-12-09','2026-12-09',3,'d'],
+ ['srch','Ответы: доступ к Search Console или список 404; кто что делает',['ihor'],'2026-12-10','2026-12-16',2],
+ ['srch','Список снятых моделей с заменой для каждой',['ops'],'2026-12-17','2027-01-08',6],
+ ['srch','301-редиректы со старых страниц товаров (URL redirects в Shopify, CSV)',['ihor'],'2027-01-11','2027-01-22',8],
+ ['srch','Поиск: номера без «VG», синонимы, блок «ничего не найдено»',['cro'],'2027-01-11','2027-01-22',8],
+ ['srch','Страница запчастей и поддержки с поиском по номеру модели',['ihor','ops'],'2027-02-01','2027-02-26',16],
+ ['srch','Проверка: доля поисков без результатов',['nastya'],'2027-02-23','2027-02-23',1,'m'],
+
+ ['run','Рождественский розыгрыш в Instagram',['mariia'],'2026-12-07','2026-12-13',6],
+ ['run','Визуальный стиль: одно направление для сайта, рекламы и соцсетей; январские креативы уже в нём',['iggy','nastya','mariia'],'2026-12-14','2027-01-15',8],
+ ['run','Ежемесячный разбор результатов: план против целей',['vigo','nastya'],'2027-01-13','2027-01-13',2,'m'],
+ ['run','Ежемесячный разбор результатов: план против целей',['vigo','nastya'],'2027-02-10','2027-02-10',2,'m'],
+ ['run','Ежемесячный разбор результатов: план против целей',['vigo','nastya'],'2027-03-10','2027-03-10',2,'m']
+];
+const S={
+ geo:{n:1,t:'Реклама: новая география, таргетинг и офферы',dates:'География от Терри 16 дек · пересборка 17–30 дек · запуск 5 янв',
+  why:'Реклама должна идти только туда, где VIGO продаёт и доставляет с маржой. Терри обновляет географию; мы пересобираем кампании под неё до старта январского оффера.',
+  math:['Сверенный ROAS за 2 сентября – 6 декабря — 2.70× при точке безубыточности 4.0× (маржа 25.1%); у заказов из Google Ads маржа 21.9%, значит нужно 4.6×.',
+   '16% мобильных сессий — регистрация гарантии и отслеживание заказа: аудитории ретаргетинга «все посетители» платят за них.',
+   '1 августа – 29 ноября: 24 из 51 заказа душевых кабин полностью отменены, 17 — командой; реклама продаёт товары, которые нельзя отгрузить.',
+   'December Sale заканчивается 31 декабря. Январь проверит, держатся ли продажи без скидки на весь сайт; сравниваем с сентябрём ($92.3K Net Sales) и октябрём ($89.1K за 32 дня).'],
+  res:['Кампании Google, Meta и Microsoft пересобраны под новую географию и работают с 5 января вместе с оффером на комплекты.',
+   'Каждая кампания с бюджетом — не ниже своей точки безубыточности: 4.0× при марже 25.1%, 4.6× для заказов из Google Ads.',
+   'Нет рекламы товаров, которые нельзя отгрузить; отмены кабин командой → 0.',
+   'Календарь офферов: 9–31 дек December Sale · 1–4 янв без акции · 5 янв – 1 фев комплекты Only at VIGO · 2 фев – 1 мар коллекции по финишам · с 11 янв VIGO Pro для профессионалов.'],
+  dec:['До 16 дек: обновлённая география рекламы от Терри — штаты и регионы, где VIGO продаёт и куда доставляет.','До 16 дек: январь без скидки на весь сайт, запасной оффер согласован заранее.','До 23 дек: распределение бюджета на январь по каналам.'],
+  risk:'Если география придёт позже 16 декабря, пересборка не успеет к 5 января, и комплекты стартуют на старых кампаниях.',
+  links:[['Окупаемость рекламы в дашборде',L.acq],['Решения и план действий',L.dec]]},
+ sets:{n:2,t:'Комплекты Only at VIGO · январь',dates:'Подготовка 9 дек – 4 янв · запуск 5 янв – 1 фев',
+  why:'Январский оффер вместо скидки, в формате «Shop the Look» (7 декабря Ленни согласился, что это часть работы над комплектами). Комплект должен стоить меньше, чем его части, — сейчас половина комплектов дверей VIGO стоит дороже.',
+  math:['Проверено на vigoindustries.com 9 декабря: в <b>87 из 172</b> комплектов дверей, кабин и экранов (51%) комплект дороже, чем дверь плюс трап или аксессуары по отдельности; медиана <b>+$105</b>, до +$285.',
+   'Пример: комплект VG6042MBCL36K2 — <b>$969.90</b>, а дверь $789.90 + линейный трап Elan 24 in. $79.90 = <b>$869.80</b>. В описании трап назван «подарком».',
+   'Заказы дверей: около 240 за 1 августа – 6 декабря (основные типы дверей), ≈ 57 в месяц. Аксессуары и трапы: $18.9K продаж; донный клапан — в 102 заказах, это самое частое дополнение.',
+   '«Only at VIGO» само по себе не причина покупать: те же двери продают ритейлеры. Причина — дополнение: аксессуары в комплекте должны быть заметно дешевле, чем отдельно.'],
+  res:['Если 10–20% заказов дверей станут комплектами с дополнением на $80–90: 6–11 комплектов в месяц, +$480–1,000 продаж дополнений в месяц. При −10…15% в комплекте дополнение сохраняет ≈ 12–17% маржи (из 25.1%), то есть +$60–170 маржи в месяц; доставка не растёт — дверь едет в любом случае. Больший эффект — больше покупателей дверей — измеряем, а не закладываем.',
+   'Главный показатель: доля заказов дверей с дополнением. Также: средний заказ двери, маржа на заказ.',
+   'Правило остановки: маржа на заказ двери падает 2 недели подряд без роста доли дополнений.'],
+  dec:['До 16 дек: правило цены, предложение — цена комплекта = дверь + аксессуары − 10…15% на аксессуары (−15% оставляет ≈ 12.4% маржи при средних 25.1%; сначала проверить маржу аксессуаров).','До 16 дек: какие аксессуары входят в комплекты; «Sets» отдельным разделом меню.'],
+  risk:'Переоценка должна быть готова к 23 декабря; креативы ждут финальных цен, поэтому согласование цен до 16 декабря — на критическом пути.',
+  links:[['Наша страница комплектов',L.sets],['Текущие комплекты дверей VIGO',L.vsets]]},
+ quiz:{n:3,t:'Квиз «Which shower door fits my space?»: сначала тест в рекламе',dates:'План Ленни 11 дек · сборка 17 дек – 9 янв · тест 12 янв – 8 фев',
+  why:'7 декабря Ленни согласился сначала протестировать квиз в рекламе, а потом встраивать в сайт, и попросил короткий план: как работает, сколько длится тест, бюджет и как меряем.',
+  math:['Душевые двери и кабины: минимум $228K продаж за 1 августа – 6 декабря, больше половины всех; заказ раздвижной двери — ≈ $890, ≈ $223 маржи до маркетинга.',
+   '«Подойдёт ли?» — первый вопрос при выборе двери: у каждой двери в названии диапазон ширины (например, 56–60 in.), который покупатель сверяет со своим проёмом.',
+   'Реклама Meta, ведущая в каталог, принесла 8 заказов, видных в Shopify, на $4,582 за 2 сентября – 6 декабря. За 4 недели заказов не хватит, чтобы судить только по покупкам, поэтому главные метрики — добавления в корзину и лиды из квиза, а заказы считаем ещё 30 дней.',
+   'Как работает: 4 вопроса — тип проёма (ниша, ванна, угол), ширина, ограничение по высоте, финиш → подходящие двери с ценой, ссылкой на товар и комплектом к ним; email по желанию («пришлите мои варианты и гайд по замерам»).'],
+  res:['Тест: два объявления в Meta с одной аудиторией и бюджетом, по $25 в день 28 дней = $1,400 из январского бюджета Meta (расход Meta в октябре: $1,719).',
+   'Меряем по каждому варианту через UTM в Shopify: сессии, пройденные квизы, email, добавления в корзину, заказы и продажи за 30 дней.',
+   'Квиз выигрывает: добавление в корзину минимум на 25% дешевле при не меньшем числе заказов → встраиваем в сайт (февраль–март). Иначе — останавливаем и оставляем собранные email.'],
+  dec:['До 16 дек: согласовать план теста — 4 недели с 12 января, по $25 в день на вариант из январского бюджета Meta.'],
+  risk:'Квиз должен работать на vigoindustries.com, чтобы пиксель, UTM и заказы Shopify считались; это около 10 часов работы Игоря в первую неделю января.',
+  links:[['Душевые двери VIGO сейчас','https://vigoindustries.com/collections/shower-doors'],['Наша страница комплектов (комплекты в результатах)',L.sets]]},
+ b2b:{n:4,t:'VIGO Pro (B2B): страница сейчас, холодные письма в январе, кабинеты и соцсети в феврале',dates:'Условия 23 дек · письма с 11 янв · кабинеты в феврале',
+  why:'Сейчас программа VIGO для профессионалов ничего им не даёт. Конкурируем удобством, а не публичной скидкой.',
+  math:['Сейчас: в B2B-каталоге (233 точки компаний) скидку −5% перекрывают 1,197 фиксированных цен, равных розничным, поэтому все 7 B2B-заказов за август – декабрь оплачены по цене сайта; условия оплаты — «нет».',
+   'Маржа по уровням: Pro 10% → 17.1%; Pro Plus 12% → 15.3%; Partner — персональные условия с нижней границей маржи 12%, то есть скидка не больше ≈ 15.4%.',
+   'Паритет с розницей: ритейлеры продают часть дверей намного дешевле сайта, поэтому публичная цена для профессионалов ниже ≈ 13% на двери (≈ 24% на смесители и раковины) подрежет розничных партнёров VIGO.',
+   'Каналы: ≈ $19M опта через ритейлеров против ≈ $1M D2C. Цены видны только после входа (MAP); страница продаёт удобство — один аккаунт, цены под проект, доставка на объект, образцы, свой человек на связи.'],
+  res:['Воронка: письмо агентства → ответ → звонок B2B-менеджера → заявка Pro → одобренный аккаунт → первый заказ. Каждый ответ попадает к B2B-менеджеру в тот же день.',
+   'Рабочие допущения: 1,000 контактов → 2% положительных ответов (20) → 6 аккаунтов Pro → 3 первых заказа за 60 дней × $1,500 ≈ $4.5K продаж, ≈ $770 маржи при 17.1%. Заменяем реальными цифрами после первых 300 писем.',
+   'Февраль: кабинеты с ценами по уровням; лид-формы в соцсетях → заявки по цене одобренного аккаунта, согласованной до запуска.',
+   'Главный показатель: одобренные аккаунты и первые заказы; маржа B2B-заказа ≥ 12%.'],
+  dec:['До 23 дек: уровни и скидки, фиксация цены на 90 дней.','До 23 дек: B2B-менеджер — отвечает, звонит, одобряет аккаунты в течение 1 рабочего дня.','До 23 дек: объём работ агентства и цена за контакт или встречу.','До 27 янв: Net 30 для партнёров — провайдер и проверка платёжеспособности.'],
+  risk:'Без назначенного B2B-менеджера холодным письмам некуда приводить людей — рассылка не стартует, пока его не согласуют.',
+  links:[['Страница VIGO Pro',L.pro],['Кабинет подрядчика',L.cab],['Проект и смета',L.prj],['Текущая страница VIGO для профессионалов',L.vpro]]},
+ coll:{n:5,t:'Коллекции по финишам с прогрессивной скидкой · февраль',dates:'Подготовка 5 янв – 1 фев · запуск 2 фев – 1 мар',
+  why:'Согласовано Ленни 29 ноября: каждый следующий товар в одном финише дешевле — 3%, 7%, потом 10%. Переводит VIGO от скидок на весь сайт к добавленной ценности.',
+  math:['Маржа на товар со скидкой: 3% → 22.9%, 7% → 19.7%, 10% → 17.1% (из 25.1%).',
+   'Один дополнительный второй товар со скидкой 3% приносит ≈ 22.9% своей цены — этого хватает, чтобы оплатить скидку 3% на 7.6 вторых товаров, которые купили бы и так.',
+   'Комплект считается одной позицией, поэтому оффер не суммируется с ценой комплекта.'],
+  res:['Главный показатель: доля заказов с 2+ товарами против январской точки отсчёта.','Маржа на заказ не должна падать: больше заказов из нескольких товаров при той же или большей марже на заказ.','Разбор 3 марта; расширяем на все финиши, только если оба условия выполнены.'],
+  dec:['До 13 янв: финиши на старте; без суммирования с промокодами.'],
+  risk:'Странице нужны финиши кроме Matte Black; фото товаров по финишам — от VIGO.',
+  links:[['Страница коллекции: Matte Black',L.coll]]},
+ srch:{n:6,t:'Поиск по сайту и снятые модели',dates:'10 дек – 26 фев',
+  why:'Каждый седьмой поиск ничего не находит; чаще всего ищут номера старых моделей.',
+  math:['910 из 6,671 поисков за 90 дней ничего не нашли (14%, ≈ 300 в месяц); 77% — номера моделей или артикулы, ≈ 9% — названия снятых моделей (Aylesbury, Palazzo, Ferrara …).',
+   '«vg6041» находит 77 товаров, «6041» — 0: номера без префикса не ищутся.',
+   'Сессии с поиском покупают в 1.28% случаев против 0.70% по всем сессиям (8 сентября – 6 декабря).'],
+  res:['Доля поисков без результатов — с 14% до 7% или ниже за 30 дней после изменений.','≈ 150 поисков в месяц с результатом × 1.28% ≈ 2 заказа, ≈ $800 продаж, ≈ $200 маржи в месяц. Главная ценность: владельцы старых моделей находят запчасти и замену; старые страницы сохраняют поисковый трафик.'],
+  dec:['До 8 янв: список снятых моделей с заменами; кто пишет страницу запчастей и поддержки (VIGO). Игорь её собирает.'],
+  risk:'Редиректы зависят от списка снятых моделей и замен от VIGO.',
+  links:[['Shopify: поиски без результатов',L.srch]]}
+};
+const APPR=[
+ ['16 дек','Правило цены комплекта','Комплект = дверь + аксессуары − 10…15% на аксессуары; переоценка до 23 дек','87 из 172 комплектов дороже своих частей; −15% оставляет ≈ 12.4% маржи на аксессуаре','Запуск комплектов 5 янв','Ленни, Терри'],
+ ['16 дек','Аксессуары в комплектах; раздел «Sets» в меню','Да; сначала трапы и аксессуары для ванной','Донный клапан — в 102 заказах, самое частое дополнение','Страница комплектов и креативы','Ленни'],
+ ['16 дек','Обновлённая география рекламы (Терри)','Штаты и регионы, где VIGO продаёт и куда доставляет; кампании пересобираем под неё','Сверенный ROAS 2.70× при безубыточности 4.0×; на пересборку нужно 2 недели до 5 янв','Перезапуск рекламы 5 янв','Терри'],
+ ['16 дек','Январь без скидки на весь сайт','Да, оффер — комплекты; запасной оффер согласован заранее','Безубыточный ROAS 4.0×; сентябрь–октябрь ≈ $84–92K Net Sales в месяц без большой распродажи','Реклама с 1 янв','Ленни, Терри'],
+ ['16 дек','Тест квиза по подбору двери','4 недели с 12 янв, по $25 в день на вариант, из январского бюджета Meta','Ленни попросил этот план 7 дек; реклама Meta в каталог дала 8 заказов на $4,582 за сен–дек','Сборка квиза и тест','Ленни'],
+ ['23 дек','Бюджет на январь по каналам','В рамках текущего месячного бюджета: перезапуск на новой географии, комплекты, тест квиза, аудитории Pro','Каждая кампания — не ниже своей точки безубыточности','Январские кампании','Ленни, Терри'],
+ ['23 дек','Условия VIGO Pro','Pro 10%, Pro Plus 12% от $10K, Partner — персонально, маржа ≥ 12%; цены после входа; фиксация цены на 90 дней','Все 7 B2B-заказов по розничной цене; маржа 17.1% / 15.3%','Страница Pro на сайте 15 янв','Ленни, Терри'],
+ ['23 дек','B2B-менеджер и объём работ агентства','Один конкретный человек; агентство начинает рассылку после этого','На ответы нужно реагировать в течение 1 рабочего дня','Холодные письма с 11 янв','Ленни, Терри'],
+ ['13 янв','Коллекции: финиши и суммирование','Финиши с готовыми фото; без суммирования с промокодами','3/7/10% оставляют 22.9/19.7/17.1% маржи','Запуск коллекций 2 фев','Ленни'],
+ ['27 янв','Net 30 для партнёров','Условия оплаты Shopify после проверки платёжеспособности, только для Partner','Деньги и риск остаются у VIGO','Кабинеты Pro в феврале','Терри']
+];
+
+const IC={mob:['#e8590c','#fff1e6'],geo:['#2b8a3e','#e9f7ec'],sets:['#1c7ed6','#e7f3ff'],quiz:['#e09f00','#fff8db'],b2b:['#7048e8','#f1edff'],coll:['#c2255c','#ffeef5'],srch:['#0c8599','#e3f8fb']};
+const ORDER=['geo','sets','quiz','b2b','coll','srch'];
+const SHORT={geo:'Реклама: новая география, таргетинг, офферы',sets:'Комплекты Only at VIGO',quiz:'Квиз по подбору двери (тест)',b2b:'VIGO Pro (B2B)',coll:'Коллекции по финишам 3/7/10%',srch:'Поиск и снятые модели'};
+const NAVN={geo:'Реклама',sets:'Комплекты',quiz:'Квиз',b2b:'VIGO Pro',coll:'Коллекции',srch:'Поиск'};
+const WHEN={geo:['5 янв','перезапуск'],sets:['5 янв','запуск'],quiz:['12 янв','старт теста'],b2b:['11 янв','старт писем'],coll:['2 фев','запуск'],srch:['22 янв','поиск исправлен']};
+const PROB={geo:['2.70× vs 4.0×','ROAS рекламы против безубыточности, сен–дек'],sets:['87 из 172','комплектов дороже своих частей'],quiz:['8 заказов','с рекламы Meta в каталог за $4,582'],b2b:['7 заказов','B2B с августа — все по розничной цене'],coll:['22.9 · 19.7 · 17.1%','маржа при скидке 3 · 7 · 10%'],srch:['14%','поисков на сайте ничего не находят']};
+const GOAL={geo:'Реклама перезапущена на новой географии Терри к 5 января; ROAS в январе ≥ 4.0×',sets:'Минимум 10% заказов дверей в январе — с дополнением',quiz:'Квиз дешевле каталога на 25% за добавление в корзину → встраиваем в сайт',b2b:'6 аккаунтов Pro и 3 первых заказа к 3 марта, каждый с маржой ≥ 12%',coll:'+3 п.п. заказов с 2+ товарами в феврале, маржа на заказ не ниже',srch:'Поисков без результатов — с 14% до 7% к 26 февраля'};
+const GOAL2={geo:'Без скидки на весь сайт и без рекламы товаров, которые нельзя отгрузить.',sets:'Маржа на заказ двери не ниже, чем в декабре.',quiz:'При не меньшем числе заказов, чем с рекламы каталога.'};
+const PN={
+ geo:[['2.70× vs 4.0×','сверенный ROAS рекламы (2 сен – 6 дек) против безубыточности','bad'],['16%','мобильных сессий — гарантия и отслеживание заказа, а не покупатели','bad'],['24 из 51','заказов душевых кабин отменены — реклама продаёт то, что нельзя отгрузить','bad']],
+ sets:[['87 из 172','комплектов дверей дороже своих частей','bad'],['+$105','медианная переплата за комплект (до +$285)','bad'],['102 заказа','с донным клапаном — самое частое дополнение','']],
+ quiz:[['$228K+','душевые двери и кабины — больше половины продаж',''],['8 заказов','с рекламы Meta в каталог за $4,582 (сен–дек)','bad'],['«Подойдёт ли?»','первый вопрос при выборе любой двери','']],
+ b2b:[['7 заказов','B2B с августа — все по цене сайта','bad'],['$19M vs $1M','ритейлеры против D2C — поэтому без публичной скидки',''],['17.1% · 15.3%','маржа при Pro 10% · Pro Plus 12%','']],
+ coll:[['3 · 7 · 10%','скидка на 2-й, 3-й, 4-й+ товар в одном финише',''],['22.9 · 19.7 · 17.1%','маржа на каждом шаге',''],['7.6','товаров «купили бы и так» окупает одна доп. продажа','']],
+ srch:[['910 из 6,671','поисков за 90 дней ничего не нашли','bad'],['«6041» → 0','номера без «VG» не находятся','bad'],['1.28% vs 0.70%','сессии с поиском покупают против всех сессий','']]};
+const RS={
+ geo:[['5 янв','кампании работают на новой географии'],['≥ 4.0×','ROAS в январе без распродажи'],['0','реклама товаров, которые нельзя отгрузить']],
+ sets:[['6–11 комплектов','в месяц при доле 10–20%'],['+$480–1,000','продаж дополнений в месяц'],['≥ 10%','заказов дверей с дополнением']],
+ quiz:[['$1,400','4 недели · 2 × $25 в день · январский бюджет Meta'],['−25%','цена добавления в корзину = квиз выиграл'],['10 фев','встраиваем в сайт или останавливаем']],
+ b2b:[['1,000 → 20 → 6 → 3','контакты → ответы → аккаунты → заказы (допущение)'],['≈ $4.5K','продаж за 60 дней, ≈ $770 маржи'],['≥ 12%','маржа каждого B2B-заказа']],
+ coll:[['+3 п.п.','заказов с 2+ товарами'],['= или ↑','маржа на заказ'],['3 мар','расширять на все финиши?']],
+ srch:[['≤ 7%','поисков без результатов'],['≈ 2 заказа','≈ $800 продаж в месяц'],['301','редиректы со старых страниц товаров']]};
+const PH={
+ geo:[['География от Терри, пересборка','2026-12-10','2027-01-04','p'],['Работает на новой географии','2027-01-05','2027-02-08','l'],['Разбор','2027-02-08','2027-02-08','m']],
+ sets:[['Цены, страница, креативы','2026-12-09','2027-01-04','p'],['Запуск','2027-01-05','2027-02-01','l'],['Разбор','2027-02-03','2027-02-03','m']],
+ quiz:[['План, прототип','2026-12-10','2027-01-09','p'],['A/B-тест в Meta','2027-01-12','2027-02-08','l'],['Решение','2027-02-10','2027-02-10','m']],
+ b2b:[['Условия, агентство, базы','2026-12-10','2027-01-10','p'],['Холодные письма','2027-01-11','2027-01-31','l'],['Кабинеты + соцсети','2027-02-01','2027-03-07','l'],['Разбор','2027-03-03','2027-03-03','m']],
+ coll:[['Страницы, скидка, креативы','2027-01-05','2027-02-01','p'],['Запуск','2027-02-02','2027-03-01','l'],['Разбор','2027-03-03','2027-03-03','m']],
+ srch:[['Ответы, список моделей','2026-12-10','2027-01-08','p'],['Редиректы','2027-01-11','2027-01-22','l'],['Страница запчастей','2027-02-01','2027-02-26','l']]};
+const OFFERS=[['December Sale','2026-12-07','2026-12-31','#5c636e'],['','2027-01-01','2027-01-04','#b9bec6'],['Комплекты Only at VIGO','2027-01-05','2027-02-01','#1c7ed6'],['Коллекции 3/7/10%','2027-02-02','2027-03-01','#c2255c']];
+const PAGES=[
+ ['Комплекты Only at VIGO','Январский оффер, Shop the Look','#1c7ed6',L.sets],
+ ['Коллекция · Matte Black','Февраль: 3% / 7% / 10% на каждый следующий товар','#c2255c',L.coll],
+ ['VIGO Pro','B2B-страница для профессионалов','#7048e8',L.pro],
+ ['Кабинет подрядчика','Прототип кабинета VIGO Pro','#7048e8',L.cab],
+ ['Проект и смета','Прототип проекта VIGO Pro','#7048e8',L.prj],
+ ['Дашборд аналитики','Цифры по каждой цели каждую неделю','#2b8a3e','../../index.html']];
+const MAINLINK={geo:['Окупаемость рекламы в дашборде',L.acq],sets:['Открыть страницу комплектов',L.sets],quiz:['Душевые двери VIGO сейчас','https://vigoindustries.com/collections/shower-doors'],b2b:['Открыть страницу VIGO Pro',L.pro],coll:['Открыть страницу коллекции',L.coll],srch:['Shopify: поиски без результатов',L.srch]};
+const ROLE={nastya:'План, аналитика, брифы',ihor:'Сайт и Shopify',mariia:'Креативы',ppc:'Google, Meta, Microsoft',ret:'Письма Klaviyo',cro:'Аналитика, QA, поиск',agency:'Холодные письма',vigo:'Согласования, разборы',sales:'B2B-ответы, аккаунты',ops:'Цены, товары, контент',iggy:'Визуальный стиль'};
+const NICE={nastya:'Настя',ihor:'Игорь',mariia:'Мария',ppc:'Netpeak PPC',ret:'Netpeak Retention',cro:'Netpeak CRO',agency:'Агентство холодных писем',vigo:'Ленни и Терри',sales:'B2B-менеджер (VIGO, согласовать)',ops:'VIGO продукт и операции',iggy:'Игги, креативный директор'};
+const SHORTN={nastya:'Настя',ihor:'Игорь',mariia:'Мария',ppc:'PPC',ret:'Retention',cro:'CRO',agency:'Агентство',vigo:'Ленни и Терри',sales:'B2B-менеджер',ops:'VIGO ops',iggy:'Игги'};
+const INI={nastya:'Н',ihor:'И',mariia:'М',ppc:'PPC',ret:'RET',cro:'CRO',agency:'АГ',vigo:'ЛТ',sales:'B2B',ops:'OPS',iggy:'ИГ'};
+/* helpers */
+const D0=new Date('2026-12-07T00:00:00'),D1=new Date('2027-03-29T00:00:00'),SPAN=(D1-D0)/864e5;
+const pos=d=>((new Date(d+'T00:00:00')-D0)/864e5)/SPAN*100;
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('ru-RU',{month:'short',day:'numeric'}).replace('.','');
+const range=(a,b)=>a===b?fmt(a):fmt(a)+' – '+fmt(b);
+const weeks=(()=>{const w=[];for(let d=new Date(D0);d<D1;d.setDate(d.getDate()+7))w.push(new Date(d));return w})();
+function loadMap(){const H={};Object.keys(O).forEach(k=>H[k]=weeks.map(()=>0));
+ T.forEach(t=>{if(!t[5]||t[6]==='d')return;const a=new Date(t[3]+'T00:00:00'),b=new Date(t[4]+'T00:00:00');const days=[];for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6)days.push(new Date(d))}if(!days.length)days.push(a);
+  const per=t[5]/days.length/t[2].length;days.forEach(d=>{const i=Math.floor((d-D0)/864e5/7);if(i>=0&&i<weeks.length)t[2].forEach(k=>H[k][i]+=per)})});return H}
+let sel=null;
+/* sections */
+function secOverview(){
+ const rows=ORDER.map(k=>{const s=S[k],[c]=IC[k];return `<a class="it" href="#s-${k}" style="--c:${c}"><div class="n">${s.n}</div><div class="tt">${SHORT[k]}</div><div class="pn"><b>${PROB[k][0]}</b><span>${PROB[k][1]}</span></div><div class="gl">${GOAL[k]}</div><div class="wh">${WHEN[k][0]}<span>${WHEN[k][1]}</span></div></a>`}).join('');
+ return `<section class="sl" id="overview"><p class="eb">VIGO · декабрь 2026 – февраль 2027</p><h1>Календарь маркетинговых активностей</h1>
+ <p class="lead">Декабрь, январь, февраль: что делаем, в каком порядке, кто отвечает — и какую одну цифру должна сдвинуть каждая активность.</p>
+ <p class="pgh">Готовые страницы</p><div class="pages">${PAGES.map(p=>`<a class="pg" href="${p[3]}" target="_blank" rel="noopener" style="--c:${p[2]}"><i></i><span><b>${p[0]}</b><span>${p[1]}</span></span><em>↗</em></a>`).join('')}</div>
+ <div class="list"><div class="hd"><div>#</div><div>Направление</div><div>Проблема</div><div>Цель</div><div>Когда</div></div>${rows}</div></section>`}
+function secRoadmap(){
+ const ms=[['Декабрь','2026-12-07','2027-01-01'],['Январь','2027-01-01','2027-02-01'],['Февраль','2027-02-01','2027-03-01'],['Март','2027-03-01','2027-03-29']];
+ const mc=ms.map(m=>(pos(m[2])-pos(m[1])).toFixed(3)+'fr').join(' ');
+ const deco=`<div class="hol" style="left:${pos('2026-12-24')}%;width:${pos('2027-01-02')-pos('2026-12-24')}%"></div>${ms.slice(1).map(m=>`<div class="ml" style="left:${pos(m[1])}%"></div>`).join('')}<div class="today" style="left:${pos('2026-12-10')}%"></div>`;
+ const lane=(label,c,inner)=>`<div class="lane"><div class="ln"><i style="--c:${c}"></i>${label}</div><div class="tr">${deco}${inner}</div></div>`;
+ const w=(a,b)=>`left:${pos(a)}%;width:${pos(b)-pos(a)+100/SPAN}%`;
+ const offers=lane('Оффер в рекламе','#5c636e',OFFERS.map(o=>`<div class="ph l" title="${o[0]}" style="${w(o[1],o[2])};--c:${o[3]}">${o[0]}</div>`).join(''));
+ const ap=lane('Согласования VIGO','#c48a1a',['2026-12-16','2026-12-23','2027-01-13','2027-01-27'].map(d=>`<div class="dm" style="left:${pos(d)+0.45}%;--c:#c48a1a;top:22px"></div><div class="dl" style="left:${pos(d)+0.45}%;top:2px">${fmt(d)}</div>`).join(''));
+ const lanes=ORDER.map(k=>{const [c,cl]=IC[k];return lane(`${S[k].n} · ${NAVN[k]}`,c,PH[k].map(p=>p[3]==='m'?`<div class="dm" title="${p[0]} ${fmt(p[1])}" style="left:${pos(p[1])+0.45}%;--c:${c}"></div>`:`<div class="ph ${p[3]}" title="${p[0]} · ${range(p[1],p[2])}" style="${w(p[1],p[2])};--c:${c};--cl:${cl}">${p[0]}</div>`).join(''))}).join('');
+ return `<section class="sl" id="roadmap"><p class="eb">Дорожная карта</p><h2>Что и когда</h2><p class="lead">Светлые полосы — подготовка. Тёмные — запуск. На американские праздники ничего не запускаем.</p>
+ <div class="tw"><div class="rm"><div class="head"><div></div><div class="months" style="--mc:${mc}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div></div>${offers}${ap}<div class="sep"></div>${lanes}</div></div>
+ <div class="key"><span><i style="background:#e7f3ff"></i>Подготовка</span><span><i style="background:#1c7ed6"></i>Запуск</span><span>◆ Разбор или согласование</span><span><i style="background:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 4px,transparent 4px 8px)"></i>Праздники в США</span><span><i style="background:var(--red);width:3px"></i>Сегодня</span></div></section>`}
+function secApprovals(){
+ const by={};APPR.forEach(a=>(by[a[0]]=by[a[0]]||[]).push(a));
+ const unl={'16 дек':'Открывает перезапуск рекламы, комплекты, январский оффер, квиз','23 дек':'Открывает бюджет на январь, B2B, холодные письма','13 янв':'Открывает коллекции 2 февраля','27 янв':'Открывает кабинеты Pro'};
+ return `<section class="sl" id="approvals"><p class="eb">Согласования</p><h2>Что нужно от VIGO</h2><p class="lead">10 решений в 4 даты. Каждое открывает следующий запуск — если решение позже, запуск сдвигается.</p>
+ <div class="ap">${Object.entries(by).map(([d,list])=>`<div class="apc"><div class="d">${d}</div><div class="u">${unl[d]}</div><ul>${list.map(a=>`<li><b>${a[1]}</b><span>${a[2]}</span><em>Почему: ${a[3]}</em></li>`).join('')}</ul></div>`).join('')}</div></section>`}
+function secTeam(){
+ const H=loadMap();
+ const cards=Object.keys(O).map(k=>{const tot=Math.round(H[k].reduce((a,b)=>a+b,0));const n=T.filter(t=>t[2].includes(k)&&t[6]!=='d').length;
+  return `<button class="tm" data-who="${k}" aria-pressed="${sel===k}" style="--c:${O[k][1]}"><span class="av">${INI[k]}</span><span><span class="nm">${NICE[k]}</span><br><span class="r">${ROLE[k]}</span></span><span class="h">${k==='agency'?'—':tot+' h'}<span>задач: ${n}</span></span></button>`}).join('');
+ return `<section class="sl" id="team"><p class="eb">Команда</p><h2>Кто что делает</h2><p class="lead">Нажмите на человека — его задачи подсветятся на всей странице.</p><div class="team">${cards}</div><div id="who"></div></section>`}
+function whoBox(){const b=document.getElementById('who');if(!b)return;if(!sel){b.innerHTML='';return}
+ const ts=T.filter(t=>t[2].includes(sel)).sort((a,b)=>a[3]<b[3]?-1:1);
+ b.innerHTML=`<h3 style="margin:0 0 12px;font-size:18px">${NICE[sel]} · задач: ${ts.length}</h3><div class="tw"><table><tbody>${ts.map(t=>`<tr><td style="white-space:nowrap;font-weight:700">${range(t[3],t[4])}</td><td>${t[1]}${t[6]==='m'?' ◆':''}${t[6]==='d'?' · готово':''}</td><td style="color:var(--fg3);white-space:nowrap">${S[t[0]]?NAVN[t[0]]:(t[0]==='prep'?'План':t[0]==='bg'?'Текущее':'Команда')}</td><td style="white-space:nowrap">${t[5]?'~'+t[5]+'h':''}</td></tr>`).join('')}</tbody></table></div>`}
+function secInit(k){const s=S[k],[c,cl]=IC[k];
+ const steps=T.filter(t=>t[0]===k).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0).map(t=>`<div class="st${t[6]==='m'?' m':''}${t[6]==='d'?' d':''}${sel&&t[2].includes(sel)?' on':''}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}${t[6]==='d'?' · готово':''}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('');
+ return `<section class="sl" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div><a class="golink" href="${MAINLINK[k][1]}" target="_blank" rel="noopener">${MAINLINK[k][0]} ↗</a></div></div>
+ <p class="why">${s.why}</p>
+ <div class="goal"><span>Цель</span>${GOAL[k]}${GOAL2[k]?`<small>${GOAL2[k]}</small>`:''}</div>
+ <div class="pair"><div class="panel prob"><h3>Проблема</h3><div class="nums">${PN[k].map(x=>`<div><b class="${x[2]}">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
+ <div class="panel res"><h3>Ожидаемый результат</h3><div class="nums">${RS[k].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></div>
+ <div class="tl"><h3>Шаги</h3><div class="rail"></div>${steps}</div>
+ <div class="chips2"><div class="chip2 apv"><b>Нужно согласовать</b>${s.dec.join(' ')}</div><div class="chip2 rk"><b>Риск</b>${s.risk}</div></div>
+ <details class="more"><summary>Расчёты и ссылки</summary><ul>${s.math.concat(s.res).map(x=>`<li>${x}</li>`).join('')}</ul><div class="lnk">${s.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></details></section>`}
+function secBg(){const ts=T.filter(t=>t[0]==='bg');
+ return `<section class="sl" id="bg"><p class="eb">Идёт параллельно · не приоритет</p><h2>Текущие задачи</h2><p class="lead">Небольшие исправления и стандартные цепочки писем. Целей не ставим: сами по себе они сильно на результат не влияют.</p>
+ <div class="tl" style="--c:#8b919c"><div class="rail"></div>${ts.map(t=>`<div class="st${sel&&t[2].includes(sel)?' on':''}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('')}</div>
+ <p class="note">Контекст: на телефоне первое нажатие «Add to cart» блокируется, если вариант показан выбранным, — ошибку стоит исправить даже без цели по конверсии. <a href="../../index.html#tab=site&p=all">Исследование мобильной конверсии в дашборде</a>.</p></section>`}
+function secCalendar(){
+ const ms=[['Дек 2026','2026-12-07','2027-01-01'],['Янв 2027','2027-01-01','2027-02-01'],['Фев 2027','2027-02-01','2027-03-01'],['Мар 2027','2027-03-01','2027-03-29']];
+ const mcols=ms.map(m=>(pos(m[2])-pos(m[1])).toFixed(3)+'fr').join(' ');
+ let h=`<div class="hd"><div class="lab" style="font-weight:700">Задача · кто</div><div><div class="mon" style="grid-template-columns:${mcols}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div><div class="wk" style="grid-template-columns:repeat(${weeks.length},1fr)">${weeks.map(w=>`<div>${w.getDate()}</div>`).join('')}</div></div></div>`;
+ const hol=`<div class="hol" style="left:${pos('2026-12-24')}%;width:${pos('2027-01-02')-pos('2026-12-24')}%"></div>`,td=`<div class="today" style="left:${pos('2026-12-10')}%"></div>`,bg=`background-size:${100/weeks.length}% 100%`;
+ ['prep',...ORDER,'bg','run'].forEach(s=>{const c=IC[s]?IC[s][0]:'#5c636e';h+=`<div class="row" style="min-height:0"><div class="grp" style="--c:${c}"><i></i>${S[s]?S[s].n+' · '+SHORT[s]:(s==='prep'?'Запуск плана и согласования':s==='bg'?'Текущие задачи (не приоритет)':'Команда и визуальный стиль')}</div></div>`;
+  T.filter(t=>t[0]===s).forEach(t=>{const on=sel&&t[2].includes(sel)?' on':'';const multi=t[2].length>1?`linear-gradient(90deg,${t[2].map((k,i)=>`${O[k][1]} ${i*100/t[2].length}% ${(i+1)*100/t[2].length}%`).join(',')})`:O[t[2][0]][1];
+   const mark=t[6]==='m'?`<div class="ms" style="left:${pos(t[3])+0.45}%;background:${multi}"></div>`:`<div class="bar${t[6]==='d'?' done':''}" title="${t[1]} · ${range(t[3],t[4])}" style="left:${pos(t[3])}%;width:${Math.max(0.6,pos(t[4])-pos(t[3])+100/SPAN)}%;background:${multi}"></div>`;
+   h+=`<div class="row${on}"><div class="lab">${t[1]}<span class="own">${t[2].map(k=>SHORTN[k]).join(', ')} · ${range(t[3],t[4])}${t[5]?` · ~${t[5]}h`:''}</span></div><div class="track" style="${bg}">${hol}${td}${mark}</div></div>`})});
+ const H=loadMap();const mx=Math.max(...Object.values(H).flat());
+ let l=`<thead><tr><th>Кто</th>${weeks.map(w=>`<th>${w.toLocaleDateString('ru-RU',{month:'short',day:'numeric'}).replace('.','')}</th>`).join('')}<th>Итого</th></tr></thead><tbody>`;
+ Object.keys(O).forEach(k=>{const tot=H[k].reduce((a,b)=>a+b,0);l+=`<tr class="p${sel===k?' on':''}"><td>${NICE[k]}</td>${H[k].map(v=>`<td style="background:${v>0.4?O[k][1]+Math.round(25+200*v/mx).toString(16).padStart(2,'0'):'transparent'};color:${v/mx>0.55?'#fff':'inherit'};border-radius:4px">${v>0.4?Math.round(v):''}</td>`).join('')}<td><b>${Math.round(tot)}</b></td></tr>`});
+ return `<section class="sl" id="calendar"><p class="eb">Для команды</p><h2>Подробный календарь и часы</h2><p class="lead">Каждая задача по неделям и часы каждого участника. Часы — оценка, каждый подтверждает свои до 11 декабря.</p>
+ <details class="big"><summary>Показать подробный календарь</summary><div class="tw"><div class="g">${h}</div></div><h3 style="margin:28px 0 8px;font-size:17px">Часы по людям и неделям</h3><div class="tw"><table class="load">${l}</tbody></table></div></details></section>`}
+function secRhythm(){return `<section class="sl" id="rhythm"><p class="eb">Как работаем</p><h2>Ритм</h2><div class="rh">
+ <div><b>Каждый понедельник</b><span>Тактический созвон: этот календарь, изменения в рекламе, блокеры</span></div>
+ <div><b>13 янв · 10 фев · 10 мар</b><span>Разбор результатов с Ленни и Терри: по каждой цели — продолжаем, меняем или останавливаем</span></div>
+ <div><b>Каждую неделю</b><span>Цифры в <a href="../../index.html">дашборде аналитики</a> · <a href="../../methodology.html">как они считаются</a></span></div></div>
+ <p class="note">Модель маржи: 25.1% маржи до маркетинга, средний заказ $408 (≈ $102 на заказ), 1 августа – 6 декабря. Скидка d оставляет (25.1% − 0.973·d) ÷ (1 − d).</p></section>`}
+const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+function render(){
+ document.body.classList.toggle('f',!!sel);obs.disconnect();
+ const openCal=document.querySelector('#calendar details')&&document.querySelector('#calendar details').open;
+ document.getElementById('app').innerHTML=secOverview()+secRoadmap()+secApprovals()+secTeam()+ORDER.map(secInit).join('')+secBg()+secCalendar()+secRhythm();
+ if(openCal)document.querySelector('#calendar details').open=true;
+ whoBox();
+ document.querySelectorAll('section.sl').forEach(s=>obs.observe(s));
+ document.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.who?null:b.dataset.who;document.getElementById('whosel').value=sel||'';render();document.getElementById('team').scrollIntoView()});
+ try{history.replaceState(null,'',sel?'#who='+sel:location.pathname)}catch(e){}
+}
+const NAV=[['overview','Обзор'],['roadmap','Карта'],['approvals','Согласования'],['team','Команда'],...ORDER.map(k=>['s-'+k,`<i style="background:${IC[k][0]}"></i>${NAVN[k]}`]),['bg','Другое'],['calendar','Календарь']];
+document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+const ws=document.getElementById('whosel');Object.keys(O).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NICE[k];ws.appendChild(o)});
+ws.onchange=()=>{sel=ws.value||null;render()};
+try{const m=location.hash.match(/who=(\w+)/);if(m&&O[m[1]]){sel=m[1];ws.value=sel}}catch(e){}
+render();
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;const ids=[...NAV.map(n=>n[0]),'rhythm'];const y=window.scrollY+80;let i=ids.findIndex((id,j)=>{const el=document.getElementById(id),nx=document.getElementById(ids[j+1]);return el&&el.offsetTop<=y&&(!nx||nx.offsetTop>y)});
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();const n=document.getElementById(ids[Math.min(ids.length-1,i+1)]);n&&n.scrollIntoView()}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();const n=document.getElementById(ids[Math.max(0,i-1)]);n&&n.scrollIntoView()}});
+</script>
+</body>
+</html>
