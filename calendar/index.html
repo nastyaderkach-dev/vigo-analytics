@@ -111,8 +111,19 @@ body.f #selbar{display:block}
 .rm .dm{position:absolute;top:17px;width:16px;height:16px;transform:translateX(-8px) rotate(45deg);background:var(--c,#111);border:3px solid #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .rm .dl{position:absolute;top:-2px;font-size:11px;font-weight:700;color:var(--fg2);transform:translateX(-50%);white-space:nowrap}
 .rm .today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red);z-index:2}
-.rm .hol{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.035) 0 5px,transparent 5px 10px)}
+.rm .hol{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 5px,transparent 5px 10px)}
 .rm .sep{height:10px}
+.lg{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:var(--fg2);margin:6px 0 22px;padding:14px 16px;background:#f6f6f4;border-radius:12px;align-items:center}
+.lg span{display:inline-flex;align-items:center;gap:9px}
+.lg b{color:var(--fg)}
+.sw{display:inline-block;flex:none}
+.sw.p{width:40px;height:18px;border-radius:5px;background:#e7f3ff;border:1px solid #c6e0fa;color:#1c7ed6;font-size:10px;font-weight:700;line-height:18px;padding-left:5px;box-sizing:border-box}
+.sw.l{width:40px;height:18px;border-radius:5px;background:#1c7ed6}
+.sw.d{width:11px;height:11px;background:#c48a1a;transform:rotate(45deg);margin:0 4px}
+.sw.h{width:40px;height:18px;border-radius:5px;background:repeating-linear-gradient(45deg,rgba(0,0,0,.16) 0 4px,transparent 4px 8px);border:1px solid #ddd;box-sizing:border-box}
+.sw.t{width:3px;height:20px;background:var(--red);border-radius:2px}
+.rm .months{position:relative}
+.rm .hl{position:absolute;top:1px;margin-left:4px;font-size:11px;font-weight:600;color:var(--fg3);white-space:nowrap;background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 5px,transparent 5px 10px);padding:1px 5px;border-radius:4px}
 .key{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--fg2);margin-top:16px}
 .key i{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:7px}
 /* approvals */
@@ -535,9 +546,8 @@ function secRoadmap(){
  const offers=lane('Offer in ads','#5c636e',OFFERS.map(o=>`<div class="ph l" title="${o[0]}" style="${w(o[1],o[2])};--c:${o[3]}">${o[0]}</div>`).join(''));
  const ap=lane('VIGO approvals','#c48a1a',['2026-12-14','2026-12-16','2026-12-23','2027-01-13','2027-01-27'].map(d=>`<div class="dm" style="left:${pos(d)+0.45}%;--c:#c48a1a;top:22px"></div>${d==='2026-12-16'?'':`<div class="dl" style="left:${pos(d)+(d==='2026-12-14'?0.9:0.45)}%;top:2px">${d==='2026-12-14'?'Dec 14 · 16':fmt(d)}</div>`}`).join(''));
  const lanes=GROUPS.map(g=>`<div class="glab">${g[1]}</div>`+g[2].map(k=>{const [c,cl]=IC[k];return lane(`${S[k].n} · ${NAVN[k]}${has(k)?`<span class="cnt" style="background:${O[sel][1]}">${cntT(k)}</span>`:''}`,c,PH[k].map(p=>p[3]==='m'?`<div class="dm" title="${p[0]} ${fmt(p[1])}" style="left:${pos(p[1])+0.45}%;--c:${c}"></div>`:`<div class="ph ${p[3]}" title="${p[0]} · ${range(p[1],p[2])}" style="${w(p[1],p[2])};--c:${c};--cl:${cl}">${p[0]}</div>`).join(''),sel&&!has(k)?'off':'')}).join('')).join('');
- return `<section class="sl" id="roadmap"><p class="eb">Roadmap</p><h2>What happens when</h2><p class="lead">Light bars: preparation. Solid bars: live. Nothing launches over the US holidays.</p>
- <div class="tw"><div class="rm"><div class="head"><div></div><div class="months" style="--mc:${mc}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div></div>${offers}${ap}<div class="sep"></div>${lanes}</div></div>
- <div class="key"><span><i style="background:#e7f3ff"></i>Preparation</span><span><i style="background:#1c7ed6"></i>Live</span><span>◆ Review or approval</span><span><i style="background:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 4px,transparent 4px 8px)"></i>US holidays</span><span><i style="background:var(--red);width:3px"></i>Today</span></div></section>`}
+ return `<section class="sl" id="roadmap"><p class="eb">Roadmap</p><h2>What happens when</h2><div class="lg"><span><i class="sw p"></i><span><b>Preparation</b> — being built, not live yet</span></span><span><i class="sw l"></i><span><b>Live</b> — launched</span></span><span><i class="sw d"></i><b>Approval or review</b></span><span><i class="sw h"></i><span><b>Dec 24 – Jan 1</b> — US holidays, no new launches</span></span><span><i class="sw t"></i><b>Today</b></span></div>
+ <div class="tw"><div class="rm"><div class="head"><div></div><div class="months" style="--mc:${mc}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div></div>${offers}${ap}<div class="sep"></div>${lanes}</div></div></section>`}
 function secBudget(){
  const L=[['Dec 18','Relaunch on the new geography'],['Dec 21','Remarketing split by stage'],['Jan 5','Sets as new ads in running campaigns'],['Jan 12','Quiz soft launch, $15 a day'],['Jan 19','Quiz A/B test'],['Feb 2','Collections as new ads'],['Feb 16','B2B lead forms']];
  const now=['Now','avg. Nov 2 – Dec 6','$199','$30','$46','remarketing ≈ $19 · catalog ≈ $19 · traffic, engagement, Canada ≈ $8','$275','—'];
