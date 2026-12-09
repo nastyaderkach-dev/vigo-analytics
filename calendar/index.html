@@ -34,6 +34,16 @@ h2{font-size:34px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;font-wei
 .big4 b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:800;margin-bottom:8px}
 .big4 span{font-size:14px;color:var(--fg2)}
 @media(max-width:860px){.big4{grid-template-columns:1fr 1fr}.big4 div:nth-child(3){padding-left:0;border-left:0}.big4 div{border-top:1px solid var(--line)}}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 34px}
+@media(max-width:900px){.pages{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pages{grid-template-columns:1fr}}
+.pg{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;background:#fff}
+.pg:hover{border-color:var(--fg)}
+.pg i{width:10px;height:36px;border-radius:4px;background:var(--c);flex:none}
+.pg b{display:block;font-size:15px;line-height:1.2}
+.pg span{font-size:12.5px;color:var(--fg2)}
+.pg em{margin-left:auto;font-style:normal;font-weight:800;font-size:18px;color:var(--fg3)}
+.pgh{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:700;margin:0 0 10px}
+.golink{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--c);border-radius:9px;padding:6px 12px}
 .list{display:flex;flex-direction:column}
 .it{display:grid;grid-template-columns:56px 1.25fr 1fr 1.25fr 110px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .it:hover .tt{text-decoration:underline}
@@ -417,6 +427,14 @@ const PH={
  coll:[['Pages, discount, creatives','2027-01-05','2027-02-01','p'],['Live','2027-02-02','2027-03-01','l'],['Review','2027-03-03','2027-03-03','m']],
  srch:[['Answers, model list','2026-12-10','2027-01-08','p'],['Redirects','2027-01-11','2027-01-22','l'],['Parts page','2027-02-01','2027-02-26','l']]};
 const OFFERS=[['December Sale','2026-12-07','2026-12-31','#5c636e'],['','2027-01-01','2027-01-04','#b9bec6'],['Only at VIGO sets','2027-01-05','2027-02-01','#1c7ed6'],['Finish collections 3/7/10%','2027-02-02','2027-03-01','#c2255c']];
+const PAGES=[
+ ['Only at VIGO sets','January offer, Shop the Look','#1c7ed6',L.sets],
+ ['Finish collection · Matte Black','February: 3% / 7% / 10% per extra item','#c2255c',L.coll],
+ ['VIGO Pro','B2B page for contractors','#7048e8',L.pro],
+ ['Contractor account','VIGO Pro account prototype','#7048e8',L.cab],
+ ['Project & estimate','VIGO Pro project prototype','#7048e8',L.prj],
+ ['Analytics dashboard','Weekly numbers behind every goal','#2b8a3e','../index.html']];
+const MAINLINK={geo:['Ad payback in the dashboard',L.acq],sets:['Open the sets page',L.sets],quiz:['VIGO shower doors today','https://vigoindustries.com/collections/shower-doors'],b2b:['Open the VIGO Pro page',L.pro],coll:['Open the collection page',L.coll],srch:['Shopify: searches with no results',L.srch]};
 const ROLE={nastya:'Plan, analysis, briefs',ihor:'Site and Shopify',mariia:'Creatives',ppc:'Google, Meta, Microsoft',ret:'Klaviyo emails',cro:'Tracking, QA, search',agency:'Cold email',vigo:'Approvals, reviews',sales:'B2B replies, accounts',ops:'Prices, SKUs, content',iggy:'Visual style'};
 const NICE={nastya:'Nastya',ihor:'Ihor',mariia:'Mariia',ppc:'Netpeak PPC',ret:'Netpeak Retention',cro:'Netpeak CRO',seo:'Netpeak SEO',agency:'Cold email agency',vigo:'Lenny & Terry',sales:'B2B manager (VIGO, to agree)',ops:'VIGO product & ops',iggy:'Iggy, creative director'};
 const SHORTN={nastya:'Nastya',ihor:'Ihor',mariia:'Mariia',ppc:'PPC',ret:'Retention',cro:'CRO',seo:'SEO',agency:'Agency',vigo:'Lenny & Terry',sales:'B2B mgr',ops:'VIGO ops',iggy:'Iggy'};
@@ -436,7 +454,7 @@ function secOverview(){
  const rows=ORDER.map(k=>{const s=S[k],[c]=IC[k];return `<a class="it" href="#s-${k}" style="--c:${c}"><div class="n">${s.n}</div><div class="tt">${SHORT[k]}</div><div class="pn"><b>${PROB[k][0]}</b><span>${PROB[k][1]}</span></div><div class="gl">${GOAL[k]}</div><div class="wh">${WHEN[k][0]}<span>${WHEN[k][1]}</span></div></a>`}).join('');
  return `<section class="sl" id="overview"><p class="eb">VIGO · December 2026 – February 2027</p><h1>Marketing activities calendar</h1>
  <p class="lead">December, January, February: what we do, in what order, who does it — and the one number each activity has to move.</p>
- <div class="big4"><div><b>Jan 5</b><span>ads relaunch on the new geography with the sets offer</span></div><div><b>4</b><span>launch dates: Jan 5 · Jan 11 · Jan 12 · Feb 2</span></div><div><b>10</b><span>approvals from VIGO, first batch Dec 16</span></div><div><b>11</b><span>people and teams, ≈ 3 months</span></div></div>
+ <p class="pgh">Pages ready to open</p><div class="pages">${PAGES.map(p=>`<a class="pg" href="${p[3]}" target="_blank" rel="noopener" style="--c:${p[2]}"><i></i><span><b>${p[0]}</b><span>${p[1]}</span></span><em>↗</em></a>`).join('')}</div>
  <div class="list"><div class="hd"><div>#</div><div>Initiative</div><div>The problem</div><div>Goal</div><div>When</div></div>${rows}</div></section>`}
 function secRoadmap(){
  const ms=[['December','2026-12-07','2027-01-01'],['January','2027-01-01','2027-02-01'],['February','2027-02-01','2027-03-01'],['March','2027-03-01','2027-03-29']];
@@ -465,7 +483,7 @@ function whoBox(){const b=document.getElementById('who');if(!b)return;if(!sel){b
  b.innerHTML=`<h3 style="margin:0 0 12px;font-size:18px">${NICE[sel]} · ${ts.length} tasks</h3><div class="tw"><table><tbody>${ts.map(t=>`<tr><td style="white-space:nowrap;font-weight:700">${range(t[3],t[4])}</td><td>${t[1]}${t[6]==='m'?' ◆':''}${t[6]==='d'?' · done':''}</td><td style="color:var(--fg3);white-space:nowrap">${S[t[0]]?NAVN[t[0]]:(t[0]==='prep'?'Plan':t[0]==='bg'?'Housekeeping':'Team')}</td><td style="white-space:nowrap">${t[5]?'~'+t[5]+'h':''}</td></tr>`).join('')}</tbody></table></div>`}
 function secInit(k){const s=S[k],[c,cl]=IC[k];
  const steps=T.filter(t=>t[0]===k).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0).map(t=>`<div class="st${t[6]==='m'?' m':''}${t[6]==='d'?' d':''}${sel&&t[2].includes(sel)?' on':''}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}${t[6]==='d'?' · done':''}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('');
- return `<section class="sl" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div></div></div>
+ return `<section class="sl" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div><a class="golink" href="${MAINLINK[k][1]}" target="_blank" rel="noopener">${MAINLINK[k][0]} ↗</a></div></div>
  <p class="why">${s.why}</p>
  <div class="goal"><span>Goal</span>${GOAL[k]}${GOAL2[k]?`<small>${GOAL2[k]}</small>`:''}</div>
  <div class="pair"><div class="panel prob"><h3>The problem</h3><div class="nums">${PN[k].map(x=>`<div><b class="${x[2]}">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
