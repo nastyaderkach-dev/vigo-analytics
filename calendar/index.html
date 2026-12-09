@@ -63,6 +63,14 @@ body.f #selbar{display:block}
 #selbar a,#selbar button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--fg);text-decoration:none}
 #selbar button{margin-left:auto;background:var(--fg);color:#fff;border-color:var(--fg)}
 .cost{margin:14px 0 0;font-size:13.5px;color:#30543f;border-top:1px solid #cfe9da;padding-top:10px}
+.bud td,.bud th{font-size:14px;padding:10px 10px}
+.bud td:nth-child(3),.bud td:nth-child(4),.bud td:nth-child(5),.bud td:nth-child(7){white-space:nowrap}
+.bud tbody tr:hover{background:#fafafa}
+.lr{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media(max-width:900px){.lr{grid-template-columns:repeat(2,1fr)}}
+.lr div{background:#f6f6f4;border-radius:12px;padding:12px}
+.lr b{display:block;font-size:17px}
+.lr span{font-size:13px;color:var(--fg2);line-height:1.3}
 .list{display:flex;flex-direction:column}
 .it{display:grid;grid-template-columns:56px 1.25fr 1fr 1.25fr 110px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .it:hover .tt{text-decoration:underline}
@@ -258,25 +266,27 @@ const T=[
 
 
 
- ['warm','Klaviyo flows: browsed product, added to cart, abandoned checkout',['ret'],'2026-12-14','2027-01-08',12],
- ['warm','Retargeting audiences by stage: viewed product, added to cart, started checkout; exclude warranty and order-tracking visitors and buyers',['ppc'],'2026-12-17','2026-12-30',6],
- ['warm','Retargeting starts on catalog ads; then creatives with answers to objections (fit, delivery, returns, warranty)',['mariia'],'2027-01-05','2027-01-14',10],
- ['warm','Approval: win-back email copy; retargeting share of the January budget',['vigo'],'2026-12-23','2026-12-23',1,'m'],
- ['warm','Retargeting and flows live',['ppc','ret'],'2027-01-05','2027-01-05',0,'m'],
- ['warm','Weekly read-out: carts and checkouts won back',['nastya'],'2027-01-12','2027-02-26',6],
+ ['warm','Retargeting audiences by stage: viewed product, added to cart, started checkout; exclude warranty and order-tracking visitors and buyers — built with the rebuild',['ppc'],'2026-12-15','2026-12-19',6],
+ ['warm','Approval: retargeting from Dec 21 on catalog ads, ≈ 20% of the Meta budget',['vigo'],'2026-12-16','2026-12-16',1,'m'],
+ ['warm','Retargeting live on catalog ads',['ppc'],'2026-12-21','2026-12-21',0,'m'],
+ ['warm','Klaviyo flows: browsed product, added to cart, abandoned checkout',['ret'],'2026-12-14','2027-01-02',12],
+ ['warm','Approval: win-back email copy',['vigo'],'2026-12-23','2026-12-23',1,'m'],
+ ['warm','Win-back emails live',['ret'],'2027-01-05','2027-01-05',0,'m'],
+ ['warm','Retargeting creatives with answers to objections (fit, delivery, returns, warranty)',['mariia'],'2027-01-05','2027-01-14',10],
+ ['warm','Weekly read-out: carts and checkouts won back',['nastya'],'2027-01-05','2027-02-26',6],
  ['warm','Review: what to scale',['nastya','vigo'],'2027-02-10','2027-02-10',1,'m'],
  ['srch','Fix: first tap adds the selected variant on mobile product pages',['ihor'],'2026-12-10','2026-12-18',8],
  ['srch','Check the fix on phones (add-to-cart events)',['cro'],'2026-12-17','2026-12-22',4],
- ['geo','Margin after shipping by state — input for Terry’s geography',['nastya'],'2026-12-10','2026-12-15',6],
+ ['geo','Margin after shipping by state — input for Terry’s geography',['nastya'],'2026-12-10','2026-12-12',5],
  ['geo','Request: updated ad geography from Terry — where VIGO sells and ships',['nastya'],'2026-12-10','2026-12-10',1],
- ['geo','Updated ad geography (Terry)',['vigo'],'2026-12-16','2026-12-16',1,'m'],
- ['geo','Offer calendar in ads: December Sale → sets → collections; Pro for trade audiences',['nastya','ppc'],'2026-12-10','2026-12-15',4],
- ['geo','Shopping feed: drop SKUs that cannot ship; finish and size in titles',['ppc','ops'],'2026-12-14','2027-01-08',8],
- ['geo','Rebuild Google, Meta and Microsoft campaigns on the new geography',['ppc'],'2026-12-17','2026-12-30',10],
- ['geo','Prospecting audiences: buyer lookalikes; exclude recent buyers',['ppc'],'2026-12-17','2026-12-23',6],
+ ['geo','Updated ad geography (Terry)',['vigo'],'2026-12-14','2026-12-14',1,'m'],
+ ['geo','Offer and budget calendar for ads: December Sale → sets → collections',['nastya','ppc'],'2026-12-10','2026-12-15',4],
+ ['geo','Rebuild Google, Meta and Microsoft campaigns on the new geography',['ppc'],'2026-12-15','2026-12-18',12],
+ ['geo','Relaunch live on the new geography (December Sale copy)',['ppc'],'2026-12-19','2026-12-19',0,'m'],
+ ['geo','Shopping feed: drop SKUs that cannot ship; finish and size in titles',['ppc','ops'],'2026-12-21','2027-01-08',8],
  ['geo','December Sale ends; ads switch to evergreen copy (Jan 1–4)',['ppc'],'2026-12-31','2026-12-31',1,'m'],
- ['geo','Relaunch live on the new geography, evergreen copy',['ppc'],'2027-01-02','2027-01-02',0,'m'],
  ['geo','Sets join as new ads inside the running campaigns (no new campaigns, learning not reset)',['ppc'],'2027-01-05','2027-01-05',0,'m'],
+ ['geo','Prospecting: buyer lookalikes; recent buyers excluded',['ppc'],'2027-01-05','2027-01-09',4],
  ['geo','Monthly geography, targeting and offer review',['ppc','nastya'],'2027-02-08','2027-02-08',2,'m'],
 
  ['sets','Price audit: every VIGO set vs its parts bought separately',['nastya'],'2026-12-09','2026-12-14',6],
@@ -303,19 +313,19 @@ const T=[
  ['b2b','Approval: Net 30 for Partners (provider, credit check)',['vigo'],'2027-01-27','2027-01-27',1,'m'],
  ['b2b','Pro account roll-out: Shopify B2B catalogs by level, payment terms',['ihor','ops'],'2027-02-01','2027-02-26',24],
  ['b2b','B2B lead-gen creatives',['mariia'],'2027-01-25','2027-02-05',10],
- ['b2b','B2B lead generation from social: Meta lead forms, Instagram',['ppc'],'2027-02-08','2027-03-07',10],
+ ['b2b','B2B lead generation from social: Meta lead forms, ≈ $20 a day',['ppc'],'2027-02-09','2027-03-08',10],
  ['b2b','Result review: accounts, first orders, margin',['nastya','vigo'],'2027-03-03','2027-03-03',2,'m'],
 
  ['quiz','Short plan to Lenny: how the quiz works, where the lead goes, test, budget, measurement',['nastya'],'2026-12-10','2026-12-11',2],
  ['quiz','Approval of the quiz test plan and the lead path',['vigo'],'2026-12-16','2026-12-16',1,'m'],
  ['quiz','Fit data: width and height range and opening type for every door SKU',['nastya','ops'],'2026-12-14','2026-12-18',6],
- ['quiz','Quiz build: 4 questions → doors that fit, with matching sets; email to get the results by mail',['nastya'],'2026-12-17','2026-12-28',16],
- ['quiz','Lead path: Klaviyo list with the answers as tags; instant email with matches, day 2 measuring guide + set, day 5 reminder; “I’m a contractor” → B2B manager',['nastya','ret'],'2026-12-21','2027-01-02',6],
- ['quiz','Quiz on vigoindustries.com: Shopify page, pixel, UTM, form to Klaviyo',['ihor','cro'],'2026-12-28','2027-01-02',10],
- ['quiz','Ad creatives: “Will it fit your shower?”',['mariia'],'2026-12-28','2027-01-02',8],
- ['quiz','Soft launch: $15 a day for a week — the quiz works, leads arrive, tracking is right',['ppc','nastya'],'2027-01-05','2027-01-11',3],
- ['quiz','Meta A/B test: quiz vs catalog ads, same audience and budget, 4 weeks',['ppc'],'2027-01-12','2027-02-08',6],
- ['quiz','Read-out and decision: build into the site or stop',['nastya','vigo'],'2027-02-10','2027-02-10',2,'m'],
+ ['quiz','Quiz build: 4 questions → doors that fit, with matching sets; email to get the results by mail',['nastya'],'2026-12-17','2026-12-30',16],
+ ['quiz','Lead path: Klaviyo list with the answers as tags; instant email with matches, day 2 measuring guide + set, day 5 reminder; “I’m a contractor” → B2B manager',['nastya','ret'],'2026-12-21','2027-01-09',6],
+ ['quiz','Quiz on vigoindustries.com: Shopify page, pixel, UTM, form to Klaviyo',['ihor','cro'],'2027-01-05','2027-01-09',10],
+ ['quiz','Ad creatives: “Will it fit your shower?”',['mariia'],'2027-01-05','2027-01-09',8],
+ ['quiz','Soft launch: $15 a day for a week — the quiz works, leads arrive, tracking is right',['ppc','nastya'],'2027-01-12','2027-01-18',3],
+ ['quiz','Meta A/B test: quiz vs catalog ads, same audience and budget, 4 weeks',['ppc'],'2027-01-19','2027-02-15',6],
+ ['quiz','Read-out and decision: build into the site or stop',['nastya','vigo'],'2027-02-17','2027-02-17',2,'m'],
 
  ['coll','Finish collection pages: copy, finishes beyond Matte Black, rules',['nastya'],'2027-01-05','2027-01-16',10],
  ['coll','Baseline: share of orders with 2+ products, margin per order',['nastya'],'2027-01-12','2027-01-16',2],
@@ -344,20 +354,20 @@ const T=[
  ['run','Monthly results review: plan vs targets',['vigo','nastya'],'2027-03-10','2027-03-10',2,'m']
 ];
 const S={
- geo:{goal:'Ads relaunched on Terry’s updated geography from January 2; January ROAS at or above the 4.0× break-even without a site-wide sale.',n:1,t:'Ads: new geography, targeting and offers',dates:'Geography from Terry Dec 16 · rebuild Dec 17–30 · live Jan 2 · sets added Jan 5',
-  why:'Ads should run only where VIGO sells and ships at a margin. Terry is updating the geography; we rebuild the campaigns on it before the January offer starts.',
+ geo:{goal:'Ads relaunched on Terry’s updated geography by December 19; January ROAS at or above the 4.0× break-even without a site-wide sale.',n:1,t:'Ads: new geography, targeting and offers',dates:'Geography from Terry Dec 14 · rebuild Dec 15–18 · live Dec 19 · sets added Jan 5',
+  why:'Ads should run only where VIGO sells and ships at a margin. Terry is updating the geography; we rebuild the campaigns on it and relaunch before December 20.',
   math:['Reconciled ROAS for September 2 – December 6 is 2.70× against a 4.0× break-even at 25.1% margin; Google ad orders carry 21.9% margin, so 4.6×.',
    'August 1 – November 29: 24 of 51 shower-enclosure orders were fully cancelled, 17 by the team — ads keep selling SKUs that cannot ship.',
    'The December Sale ends on December 31. January tests whether sales hold without a site-wide discount; compare with September ($92.3K Net Sales) and October ($89.1K in 32 days).'],
-  res:['Google, Meta and Microsoft campaigns rebuilt on the new geography and live from January 2 with evergreen copy. The sets offer joins on January 5 as new ads in the same campaigns — one change at a time, so we can see what each one does.',
+  res:['Google, Meta and Microsoft campaigns rebuilt on the new geography and live from December 19, still with the December Sale copy; evergreen copy from January 1. The sets offer joins on January 5 as new ads in the same campaigns — one change at a time, so we can see what each one does.',
    'Media rules for the first two weeks after the rebuild: no tROAS changes, budget changes of at most 20% at a time, Microsoft imported from Google after the rebuild, every change written in one change log.',
    'Each funded campaign at or above its break-even ROAS: 4.0× at 25.1% margin, 4.6× for Google ad orders.',
    'No ads on SKUs that cannot ship; team cancellations of enclosures → 0.',
-   'Offer calendar: Dec 9–31 December Sale · Jan 1–4 evergreen · Jan 5 – Feb 1 Only at VIGO sets · Feb 2 – Mar 1 finish collections · from Jan 11 VIGO Pro for trade audiences.'],
-  dec:['By Dec 16: updated ad geography from Terry — states and regions where VIGO sells and ships.','By Dec 16: January without a site-wide discount; fallback offer starts if Net Sales stay below $2.3K a day for 7 days in a row (80% of the September–October average of $2.9K a day).','By Dec 23: January media split by channel.'],
-  risk:'If the geography comes after December 16, the rebuild slips past January 2 and the sets launch on January 5 lands on top of a fresh rebuild — two big changes in the same week.',
+   'Offer calendar: to Dec 31 December Sale · Jan 1–4 no promo · Jan 5 – Feb 1 Only at VIGO sets · Feb 2 – Mar 1 finish collections. VIGO Pro is not advertised in January (cold email only); Meta lead forms from February 9.'],
+  dec:['By Dec 14: updated ad geography from Terry — states and regions where VIGO sells and ships.','By Dec 16: January without a site-wide discount; fallback offer starts if Net Sales stay below $2.3K a day for 7 days in a row (80% of the September–October average of $2.9K a day).','By Dec 23: January media split by channel.'],
+  risk:'If the geography comes after December 14, the relaunch slips into the holidays; then it moves to January 2, and the sets launch on January 5 lands on a fresh rebuild.',
   links:[['Ad payback in the dashboard',L.acq],['Decisions & action plan',L.dec]]},
- warm:{n:2,t:'Win back cold traffic: retargeting by stage and emails',dates:'Set up Dec 14 – Jan 4 · live Jan 5',
+ warm:{n:2,t:'Win back cold traffic: retargeting by stage and emails',dates:'Retargeting from Dec 21 · emails from Jan 5',
   why:'Most visitors come cold and leave without buying. The base of growth is bringing them back — retargeting by stage and emails — rather than new site features.',
   math:['Shopping sessions only (bots, team tests, warranty and order tracking removed), August 1 – December 6: ≈ 510 carts and ≈ 300 started checkouts a month end without a purchase, phone and desktop together.',
    'The window is short: buyers need a median of 2 visits, and 72% buy within a day of the first visit — the first days after a cart matter most.',
@@ -367,7 +377,7 @@ const S={
    'Every 5% of lost carts won back ≈ 25 orders a month, ≈ $10K sales, ≈ $2.6K margin (average order $408, 25.1%). 5% is a planning assumption, replaced by actual rates after 4 weeks.',
    'Retargeting budget comes from the January split; each stage audience is judged on cost per order against ≈ $102 margin per order.',
    'Weekly read-out in the dashboard.'],
-  dec:['By Dec 23: win-back email copy and the retargeting share of the January budget.'],
+  dec:['By Dec 16: retargeting from December 21 on catalog ads, ≈ 20% of the Meta budget.','By Dec 23: win-back email copy.'],
   risk:'Flows need cart and checkout events in Klaviyo, which Netpeak is still setting up; if they are not live by December 30, emails start mid-January.',
   links:[['Funnel in the dashboard',L.mob]]},
  sets:{goal:'At least 10% of door orders in January include an add-on, with margin per door order not lower than in December.',n:4,t:'Only at VIGO sets · January',dates:'Prepare Dec 9 – Jan 4 · live Jan 5 – Feb 1',
@@ -382,20 +392,20 @@ const S={
   dec:['By Dec 16: pricing rule, proposal — set price = door + accessories − 10…15% on the accessories (−15% leaves ≈ 12.4% margin at the 25.1% average; check accessory margins first).','By Dec 16: which accessories go into sets; “Sets” as a menu section.'],
   risk:'Repricing has to be done by December 23; creatives wait for final prices, so the pricing approval by December 16 is on the critical path.',
   links:[['Our sets page',L.sets],['Current VIGO door sets',L.vsets]]},
- quiz:{goal:'Decide by February 10, on numbers, whether the quiz goes on the site: it wins if its cost per add to cart is at least 25% lower than catalog ads at equal spend, with at least as many orders.',n:3,t:'“Which shower door fits my space?” quiz: test in ads first',dates:'Plan to Lenny Dec 11 · build Dec 17 – Jan 2 · soft launch Jan 5 · A/B test Jan 12 – Feb 8',
+ quiz:{goal:'Decide by February 10, on numbers, whether the quiz goes on the site: it wins if its cost per add to cart is at least 25% lower than catalog ads at equal spend, with at least as many orders.',n:3,t:'“Which shower door fits my space?” quiz: test in ads first',dates:'Plan to Lenny Dec 11 · build Dec 17 – Jan 9 · soft launch Jan 12 · A/B test Jan 19 – Feb 15',
   why:'Lenny agreed on December 7 to test the quiz in ads before building it into the site and asked for a short plan: how it works, how long the test runs, the budget and how we measure.',
   math:['Shower doors and enclosures: at least $228K of sales in August 1 – December 6, more than half of the total; a sliding shower door order brings ≈ $890, ≈ $223 margin before marketing.',
    '“Will it fit?” is the first question for a door: every door title carries a width range (e.g. 56–60 in.) that a shopper has to match to their opening.',
    'Meta ads that send people to the catalog brought 8 Shopify-tracked orders for $4,582 in September 2 – December 6. A 4-week test will not have enough orders to judge on purchases alone, so add to cart and quiz leads are the main measures, and orders are counted for 30 days after.',
    'How it works: 4 questions — opening type (alcove, tub, corner), width, height limit, finish → the doors that fit, with price, a link to the product and the matching set; email to get the matches and the measuring guide by mail.',
    'Where the lead goes: Klaviyo list “Quiz” with the answers as tags (opening, size, finish) → instant email with the matches, day 2 measuring guide and the matching set, day 5 reminder; buyers leave the flow. Answer “I’m a contractor” → B2B manager and an invitation to VIGO Pro.'],
-  res:['Soft launch January 5–11 at $15 a day (≈ $105): check that the quiz works on phones, leads arrive in Klaviyo with their answers and Shopify sees the UTM.',
+  res:['Soft launch January 12–18 at $15 a day (≈ $105), a week after the sets launch, so the two do not overlap: check that the quiz works on phones, leads arrive in Klaviyo with their answers and Shopify sees the UTM.',
    'Set-up: Meta A/B test tool, same audience, both arms optimised for Add to cart (purchases are too few to optimise on), UTM on every ad, orders read in Shopify with a 7-day click window.',
-   'A/B test: two Meta ads with the same audience and budget, $25 a day each for 28 days = $1,400. Total ≈ $1,500 from the January Meta budget (October Meta spend: $1,719).',
+   'A/B test: two Meta ads with the same audience and budget, $25 a day each for 28 days = $1,400. Total ≈ $1,500 — ≈ $750 in January and ≈ $750 in February, inside the Meta budget (see the offer and budget plan).',
    'Measured per arm with UTM tags in Shopify: sessions, quiz completions, emails, add to cart, orders and sales within 30 days.',
-   'Quiz wins: cost per add to cart at least 25% lower with at least as many orders → build it into the site (February–March). Otherwise: stop and keep the emails.'],
-  dec:['By Dec 16: approve the test plan and the lead path — soft launch Jan 5, A/B test from Jan 12, ≈ $1,500 from the January Meta budget.'],
-  risk:'The quiz has to be on vigoindustries.com by January 2 so the pixel, UTM and Shopify orders are measured: ≈ 10 hours of Ihor’s time on Dec 28 – Jan 2, plus the Klaviyo list and flow from Retention.',
+   'Quiz wins: cost per add to cart at least 25% lower with at least as many orders → build it into the site (March). Otherwise: stop and keep the emails. Decision on February 17.'],
+  dec:['By Dec 16: approve the test plan and the lead path — soft launch Jan 12, A/B test Jan 19 – Feb 15, ≈ $1,500 inside the Meta budget.'],
+  risk:'The quiz has to be on vigoindustries.com by January 9 so the pixel, UTM and Shopify orders are measured: ≈ 10 hours of Ihor’s time on January 5–9, plus the Klaviyo list and flow from Retention.',
   links:[['VIGO shower doors today','https://vigoindustries.com/collections/shower-doors'],['Our sets page (matching sets in results)',L.sets]]},
  b2b:{goal:'By March 3: 6 approved Pro accounts and 3 first orders, each at ≥ 12% margin.',n:6,t:'VIGO Pro (B2B): page now, cold email in January, accounts and social in February',dates:'Terms Dec 16 · emails from Jan 11 · accounts Feb',
   why:'VIGO’s trade program gives contractors nothing today. We compete on convenience, not on a public discount.',
@@ -405,7 +415,7 @@ const S={
    'Channel: ≈ $19M wholesale through retailers vs ≈ $1M D2C. Prices stay behind sign-in (MAP); the page sells convenience — one account, project pricing, delivery to site, samples, a person to call.'],
   res:['Funnel: agency email → reply → B2B manager call → Pro application → approved account → first order. Every reply reaches the B2B manager the same day.',
    'Planning assumptions: 1,000 contacts → 2% positive replies (20) → 6 Pro accounts → 3 first orders in 60 days × $1,500 ≈ $4.5K sales, ≈ $770 margin at 17.1%. Replaced by actual rates after the first 300 emails.',
-   'February: accounts with level prices live; social lead forms → applications at a cost per approved account agreed before launch.',
+   'February: accounts with level prices live; Meta lead forms from February 9 at ≈ $20 a day (≈ $560 for 4 weeks) → applications at a cost per approved account agreed before launch.',
    'Main KPI: approved accounts and first orders; margin per B2B order ≥ 12%.'],
   dec:['By Dec 23: levels and discounts, 90-day price hold.','By Dec 23: the B2B manager — answers replies, calls, approves accounts within 1 business day.','By Dec 23: agency scope and cost per contact or per meeting.','By Jan 27: Net 30 for Partners — provider and credit check.'],
   risk:'Without a named B2B manager the cold email has nowhere to land — sending does not start until one is agreed.',
@@ -430,13 +440,14 @@ const S={
   links:[['Shopify: searches with no results',L.srch]]}
 };
 const APPR=[
+ ['Dec 14','Updated ad geography (Terry)','States and regions where VIGO sells and ships; campaigns are rebuilt on it Dec 15–18','Reconciled ROAS 2.70× vs 4.0× break-even; the relaunch has to happen before the holidays','Ads relaunch on Dec 19','Terry'],
  ['Dec 16','Set pricing rule','Set = door + accessories − 10…15% on the accessories; reprice by Dec 23','87 of 172 sets cost more than their parts; −15% keeps ≈ 12.4% margin on the accessory','Sets go live Jan 5','Lenny, Terry'],
  ['Dec 16','Accessories in sets; “Sets” menu section','Yes; drains and hardware first','Pop-up drain is in 102 orders — the most common add-on','Sets page and creatives','Lenny'],
- ['Dec 16','Updated ad geography (Terry)','States and regions where VIGO sells and ships; campaigns are rebuilt on it','Reconciled ROAS 2.70× vs 4.0× break-even; the rebuild needs 2 weeks before Jan 2','Ads relaunch on Jan 2','Terry'],
+ ['Dec 16','Retargeting from Dec 21','On catalog ads, ≈ 20% of the Meta budget; buyers and service visits excluded','≈ 510 carts a month end without a purchase','Retargeting live Dec 21','Lenny'],
  ['Dec 16','January without a site-wide discount','Yes, sets as the offer; fallback offer if Net Sales stay below $2.3K a day for 7 days','Break-even ROAS 4.0×; September–October ≈ $84–92K Net Sales a month without a big sale','Ads from Jan 1','Lenny, Terry'],
- ['Dec 16','Shower door fit quiz test and lead path','Soft launch Jan 5 ($15/day), A/B test from Jan 12 ($25/day per arm); leads to Klaviyo, contractors to the B2B manager','You asked for this plan on Dec 7; Meta catalog ads brought 8 tracked orders for $4,582 in Sep–Dec','Quiz build and test','Lenny'],
+ ['Dec 16','Shower door fit quiz test and lead path','Soft launch Jan 12 ($15/day), A/B test Jan 19 – Feb 15 ($25/day per arm); leads to Klaviyo, contractors to the B2B manager','You asked for this plan on Dec 7; Meta catalog ads brought 8 tracked orders for $4,582 in Sep–Dec','Quiz build and test','Lenny'],
  ['Dec 23','Win-back emails','Copy for browse, cart and checkout flows','≈ 510 carts a month end without a purchase','Flows live Jan 5','Lenny'],
- ['Dec 23','January media split by channel','Within the current monthly budget: relaunch on the new geography, retargeting by stage, sets, quiz test, Pro audiences','Each campaign at or above its break-even ROAS','January campaigns','Lenny, Terry'],
+ ['Dec 23','January media split by channel','≈ $8.2K a month, as now: Google ≈ $5.5K, Microsoft ≈ $1.1K, Meta ≈ $1.6K; Meta’s extra comes from Google campaigns below break-even','Each campaign at or above its break-even ROAS','January campaigns','Lenny, Terry'],
  ['Dec 23','VIGO Pro terms','Pro 10%, Pro Plus 12% from $10K, Partner personal ≥ 12% margin; prices after sign-in; 90-day price hold','All 7 B2B orders at retail price; margin 17.1% / 15.3%','Pro page on the site Jan 15','Lenny, Terry'],
  ['Dec 23','B2B manager and the agency scope','One named person; agency starts sending after that','Replies need an answer within 1 business day','Cold email from Jan 11','Lenny, Terry'],
  ['Jan 13','Collections: finishes and stacking','Finishes with photos ready; no stacking with promo codes','3/7/10% keeps 22.9/19.7/17.1% margin','Collections live Feb 2','Lenny'],
@@ -448,9 +459,9 @@ const ORDER=['geo','warm','quiz','sets','coll','b2b','srch'];
 const GROUPS=[['ads','Ad changes',['geo','warm','quiz']],['new','New directions',['sets','coll','b2b']],['site','Site technical fixes',['srch']]];
 const SHORT={warm:'Win back cold traffic: retargeting + emails',mob:'Mobile conversion',geo:'Ads: new geography, targeting, offers',sets:'Only at VIGO sets',quiz:'Shower door fit quiz (test)',b2b:'VIGO Pro (B2B)',coll:'Finish collections 3/7/10%',srch:'Site fixes: search and the mobile cart'};
 const NAVN={warm:'Win-back',mob:'Mobile',geo:'Ads',sets:'Sets',quiz:'Quiz',b2b:'VIGO Pro',coll:'Collections',srch:'Site fixes'};
-const WHEN={warm:['Jan 5','live'],mob:['Dec 22','fix live'],geo:['Jan 2','relaunch'],sets:['Jan 5','launch'],quiz:['Jan 5','soft launch'],b2b:['Jan 11','emails start'],coll:['Feb 2','launch'],srch:['Jan 22','search fixed']};
+const WHEN={warm:['Dec 21','retargeting'],mob:['Dec 22','fix live'],geo:['Dec 19','relaunch'],sets:['Jan 5','launch'],quiz:['Jan 12','soft launch'],b2b:['Jan 11','emails start'],coll:['Feb 2','launch'],srch:['Jan 22','search fixed']};
 const PROB={warm:['≈ 510 a month','carts end without a purchase'],mob:['0.64% vs 1.01%','phone vs desktop: sessions that buy'],geo:['2.70× vs 4.0×','ad ROAS vs break-even, Sep–Dec'],sets:['87 of 172','sets cost more than their parts'],quiz:['8 orders','from Meta catalog ads for $4,582'],b2b:['7 orders','B2B since August, all at retail price'],coll:['22.9 · 19.7 · 17.1%','margin left at 3 · 7 · 10% off'],srch:['14%','of site searches find nothing']};
-const GOAL={warm:'Win back at least 5% of abandoned carts — ≈ 25 orders a month',mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'Ads relaunched on Terry’s new geography by January 2; January ROAS ≥ 4.0×',sets:'At least 10% of door orders in January come with an add-on',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes on the site',b2b:'6 Pro accounts and 3 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
+const GOAL={warm:'Win back at least 5% of abandoned carts — ≈ 25 orders a month',mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'Ads relaunched on Terry’s new geography by December 19; January ROAS ≥ 4.0×',sets:'At least 10% of door orders in January come with an add-on',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes on the site',b2b:'6 Pro accounts and 3 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
 const GOAL2={warm:'Retargeting by stage and emails; each audience pays back at ≈ $102 margin per order.',srch:'Plus: the first Add to cart tap works on mobile (a bug fix, no separate target).',mob:'Phone purchases from 0.64% to 0.73% of shopping sessions.',geo:'Without a site-wide sale, and no ads on SKUs that cannot ship.',sets:'Margin per door order not lower than in December.',quiz:'With at least as many orders as catalog ads; every lead lands in Klaviyo with its answers.'};
 const PN={
  warm:[['≈ 510 / month','carts end without a purchase','bad'],['≈ 300 / month','started checkouts end without a purchase','bad'],['2 visits','median before an order — the window is short','']],
@@ -462,21 +473,21 @@ const PN={
  coll:[['3 · 7 · 10%','off the 2nd, 3rd, 4th+ item in one finish',''],['22.9 · 19.7 · 17.1%','margin left at each step',''],['7.6','“anyway” items one extra sale pays for','']],
  srch:[['910 of 6,671','searches in 90 days found nothing','bad'],['“6041” → 0','numbers without “VG” not found','bad'],['1.28% vs 0.70%','search sessions buy vs all sessions','']]};
 const RS={
- geo:[['From Jan 2','ads run only where VIGO sells and ships'],['ROAS ≥ 4.0×','in January — ads pay for themselves without a sale'],['0','ads on products that cannot ship']],
+ geo:[['From Dec 19','ads run only where VIGO sells and ships'],['ROAS ≥ 4.0×','in January — ads pay for themselves without a sale'],['0','ads on products that cannot ship']],
  warm:[['≈ 25 orders a month','for every 5% of abandoned carts we win back'],['≈ $2.6K a month','extra margin at 5%'],['After 4 weeks','we know the real win-back rate and scale what works']],
- quiz:[['A yes or no on Feb 10','does the quiz sell doors better than catalog ads?'],['−25%','cost per add to cart vs catalog ads = the quiz wins'],['Every lead kept','in Klaviyo with its answers, for follow-up emails']],
+ quiz:[['A yes or no on Feb 17','does the quiz sell doors better than catalog ads?'],['−25%','cost per add to cart vs catalog ads = the quiz wins'],['Every lead kept','in Klaviyo with its answers, for follow-up emails']],
  sets:[['No set dearer than its parts','after repricing by Dec 23'],['6–11 sets a month','if 10–20% of door orders add an accessory'],['+$480–1,000 a month','in accessory sales']],
  coll:[['+3 pp','more orders with 2+ products in February'],['Same or higher','margin per order'],['Mar 3','extend to all finishes, or stop']],
  b2b:[['6 accounts · 3 orders','by March 3 (planning assumption)'],['≈ $4.5K sales','≈ $770 margin in the first 60 days'],['≥ 12%','margin on every B2B order']],
  srch:[['≤ 7%','of searches find nothing (now 14%)'],['≈ 2 orders a month','≈ $800 sales from searches that now find products'],['Mobile cart works','the first Add to cart tap adds the product']]};
-const COST={geo:'no extra budget — current campaigns are rebuilt.',warm:'retargeting from the January budget split; emails have no media cost.',quiz:'≈ $1,500 from the January Meta budget (soft launch $105 + A/B test $1,400). The catalog arm is our normal prospecting, so with retargeting January Meta is ≈ $1.9–2.0K (October: $1.7K).',sets:'accessories 10–15% cheaper inside a set.',coll:'3% / 7% / 10% off the 2nd, 3rd and 4th+ item only.',b2b:'agency fee (to agree) and up to 12% trade discount.',srch:'site work by Ihor and CRO; no media budget.'};
+const COST={geo:'no extra budget — current campaigns are rebuilt.',warm:'retargeting ≈ 20% of the Meta budget (≈ $400 a month); emails have no media cost.',quiz:'≈ $1,500 over January 12 – February 15 (soft launch $105 + A/B test $1,400), inside the Meta budget — see Offer and budget.',sets:'accessories 10–15% cheaper inside a set.',coll:'3% / 7% / 10% off the 2nd, 3rd and 4th+ item only.',b2b:'agency fee (to agree), up to 12% trade discount, Meta lead forms ≈ $560 in February.',srch:'site work by Ihor and CRO; no media budget.'};
 const LBL={showing:'Highlighted',tasks:n=>n+(n===1?' task':' tasks'),inInit:n=>'in '+n+(n===1?' initiative':' initiatives'),clear:'Show everyone ✕',list:'Full task list',none:'No tasks for',cost:'Cost'};
 const PH={
- warm:[['Audiences, flows, creatives','2026-12-14','2027-01-04','p'],['Live','2027-01-05','2027-02-26','l'],['Review','2027-02-10','2027-02-10','m']],
+ warm:[['Audiences, flows','2026-12-14','2026-12-20','p'],['Retargeting from Dec 21 · emails from Jan 5','2026-12-21','2027-02-26','l'],['Review','2027-02-10','2027-02-10','m']],
  mob:[['Fix','2026-12-10','2026-12-22','p'],['Win back: retargeting + emails','2026-12-22','2027-02-26','l']],
- geo:[['Geography from Terry, rebuild','2026-12-10','2027-01-01','p'],['Live on the new geography','2027-01-02','2027-02-08','l'],['Review','2027-02-08','2027-02-08','m']],
+ geo:[['Geography, rebuild','2026-12-10','2026-12-18','p'],['Live on the new geography','2026-12-19','2027-02-08','l'],['Review','2027-02-08','2027-02-08','m']],
  sets:[['Reprice, page, creatives','2026-12-09','2027-01-04','p'],['Live','2027-01-05','2027-02-01','l'],['Review','2027-02-03','2027-02-03','m']],
- quiz:[['Plan, build, lead path','2026-12-10','2027-01-02','p'],['Soft','2027-01-05','2027-01-11','l'],['A/B test in Meta','2027-01-12','2027-02-08','l'],['Decision','2027-02-10','2027-02-10','m']],
+ quiz:[['Plan, build, lead path','2026-12-10','2027-01-09','p'],['Soft','2027-01-12','2027-01-18','l'],['A/B test in Meta','2027-01-19','2027-02-15','l'],['Decision','2027-02-17','2027-02-17','m']],
  b2b:[['Terms, agency, lists','2026-12-10','2027-01-10','p'],['Cold email','2027-01-11','2027-01-31','l'],['Accounts + social','2027-02-01','2027-03-07','l'],['Review','2027-03-03','2027-03-03','m']],
  coll:[['Pages, discount, creatives','2027-01-05','2027-02-01','p'],['Live','2027-02-02','2027-03-01','l'],['Review','2027-03-03','2027-03-03','m']],
  srch:[['Mobile fix','2026-12-10','2026-12-22','l'],['Answers, model list','2026-12-23','2027-01-08','p'],['Redirects','2027-01-11','2027-01-22','l'],['Parts page','2027-02-01','2027-02-26','l']]};
@@ -515,15 +526,25 @@ function secRoadmap(){
  const lane=(label,c,inner,cls='')=>`<div class="lane ${cls}"><div class="ln"><i style="--c:${c}"></i>${label}</div><div class="tr">${deco}${inner}</div></div>`;
  const w=(a,b)=>`left:${pos(a)}%;width:${pos(b)-pos(a)+100/SPAN}%`;
  const offers=lane('Offer in ads','#5c636e',OFFERS.map(o=>`<div class="ph l" title="${o[0]}" style="${w(o[1],o[2])};--c:${o[3]}">${o[0]}</div>`).join(''));
- const ap=lane('VIGO approvals','#c48a1a',['2026-12-16','2026-12-23','2027-01-13','2027-01-27'].map(d=>`<div class="dm" style="left:${pos(d)+0.45}%;--c:#c48a1a;top:22px"></div><div class="dl" style="left:${pos(d)+0.45}%;top:2px">${fmt(d)}</div>`).join(''));
+ const ap=lane('VIGO approvals','#c48a1a',['2026-12-14','2026-12-16','2026-12-23','2027-01-13','2027-01-27'].map(d=>`<div class="dm" style="left:${pos(d)+0.45}%;--c:#c48a1a;top:22px"></div><div class="dl" style="left:${pos(d)+0.45}%;top:2px">${fmt(d)}</div>`).join(''));
  const lanes=GROUPS.map(g=>`<div class="glab">${g[1]}</div>`+g[2].map(k=>{const [c,cl]=IC[k];return lane(`${S[k].n} · ${NAVN[k]}${has(k)?`<span class="cnt" style="background:${O[sel][1]}">${cntT(k)}</span>`:''}`,c,PH[k].map(p=>p[3]==='m'?`<div class="dm" title="${p[0]} ${fmt(p[1])}" style="left:${pos(p[1])+0.45}%;--c:${c}"></div>`:`<div class="ph ${p[3]}" title="${p[0]} · ${range(p[1],p[2])}" style="${w(p[1],p[2])};--c:${c};--cl:${cl}">${p[0]}</div>`).join(''),sel&&!has(k)?'off':'')}).join('')).join('');
  return `<section class="sl" id="roadmap"><p class="eb">Roadmap</p><h2>What happens when</h2><p class="lead">Light bars: preparation. Solid bars: live. Nothing launches over the US holidays.</p>
  <div class="tw"><div class="rm"><div class="head"><div></div><div class="months" style="--mc:${mc}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div></div>${offers}${ap}<div class="sep"></div>${lanes}</div></div>
  <div class="key"><span><i style="background:#e7f3ff"></i>Preparation</span><span><i style="background:#1c7ed6"></i>Live</span><span>◆ Review or approval</span><span><i style="background:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 4px,transparent 4px 8px)"></i>US holidays</span><span><i style="background:var(--red);width:3px"></i>Today</span></div></section>`}
+function secBudget(){
+ const rows=[['December','to Dec 31: December Sale','≈ $6.0K','≈ $1.2K','≈ $1.1K','prospecting as now; retargeting from Dec 21 (≈ $140)','≈ $8.3K'],
+  ['January','Jan 1–4: no promo · from Jan 5: Only at VIGO sets','≈ $5.5K','≈ $1.1K','≈ $1.6K','prospecting ≈ $775 · quiz ≈ $430 · retargeting ≈ $400','≈ $8.2K'],
+  ['February','from Feb 2: finish collections 3% / 7% / 10%','≈ $5.2K','≈ $1.1K','≈ $1.9K','prospecting ≈ $700 · quiz ≈ $375 · retargeting ≈ $400 · B2B lead forms ≈ $400','≈ $8.2K']];
+ const L=[['Dec 19','Relaunch on the new geography'],['Dec 21','Retargeting on catalog ads'],['Jan 5','Sets as new ads in running campaigns'],['Jan 12','Quiz soft launch, $15 a day'],['Jan 19','Quiz A/B test'],['Feb 2','Collections as new ads'],['Feb 9','B2B lead forms']];
+ return `<section class="sl" id="budget"><p class="eb">Offer and budget</p><h2>What we advertise, and what it costs</h2><p class="lead">The total stays at today’s ≈ $8.2K a month. Meta grows by ≈ $0.5–0.8K for retargeting and the quiz test; that money comes from Google campaigns below break-even after the rebuild, not from a bigger budget.</p>
+ <div class="tw"><table class="bud"><thead><tr><th>Month</th><th>Offer in ads</th><th>Google</th><th>Microsoft</th><th>Meta</th><th>What Meta pays for</th><th>Total</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b>${r[4]}</b></td><td>${r[5]}</td><td><b>${r[6]}</b></td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Today’s spend: last full week (Nov 30 – Dec 6) × 4.35 — Google $1,378, Microsoft $267, Meta $247 a week. VIGO Pro is not advertised in January (cold email only). Final split is approved on December 23.</p>
+ <h3 style="margin:26px 0 10px;font-size:17px">One big ad launch a week, at most</h3><div class="lr">${L.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ <p class="note">Each launch gets a week before the next one, so we can see what it did. Retargeting on Dec 21 is the exception: a small separate ad set for people who already visited, so it does not mix with the relaunch. Emails, the site and B2B cold email run separately and do not touch the ad accounts.</p></section>`}
 function secApprovals(){
  const by={};APPR.forEach(a=>(by[a[0]]=by[a[0]]||[]).push(a));
- const unl={'Dec 16':'Unblocks the ads relaunch, sets, January offer, quiz','Dec 23':'Unblocks win-back emails, January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
- return `<section class="sl" id="approvals"><p class="eb">Approvals</p><h2>What we need from VIGO</h2><p class="lead">11 decisions on 4 dates. Each one unblocks the launch after it — if it comes later, the launch moves too.</p>
+ const unl={'Dec 14':'Unblocks the ads relaunch on Dec 19','Dec 16':'Unblocks retargeting, sets, January offer, quiz','Dec 23':'Unblocks win-back emails, January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
+ return `<section class="sl" id="approvals"><p class="eb">Approvals</p><h2>What we need from VIGO</h2><p class="lead">12 decisions on 5 dates. Each one unblocks the launch after it — if it comes later, the launch moves too.</p>
  <div class="ap">${Object.entries(by).map(([d,list])=>`<div class="apc"><div class="d">${d}</div><div class="u">${unl[d]}</div><ul>${list.map(a=>`<li><b>${a[1]}</b><span>${a[2]}</span><em>Because: ${a[3]}</em></li>`).join('')}</ul></div>`).join('')}</div></section>`}
 function secTeam(){
  const H=loadMap();
@@ -535,7 +556,7 @@ function whoBox(){const b=document.getElementById('who');if(!b)return;if(!sel){b
  b.innerHTML=`<h3 style="margin:0 0 12px;font-size:18px">${NICE[sel]} · ${ts.length} tasks</h3><div class="tw"><table><tbody>${ts.map(t=>`<tr><td style="white-space:nowrap;font-weight:700">${range(t[3],t[4])}</td><td>${t[1]}${t[6]==='m'?' ◆':''}${t[6]==='d'?' · done':''}</td><td style="color:var(--fg3);white-space:nowrap">${S[t[0]]?NAVN[t[0]]:(t[0]==='prep'?'Plan':t[0]==='bg'?'Housekeeping':'Team')}</td><td style="white-space:nowrap">${t[5]?'~'+t[5]+'h':''}</td></tr>`).join('')}</tbody></table></div>`}
 function secInit(k){const s=S[k],[c,cl]=IC[k];
  const steps=T.filter(t=>t[0]===k).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0).map(t=>`<div class="st${t[6]==='m'?' m':''}${t[6]==='d'?' d':''}${sel&&t[2].includes(sel)?' on':''}" style="--pc:${sel?O[sel][1]:'#fff'}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}${t[6]==='d'?' · done':''}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('');
- return `<section class="sl${sel&&!has(k)?' off':''}" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates} · <b>Owner:</b> ${OWNER[k]}</div><a class="golink" href="${MAINLINK[k][1]}" target="_blank" rel="noopener">${MAINLINK[k][0]} ↗</a>${sel&&!has(k)?`<p class="none">${LBL.none} ${NICE[sel]}</p>`:''}</div></div>
+ return `<section class="sl${sel&&!has(k)?' off':''}" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div><a class="golink" href="${MAINLINK[k][1]}" target="_blank" rel="noopener">${MAINLINK[k][0]} ↗</a>${sel&&!has(k)?`<p class="none">${LBL.none} ${NICE[sel]}</p>`:''}</div></div>
  <p class="why">${s.why}</p>
  <div class="goal"><span>Goal</span>${GOAL[k]}${GOAL2[k]?`<small>${GOAL2[k]}</small>`:''}</div>
  <div class="pair"><div class="panel prob"><h3>The problem</h3><div class="nums">${PN[k].map(x=>`<div><b class="${x[2]}">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
@@ -570,7 +591,7 @@ const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){doc
 function render(){
  document.body.classList.toggle('f',!!sel);obs.disconnect();
  const openCal=document.querySelector('#calendar details')&&document.querySelector('#calendar details').open;
- document.getElementById('app').innerHTML=secOverview()+secRoadmap()+secApprovals()+secTeam()+GROUPS.map(g=>`<div class="gsep" id="g-${g[0]}"><span>${g[1]}</span></div>`+g[2].map(secInit).join('')).join('')+secCalendar()+secRhythm();
+ document.getElementById('app').innerHTML=secOverview()+secRoadmap()+secBudget()+secApprovals()+secTeam()+GROUPS.map(g=>`<div class="gsep" id="g-${g[0]}"><span>${g[1]}</span></div>`+g[2].map(secInit).join('')).join('')+secCalendar()+secRhythm();
  if(openCal)document.querySelector('#calendar details').open=true;
  whoBox();
  const sb=document.getElementById('selbar');
@@ -579,7 +600,7 @@ function render(){
  document.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.who?null:b.dataset.who;document.getElementById('whosel').value=sel||'';render();document.getElementById('team').scrollIntoView()});
  try{history.replaceState(null,'',sel?'#who='+sel:location.pathname)}catch(e){}
 }
-const NAV=[['overview','Overview'],['roadmap','Roadmap'],['approvals','Approvals'],['team','Team'],...ORDER.map(k=>['s-'+k,`<i style="background:${IC[k][0]}"></i>${NAVN[k]}`]),['calendar','Calendar']];
+const NAV=[['overview','Overview'],['roadmap','Roadmap'],['budget','Budget'],['approvals','Approvals'],['team','Team'],...ORDER.map(k=>['s-'+k,`<i style="background:${IC[k][0]}"></i>${NAVN[k]}`]),['calendar','Calendar']];
 document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
 const ws=document.getElementById('whosel');Object.keys(O).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NICE[k];ws.appendChild(o)});
 ws.onchange=()=>{sel=ws.value||null;render()};
