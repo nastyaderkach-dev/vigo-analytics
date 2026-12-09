@@ -47,6 +47,22 @@ h2{font-size:34px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;font-wei
 .pg em{margin-left:auto;font-style:normal;font-weight:800;font-size:18px;color:var(--fg3)}
 .pgh{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);font-weight:700;margin:0 0 10px}
 .golink{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--c);border-radius:9px;padding:6px 12px}
+.cnt{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:2px}
+body.f .it.off,body.f .rm .lane.off{opacity:.25}
+body.f section.sl.off{opacity:.45;padding-top:24px;padding-bottom:24px}
+body.f section.sl.off .why,body.f section.sl.off .goal,body.f section.sl.off .pair,body.f section.sl.off .tl,body.f section.sl.off .chips2,body.f section.sl.off details,body.f section.sl.off .golink{display:none}
+.none{margin:0;font-size:15px;color:var(--fg2)}
+body.f .st.on{background:color-mix(in srgb,var(--pc) 13%,#fff);border-radius:10px;box-shadow:inset 4px 0 0 var(--pc)}
+body.f .st.on .tx{font-weight:700}
+#selbar{display:none;position:sticky;top:42px;z-index:25;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+body.f #selbar{display:block}
+#selbar .in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+#selbar .av2{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}
+#selbar b{font-size:15px}
+#selbar .sp{color:var(--fg2)}
+#selbar a,#selbar button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--fg);text-decoration:none}
+#selbar button{margin-left:auto;background:var(--fg);color:#fff;border-color:var(--fg)}
+.cost{margin:14px 0 0;font-size:13.5px;color:#30543f;border-top:1px solid #cfe9da;padding-top:10px}
 .list{display:flex;flex-direction:column}
 .it{display:grid;grid-template-columns:56px 1.25fr 1fr 1.25fr 110px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .it:hover .tt{text-decoration:underline}
@@ -201,8 +217,10 @@ details.big[open]>summary{margin-bottom:20px}
 </head>
 <body>
 <header class="top"><div class="in"><b>VIGO · Marketing calendar</b><nav id="nav"></nav><a href="ru/" style="color:#fff;font-size:13px;font-weight:700;text-decoration:none;background:#262a31;border-radius:7px;padding:6px 10px">RU</a><select id="whosel" aria-label="Highlight a participant"><option value="">Everyone</option></select></div></header>
+<div id="selbar"></div>
 <div class="wrap" id="app"></div>
 <script>
+let sel=null;const has=k=>!!sel&&T.some(t=>t[0]===k&&t[2].includes(sel));const cntT=k=>T.filter(t=>t[0]===k&&t[2].includes(sel)).length;
 const O={
  nastya:['Nastya · marketing lead, runs the process','#2f5bd3'],
  ihor:['Ihor · site','#d9480f'],
@@ -440,14 +458,15 @@ const PN={
  coll:[['3 · 7 · 10%','off the 2nd, 3rd, 4th+ item in one finish',''],['22.9 · 19.7 · 17.1%','margin left at each step',''],['7.6','“anyway” items one extra sale pays for','']],
  srch:[['910 of 6,671','searches in 90 days found nothing','bad'],['“6041” → 0','numbers without “VG” not found','bad'],['1.28% vs 0.70%','search sessions buy vs all sessions','']]};
 const RS={
- warm:[['≈ 25 orders','a month for every 5% of carts won back'],['≈ $2.6K','margin a month at 5%'],['Jan 5','retargeting and flows live']],
- mob:[['≈ $2.5K / month','margin from the fix (≈ 23 orders)'],['≈ $1.1K / month','for every 5% of lost phone carts won back'],['4–5 orders','pay back the $360–450 retargeting test']],
- geo:[['Jan 5','campaigns live on the new geography'],['≥ 4.0×','ROAS in January without a sale'],['0','ads on SKUs that cannot ship']],
- sets:[['6–11 sets','a month at a 10–20% take rate'],['+$480–1,000','add-on sales a month'],['≥ 10%','door orders with an add-on']],
- quiz:[['≈ $1,500','soft launch $105 + A/B test $1,400, January Meta budget'],['−25%','cost per add to cart = quiz wins'],['Feb 10','build into the site, or stop']],
- b2b:[['1,000 → 20 → 6 → 3','contacts → replies → accounts → orders (assumption)'],['≈ $4.5K','sales in 60 days, ≈ $770 margin'],['≥ 12%','margin on every B2B order']],
- coll:[['+3 pp','orders with 2+ products'],['= or ↑','margin per order'],['Mar 3','extend to all finishes?']],
- srch:[['≤ 7%','searches with no results'],['≈ 2 orders','≈ $800 sales a month'],['301','old product URLs redirected']]};
+ geo:[['From Jan 5','ads run only where VIGO sells and ships'],['ROAS ≥ 4.0×','in January — ads pay for themselves without a sale'],['0','ads on products that cannot ship']],
+ warm:[['≈ 25 orders a month','for every 5% of abandoned carts we win back'],['≈ $2.6K a month','extra margin at 5%'],['After 4 weeks','we know the real win-back rate and scale what works']],
+ quiz:[['A yes or no on Feb 10','does the quiz sell doors better than catalog ads?'],['−25%','cost per add to cart vs catalog ads = the quiz wins'],['Every lead kept','in Klaviyo with its answers, for follow-up emails']],
+ sets:[['No set dearer than its parts','after repricing by Dec 23'],['6–11 sets a month','if 10–20% of door orders add an accessory'],['+$480–1,000 a month','in accessory sales']],
+ coll:[['+3 pp','more orders with 2+ products in February'],['Same or higher','margin per order'],['Mar 3','extend to all finishes, or stop']],
+ b2b:[['6 accounts · 3 orders','by March 3 (planning assumption)'],['≈ $4.5K sales','≈ $770 margin in the first 60 days'],['≥ 12%','margin on every B2B order']],
+ srch:[['≤ 7%','of searches find nothing (now 14%)'],['≈ 2 orders a month','≈ $800 sales from searches that now find products'],['Mobile cart works','the first Add to cart tap adds the product']]};
+const COST={geo:'no extra budget — current campaigns are rebuilt.',warm:'retargeting from the January budget split; emails have no media cost.',quiz:'≈ $1,500 from the January Meta budget (soft launch $105 + A/B test $1,400).',sets:'accessories 10–15% cheaper inside a set.',coll:'3% / 7% / 10% off the 2nd, 3rd and 4th+ item only.',b2b:'agency fee (to agree) and up to 12% trade discount.',srch:'site work by Ihor and CRO; no media budget.'};
+const LBL={showing:'Highlighted',tasks:n=>n+(n===1?' task':' tasks'),inInit:n=>'in '+n+(n===1?' initiative':' initiatives'),clear:'Show everyone ✕',list:'Full task list',none:'No tasks for',cost:'Cost'};
 const PH={
  warm:[['Audiences, flows, creatives','2026-12-14','2027-01-04','p'],['Live','2027-01-05','2027-02-26','l'],['Review','2027-02-10','2027-02-10','m']],
  mob:[['Fix','2026-12-10','2026-12-22','p'],['Win back: retargeting + emails','2026-12-22','2027-02-26','l']],
@@ -479,22 +498,20 @@ const weeks=(()=>{const w=[];for(let d=new Date(D0);d<D1;d.setDate(d.getDate()+7
 function loadMap(){const H={};Object.keys(O).forEach(k=>H[k]=weeks.map(()=>0));
  T.forEach(t=>{if(!t[5]||t[6]==='d')return;const a=new Date(t[3]+'T00:00:00'),b=new Date(t[4]+'T00:00:00');const days=[];for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6)days.push(new Date(d))}if(!days.length)days.push(a);
   const per=t[5]/days.length/t[2].length;days.forEach(d=>{const i=Math.floor((d-D0)/864e5/7);if(i>=0&&i<weeks.length)t[2].forEach(k=>H[k][i]+=per)})});return H}
-let sel=null;
 /* sections */
 function secOverview(){
- const rows=GROUPS.map(g=>`<div class="gh">${g[1]}</div>`+g[2].map(k=>{const s=S[k],[c]=IC[k];return `<a class="it" href="#s-${k}" style="--c:${c}"><div class="n">${s.n}</div><div class="tt">${SHORT[k]}</div><div class="pn"><b>${PROB[k][0]}</b><span>${PROB[k][1]}</span></div><div class="gl">${GOAL[k]}</div><div class="wh">${WHEN[k][0]}<span>${WHEN[k][1]}</span></div></a>`}).join('')).join('');
+ const rows=GROUPS.map(g=>`<div class="gh">${g[1]}</div>`+g[2].map(k=>{const s=S[k],[c]=IC[k];return `<a class="it${sel&&!has(k)?' off':''}" href="#s-${k}" style="--c:${c}"><div class="n">${s.n}</div><div class="tt">${SHORT[k]}${has(k)?`<span class="cnt" style="background:${O[sel][1]}">${LBL.tasks(cntT(k))}</span>`:''}</div><div class="pn"><b>${PROB[k][0]}</b><span>${PROB[k][1]}</span></div><div class="gl">${GOAL[k]}</div><div class="wh">${WHEN[k][0]}<span>${WHEN[k][1]}</span></div></a>`}).join('')).join('');
  return `<section class="sl" id="overview"><p class="eb">VIGO · December 2026 – February 2027</p><h1>Marketing activities calendar</h1>
- <p class="lead">December, January, February: what we do, in what order, who does it — and the one number each activity has to move. Nastya runs the process: briefs the teams, checks every task weekly and reports results.</p>
  <div class="list"><div class="hd"><div>#</div><div>Initiative</div><div>The problem</div><div>Goal</div><div>When</div></div>${rows}</div></section>`}
 function secRoadmap(){
  const ms=[['December','2026-12-07','2027-01-01'],['January','2027-01-01','2027-02-01'],['February','2027-02-01','2027-03-01'],['March','2027-03-01','2027-03-29']];
  const mc=ms.map(m=>(pos(m[2])-pos(m[1])).toFixed(3)+'fr').join(' ');
  const deco=`<div class="hol" style="left:${pos('2026-12-24')}%;width:${pos('2027-01-02')-pos('2026-12-24')}%"></div>${ms.slice(1).map(m=>`<div class="ml" style="left:${pos(m[1])}%"></div>`).join('')}<div class="today" style="left:${pos('2026-12-10')}%"></div>`;
- const lane=(label,c,inner)=>`<div class="lane"><div class="ln"><i style="--c:${c}"></i>${label}</div><div class="tr">${deco}${inner}</div></div>`;
+ const lane=(label,c,inner,cls='')=>`<div class="lane ${cls}"><div class="ln"><i style="--c:${c}"></i>${label}</div><div class="tr">${deco}${inner}</div></div>`;
  const w=(a,b)=>`left:${pos(a)}%;width:${pos(b)-pos(a)+100/SPAN}%`;
  const offers=lane('Offer in ads','#5c636e',OFFERS.map(o=>`<div class="ph l" title="${o[0]}" style="${w(o[1],o[2])};--c:${o[3]}">${o[0]}</div>`).join(''));
  const ap=lane('VIGO approvals','#c48a1a',['2026-12-16','2026-12-23','2027-01-13','2027-01-27'].map(d=>`<div class="dm" style="left:${pos(d)+0.45}%;--c:#c48a1a;top:22px"></div><div class="dl" style="left:${pos(d)+0.45}%;top:2px">${fmt(d)}</div>`).join(''));
- const lanes=GROUPS.map(g=>`<div class="glab">${g[1]}</div>`+g[2].map(k=>{const [c,cl]=IC[k];return lane(`${S[k].n} · ${NAVN[k]}`,c,PH[k].map(p=>p[3]==='m'?`<div class="dm" title="${p[0]} ${fmt(p[1])}" style="left:${pos(p[1])+0.45}%;--c:${c}"></div>`:`<div class="ph ${p[3]}" title="${p[0]} · ${range(p[1],p[2])}" style="${w(p[1],p[2])};--c:${c};--cl:${cl}">${p[0]}</div>`).join(''))}).join('')).join('');
+ const lanes=GROUPS.map(g=>`<div class="glab">${g[1]}</div>`+g[2].map(k=>{const [c,cl]=IC[k];return lane(`${S[k].n} · ${NAVN[k]}${has(k)?`<span class="cnt" style="background:${O[sel][1]}">${cntT(k)}</span>`:''}`,c,PH[k].map(p=>p[3]==='m'?`<div class="dm" title="${p[0]} ${fmt(p[1])}" style="left:${pos(p[1])+0.45}%;--c:${c}"></div>`:`<div class="ph ${p[3]}" title="${p[0]} · ${range(p[1],p[2])}" style="${w(p[1],p[2])};--c:${c};--cl:${cl}">${p[0]}</div>`).join(''),sel&&!has(k)?'off':'')}).join('')).join('');
  return `<section class="sl" id="roadmap"><p class="eb">Roadmap</p><h2>What happens when</h2><p class="lead">Light bars: preparation. Solid bars: live. Nothing launches over the US holidays.</p>
  <div class="tw"><div class="rm"><div class="head"><div></div><div class="months" style="--mc:${mc}">${ms.map(m=>`<div>${m[0]}</div>`).join('')}</div></div>${offers}${ap}<div class="sep"></div>${lanes}</div></div>
  <div class="key"><span><i style="background:#e7f3ff"></i>Preparation</span><span><i style="background:#1c7ed6"></i>Live</span><span>◆ Review or approval</span><span><i style="background:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 4px,transparent 4px 8px)"></i>US holidays</span><span><i style="background:var(--red);width:3px"></i>Today</span></div></section>`}
@@ -512,12 +529,12 @@ function whoBox(){const b=document.getElementById('who');if(!b)return;if(!sel){b
  const ts=T.filter(t=>t[2].includes(sel)).sort((a,b)=>a[3]<b[3]?-1:1);
  b.innerHTML=`<h3 style="margin:0 0 12px;font-size:18px">${NICE[sel]} · ${ts.length} tasks</h3><div class="tw"><table><tbody>${ts.map(t=>`<tr><td style="white-space:nowrap;font-weight:700">${range(t[3],t[4])}</td><td>${t[1]}${t[6]==='m'?' ◆':''}${t[6]==='d'?' · done':''}</td><td style="color:var(--fg3);white-space:nowrap">${S[t[0]]?NAVN[t[0]]:(t[0]==='prep'?'Plan':t[0]==='bg'?'Housekeeping':'Team')}</td><td style="white-space:nowrap">${t[5]?'~'+t[5]+'h':''}</td></tr>`).join('')}</tbody></table></div>`}
 function secInit(k){const s=S[k],[c,cl]=IC[k];
- const steps=T.filter(t=>t[0]===k).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0).map(t=>`<div class="st${t[6]==='m'?' m':''}${t[6]==='d'?' d':''}${sel&&t[2].includes(sel)?' on':''}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}${t[6]==='d'?' · done':''}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('');
- return `<section class="sl" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div><a class="golink" href="${MAINLINK[k][1]}" target="_blank" rel="noopener">${MAINLINK[k][0]} ↗</a></div></div>
+ const steps=T.filter(t=>t[0]===k).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0).map(t=>`<div class="st${t[6]==='m'?' m':''}${t[6]==='d'?' d':''}${sel&&t[2].includes(sel)?' on':''}" style="--pc:${sel?O[sel][1]:'#fff'}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}${t[6]==='d'?' · done':''}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('');
+ return `<section class="sl${sel&&!has(k)?' off':''}" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div><a class="golink" href="${MAINLINK[k][1]}" target="_blank" rel="noopener">${MAINLINK[k][0]} ↗</a>${sel&&!has(k)?`<p class="none">${LBL.none} ${NICE[sel]}</p>`:''}</div></div>
  <p class="why">${s.why}</p>
  <div class="goal"><span>Goal</span>${GOAL[k]}${GOAL2[k]?`<small>${GOAL2[k]}</small>`:''}</div>
  <div class="pair"><div class="panel prob"><h3>The problem</h3><div class="nums">${PN[k].map(x=>`<div><b class="${x[2]}">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
- <div class="panel res"><h3>Expected result</h3><div class="nums">${RS[k].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></div>
+ <div class="panel res"><h3>Expected result</h3><div class="nums">${RS[k].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p class="cost"><b>${LBL.cost}:</b> ${COST[k]}</p></div></div>
  <div class="tl"><h3>Steps</h3><div class="rail"></div>${steps}</div>
  <div class="chips2"><div class="chip2 apv"><b>Approval needed</b>${s.dec.join(' ')}</div><div class="chip2 rk"><b>Risk</b>${s.risk}</div></div>
  <details class="more"><summary>The math behind it</summary><ul>${s.math.concat(s.res).map(x=>`<li>${x}</li>`).join('')}</ul><div class="lnk">${s.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></details></section>`}
@@ -551,6 +568,8 @@ function render(){
  document.getElementById('app').innerHTML=secOverview()+secRoadmap()+secApprovals()+secTeam()+GROUPS.map(g=>`<div class="gsep" id="g-${g[0]}"><span>${g[1]}</span></div>`+g[2].map(secInit).join('')).join('')+secCalendar()+secRhythm();
  if(openCal)document.querySelector('#calendar details').open=true;
  whoBox();
+ const sb=document.getElementById('selbar');
+ if(sel){const ts=T.filter(t=>t[2].includes(sel));const ini=new Set(ts.map(t=>t[0]).filter(x=>S[x]));const hrs=Math.round(ts.filter(t=>t[6]!=='d').reduce((a,t)=>a+t[5]/t[2].length,0));sb.innerHTML=`<div class="in"><span class="av2" style="background:${O[sel][1]}">${INI[sel]}</span><span class="sp">${LBL.showing}:</span><b>${NICE[sel]}</b><span class="sp">${LBL.tasks(ts.length)} · ${LBL.inInit(ini.size)}${hrs?' · ≈ '+hrs+' h':''}</span><a href="#team">${LBL.list} ↓</a><button id="clearsel">${LBL.clear}</button></div>`;document.getElementById('clearsel').onclick=()=>{sel=null;document.getElementById('whosel').value='';render()}}else sb.innerHTML='';
  document.querySelectorAll('section.sl').forEach(s=>obs.observe(s));
  document.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.who?null:b.dataset.who;document.getElementById('whosel').value=sel||'';render();document.getElementById('team').scrollIntoView()});
  try{history.replaceState(null,'',sel?'#who='+sel:location.pathname)}catch(e){}
