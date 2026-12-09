@@ -100,6 +100,9 @@ body.f #who{display:block}
 .ih .when{font-size:14px;color:var(--fg2);font-weight:600}
 .goal{font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:0 0 30px;padding-left:20px;border-left:5px solid var(--c);max-width:900px}
 .goal span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.goal small{display:block;font-size:15px;font-weight:500;color:var(--fg2);margin-top:4px;letter-spacing:0}
+.why{font-size:17px;color:var(--fg2);max-width:900px;margin:-14px 0 24px;line-height:1.45}
+.apc li em{display:block;font-style:normal;font-size:12px;color:var(--fg3);margin-top:3px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
 @media(max-width:900px){.pair{grid-template-columns:1fr}}
 .panel{border-radius:16px;padding:20px 22px}
@@ -416,6 +419,7 @@ const NAVN={mob:'Mobile',geo:'Ads',sets:'Sets',quiz:'Quiz',b2b:'VIGO Pro',coll:'
 const WHEN={mob:['Dec 22','fix live'],geo:['Dec 17','changes live'],sets:['Jan 5','launch'],quiz:['Jan 12','test starts'],b2b:['Jan 11','emails start'],coll:['Feb 2','launch'],srch:['Jan 22','search fixed']};
 const PROB={mob:['0.64% vs 1.01%','phone vs desktop: sessions that buy'],geo:['13% vs 32%','Canadian vs US carts that buy'],sets:['87 of 172','sets cost more than their parts'],quiz:['8 orders','from Meta catalog ads for $4,582'],b2b:['7 orders','B2B since August, all at retail price'],coll:['22.9 · 19.7 · 17.1%','margin left at 3 · 7 · 10% off'],srch:['14%','of site searches find nothing']};
 const GOAL={mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'January ROAS at or above the 4.0× break-even — without a site-wide sale',sets:'At least 10% of door orders in January come with an add-on',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes on the site',b2b:'6 Pro accounts and 3 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
+const GOAL2={mob:'Phone purchases from 0.64% to 0.73% of shopping sessions.',geo:'Canada either converts at least 25% of carts or leaves acquisition campaigns.',sets:'Margin per door order not lower than in December.',quiz:'With at least as many orders as catalog ads.'};
 const PN={
  mob:[['0.64% vs 1.01%','of phone vs desktop shopping sessions buy','bad'],['2.25% vs 3.70%','add to cart — the loss is before the cart','bad'],['217 a month','phone carts that end without a purchase','']],
  geo:[['13% vs 32%','of Canadian vs US carts end in a purchase','bad'],['$277 → $100','Meta Canada: spend → sales','bad'],['4.0×','break-even ROAS at 25.1% margin','']],
@@ -478,7 +482,7 @@ function secApprovals(){
  const by={};APPR.forEach(a=>(by[a[0]]=by[a[0]]||[]).push(a));
  const unl={'Dec 16':'Unblocks sets, Canada, January ads, retargeting, quiz','Dec 23':'Unblocks January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
  return `<section class="sl" id="approvals"><p class="eb">Approvals</p><h2>What we need from VIGO</h2><p class="lead">11 decisions on 4 dates. Each one unblocks the launch after it — if it comes later, the launch moves too.</p>
- <div class="ap">${Object.entries(by).map(([d,list])=>`<div class="apc"><div class="d">${d}</div><div class="u">${unl[d]}</div><ul>${list.map(a=>`<li title="Because: ${a[3].replace(/"/g,'')}"><b>${a[1]}</b><span>${a[2]}</span></li>`).join('')}</ul></div>`).join('')}</div></section>`}
+ <div class="ap">${Object.entries(by).map(([d,list])=>`<div class="apc"><div class="d">${d}</div><div class="u">${unl[d]}</div><ul>${list.map(a=>`<li><b>${a[1]}</b><span>${a[2]}</span><em>Because: ${a[3]}</em></li>`).join('')}</ul></div>`).join('')}</div></section>`}
 function secTeam(){
  const H=loadMap();
  const cards=Object.keys(O).map(k=>{const tot=Math.round(H[k].reduce((a,b)=>a+b,0));const n=T.filter(t=>t[2].includes(k)&&t[6]!=='d').length;
@@ -490,7 +494,8 @@ function whoBox(){const b=document.getElementById('who');if(!b)return;if(!sel){b
 function secInit(k){const s=S[k],[c,cl]=IC[k];
  const steps=T.filter(t=>t[0]===k).sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:0).map(t=>`<div class="st${t[6]==='m'?' m':''}${t[6]==='d'?' d':''}${sel&&t[2].includes(sel)?' on':''}"><div class="dt">${range(t[3],t[4])}</div><div class="dot"></div><div class="tx">${t[1]}${t[6]==='d'?' · done':''}</div><div class="ow">${t[2].map(o=>`<span style="--oc:${O[o][1]}">${SHORTN[o]}</span>`).join('')}</div></div>`).join('');
  return `<section class="sl" id="s-${k}" style="--c:${c};--cl:${cl}"><div class="ih"><div class="n">${s.n}</div><div><h2>${SHORT[k]}</h2><div class="when">${s.dates}</div></div></div>
- <div class="goal"><span>Goal</span>${GOAL[k]}</div>
+ <p class="why">${s.why}</p>
+ <div class="goal"><span>Goal</span>${GOAL[k]}${GOAL2[k]?`<small>${GOAL2[k]}</small>`:''}</div>
  <div class="pair"><div class="panel prob"><h3>The problem</h3><div class="nums">${PN[k].map(x=>`<div><b class="${x[2]}">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
  <div class="panel res"><h3>Expected result</h3><div class="nums">${RS[k].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></div>
  <div class="tl"><h3>Steps</h3><div class="rail"></div>${steps}</div>
