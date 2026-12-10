@@ -304,20 +304,25 @@ const T=[
  ['warm','Review: what to scale',['nastya','vigo'],'2027-02-10','2027-02-10',1,'m'],
  ['srch','Fix: first tap adds the selected variant on mobile product pages',['ihor'],'2026-12-10','2026-12-18',8],
  ['srch','Check the fix on phones (add-to-cart events)',['cro'],'2026-12-17','2026-12-22',4],
- ['geo','Margin after shipping by state — input for Terry’s geography',['nastya'],'2026-12-10','2026-12-12',5],
- ['geo','Request: updated ad geography from Terry — where VIGO sells and ships',['nastya'],'2026-12-10','2026-12-10',1],
- ['geo','Updated ad geography (Terry)',['vigo'],'2026-12-14','2026-12-14',1,'m'],
+ ['geo','Product × state exclusions received from Terry (5 days ahead of the deadline)',['vigo'],'2026-12-09','2026-12-09',0,'d'],
+ ['geo','Review of Terry’s exclusions: 3 model groups, questions, cross-check with our margin data',['nastya'],'2026-12-10','2026-12-10',3,'d'],
+ ['geo','Clarifications from Terry: Alaska and Hawaii, VG6101 and VG6044, sets with VG6094/VG6079',['vigo'],'2026-12-14','2026-12-14',1,'m'],
  ['geo','Offer and budget calendar for ads: December Sale → sets → collections',['nastya','ppc'],'2026-12-10','2026-12-15',4],
- ['geo','Rebuild Google, Meta and Microsoft campaigns on the new geography; brand excluded from PMax',['ppc'],'2026-12-15','2026-12-17',12],
- ['geo','Relaunch live on the new geography (December Sale copy)',['ppc'],'2026-12-18','2026-12-18',0,'m'],
- ['geo','Shopping feed: drop SKUs that cannot ship; finish and size in titles',['ppc','ops'],'2026-12-21','2027-01-08',8],
+ ['geo','Feed labels: no_ads — 16 models; no_west — 25 models (not in WA, OR, MT, ID, CO, NM, UT, WY, DC); east_only — 5 models (only GA, IL, IN, KY, MS, NJ, OH, PA, TN)',['ppc'],'2026-12-11','2026-12-15',4],
+ ['geo','Rebuild: Google — shipping by label in Merchant Center, no PMax split; no_ads excluded from PMax and Shopping; brand excluded from PMax. Microsoft — same exclusions, PMax tROAS 200% → 300%. Meta — 46 models out of catalog sets; traffic, engagement and Canada off',['ppc'],'2026-12-15','2026-12-17',12],
+ ['geo','Relaunch without loss-making product × state pairs (December Sale copy)',['ppc'],'2026-12-18','2026-12-18',0,'m'],
+ ['geo','Shopping feed: finish and size in titles; models that cannot ship stay out of ads',['ppc','ops'],'2026-12-21','2027-01-08',8],
+ ['geo','Warehouses: nearest-warehouse selection and door + base shipped together (31 of 53 cancelled orders would have been profitable)',['ops'],'2026-12-14','2027-01-29',0],
  ['geo','December Sale ends; ads switch to evergreen copy (Jan 1–4)',['ppc'],'2026-12-31','2026-12-31',1,'m'],
+ ['geo','PMax TOP 20%: target ROAS 450% instead of maximise value — 2 weeks after the rebuild',['ppc'],'2027-01-04','2027-01-04',1,'m'],
  ['geo','Sets join as new ads inside the running campaigns (no new campaigns, learning not reset)',['ppc'],'2027-01-05','2027-01-05',0,'m'],
  ['geo','Prospecting: buyer lookalikes; recent buyers excluded',['ppc'],'2027-01-05','2027-01-09',4],
- ['geo','Monthly geography, targeting and offer review',['ppc','nastya'],'2027-02-08','2027-02-08',2,'m'],
+ ['geo','A retailer stops showing on “VIGO” searches from February 1 — watch Brand Search CPC and budget',['ppc'],'2027-02-01','2027-02-08',1],
+ ['geo','Monthly review: geography, targeting, offers; Terry’s exclusions refreshed with new freight rates',['ppc','nastya','vigo'],'2027-02-08','2027-02-08',2,'m'],
 
  ['sets','Price audit: every VIGO set vs its parts bought separately',['nastya'],'2026-12-09','2026-12-14',6],
  ['sets','Approval: set pricing rule; accessories as the add-on; “Sets” menu section',['vigo'],'2026-12-16','2026-12-16',1,'m'],
+ ['sets','Sets with VG6094 and VG6079 doors (loss-making everywhere) — out of ads and off the sets page',['ppc','ihor'],'2026-12-17','2026-12-23',2],
  ['sets','Reprice current sets in Shopify by the approved rule',['ihor','ops'],'2026-12-17','2026-12-23',4],
  ['sets','“Sets” as its own menu section; sets page on Shopify from the prototype',['ihor'],'2026-12-17','2027-01-02',12],
  ['sets','Creative brief for sets (offer, formats, sizes)',['nastya'],'2026-12-17','2026-12-17',2],
@@ -393,18 +398,21 @@ const T=[
  ['run','Monthly results review: plan vs targets',['vigo','nastya'],'2027-03-10','2027-03-10',2,'m']
 ];
 const S={
- geo:{goal:'Ads relaunched on Terry’s updated geography by December 18; January ROAS at or above the 4.0× break-even without a site-wide sale.',n:1,t:'Ads: new geography, targeting and offers',dates:'Geography from Terry Dec 14 · rebuild Dec 15–17 · live Dec 18 · sets added Jan 5',
+ geo:{goal:'Ads relaunched on Terry’s updated geography by December 18; January ROAS at or above the 4.0× break-even without a site-wide sale.',n:1,t:'Ads: new geography, targeting and offers',dates:'Exclusions from Terry Dec 9 · rebuild Dec 15–17 · live Dec 18 · sets added Jan 5',
   why:'Ads should run only where VIGO sells and ships at a margin. Terry is updating the geography; we rebuild the campaigns on it and relaunch before December 20.',
   math:['Reconciled ROAS for September 2 – December 6 is 2.70× against a 4.0× break-even at 25.1% margin; Google ad orders carry 21.9% margin, so 4.6×.',
    'August 1 – November 29: 24 of 51 shower-enclosure orders were fully cancelled, 17 by the team — ads keep selling SKUs that cannot ship.',
-   'The December Sale ends on December 31. January tests whether sales hold without a site-wide discount; compare with September ($92.3K Net Sales) and October ($89.1K in 32 days).'],
+   'The December Sale ends on December 31. January tests whether sales hold without a site-wide discount; compare with September ($92.3K Net Sales) and October ($89.1K in 32 days).',
+   'Ads today (Nov 10 – Dec 9). Google: 3 live campaigns — PMax TOP 20% ($80 a day, limited by budget, 3.8× ROAS in the account vs 4.6× break-even), Brand Search ($50, 10.7×), Shopping “Low performers” ($72, 10.1×); the Medium income test and competitor-audience PMax are already paused. Microsoft: PMax REM at 200% tROAS ($33 a day) — below Microsoft’s ≈ 2.9× break-even — and Brand Search ($20). Meta: remarketing, catalog, traffic, engagement, Canada (August–November data).',
+   'Terry’s exclusions, Dec 9 (freight estimated from the cheapest warehouse): 16 models lose money everywhere (VG6094, VG6079 and VG6094MGCL3478K4) — no ads; 25 models lose money in the West (WA, OR, MT, ID, CO, NM, UT, WY, DC) — not shown there; 5 models pay back only in 9 eastern states. Faucets, sinks and small items — nationwide.',
+   'Warehouses: of 53 freight-cancelled orders, 31 would have been profitable from the nearest warehouse and 15 were split door/base shipments. This is a VIGO operations task; it cuts cancellations more than ad exclusions do.'],
   res:['Google, Meta and Microsoft campaigns rebuilt on the new geography and live from December 18, still with the December Sale copy; evergreen copy from January 1. The sets offer joins on January 5 as new ads in the same campaigns — one change at a time, so we can see what each one does.',
    'Media rules for the first two weeks after the rebuild: no tROAS changes, budget changes of at most 20% at a time, Microsoft imported from Google after the rebuild, every change written in one change log.',
    'Each funded campaign at or above its break-even ROAS: 4.0× at 25.1% margin, 4.6× for Google ad orders.',
    'No ads on SKUs that cannot ship; team cancellations of enclosures → 0.',
    'Offer calendar: to Dec 31 December Sale · Jan 1–4 no promo · Jan 5 – Feb 1 Only at VIGO sets · Feb 2 – Mar 1 finish collections. VIGO Pro is not advertised in January (cold email only); Meta lead forms from February 16.'],
-  dec:['By Dec 14: updated ad geography from Terry — states and regions where VIGO sells and ships.','By Dec 16: January without a site-wide discount; fallback offer starts if Net Sales stay below $2.3K a day for 7 days in a row (80% of the September–October average of $2.9K a day).','By Dec 23: January media split by channel.'],
-  risk:'If the geography comes after December 14, the relaunch slips into the holidays; then it moves to January 2, and the sets launch on January 5 lands on a fresh rebuild.',
+  dec:['By Dec 14: clarifications from Terry — Alaska and Hawaii for doors; VG6101MBCL6074 and VG6044MBCL5276 (losing money in our data, not on the list); sets with VG6094/VG6079; how often the list is refreshed.','By Dec 16: January without a site-wide discount; fallback offer starts if Net Sales stay below $2.3K a day for 7 days in a row (80% of the September–October average of $2.9K a day).','By Dec 23: January media split by channel.'],
+  risk:'If the clarifications come after December 14, we relaunch on December 18 with Terry’s current list and add them on January 4 together with the PMax target ROAS.',
   links:[['Ad payback in the dashboard',L.acq],['Decisions & action plan',L.dec]]},
  warm:{n:2,t:'Win back cold traffic: retargeting by stage and emails',dates:'Retargeting from Dec 21 · emails from Jan 5',
   why:'Most visitors come cold and leave without buying. The base of growth is bringing them back — retargeting by stage and emails — rather than new site features.',
@@ -492,13 +500,14 @@ const S={
   links:[['Ad payback in the dashboard',L.acq]]}
 };
 const APPR=[
- ['Dec 14','Updated ad geography (Terry)','States and regions where VIGO sells and ships; campaigns are rebuilt on it Dec 15–17','Reconciled ROAS 2.70× vs 4.0× break-even; the relaunch has to happen before the holidays','Ads relaunch on Dec 18','Terry'],
+ ['Dec 14','Clarifications to the product × state exclusions','Alaska and Hawaii — exclude doors? VG6101MBCL6074 (−$509) and VG6044MBCL5276 (−$683) lose money in our data but are not on the list; sets with VG6094/VG6079 excluded too; list refreshed monthly','Exclusions arrived Dec 9; they have no AK, HI or GA, and our margin data differs on 2 models','Final rebuild Dec 15–17','Terry'],
  ['Dec 16','Set pricing rule','Set = door + accessories − 10…15% on the accessories; reprice by Dec 23','87 of 172 sets cost more than their parts; −15% keeps ≈ 12.4% margin on the accessory','Sets go live Jan 5','Lenny, Terry'],
  ['Dec 16','Accessories in sets; “Sets” menu section','Yes; drains and hardware first','Pop-up drain is in 102 orders — the most common add-on','Sets page and creatives','Lenny'],
  ['Dec 16','Remarketing by stage from Dec 21','The current Meta remarketing, same budget, split by stage; buyers and service visits excluded','≈ 510 carts a month end without a purchase','Remarketing by stage Dec 21','Lenny'],
  ['Dec 16','January without a site-wide discount','Yes, sets as the offer; fallback offer if Net Sales stay below $2.3K a day for 7 days','Break-even ROAS 4.0×; September–October ≈ $84–92K Net Sales a month without a big sale','Ads from Jan 1','Lenny, Terry'],
  ['Dec 16','Shower door fit quiz test and lead path','Soft launch Jan 12 ($15/day), A/B test Jan 19 – Feb 15 ($25/day per arm); leads to Klaviyo, contractors to the B2B manager','All Meta ads brought 8 tracked orders for $4,582 in Sep–Dec','Quiz build and test','Lenny'],
  ['Dec 16','Calls: call tracking, Salesforce, ads','Call tracking service and its cost; owner — Yuriy; hours calls are answered and who answers; a 60 s+ call = conversion','Calls are invisible today, both in the ad accounts and in Salesforce','Calls with source from Jan 15','Lenny, Terry'],
+ ['Dec 23','AMANDA10 code on coupon sites','Switch off AMANDA10; personal capped codes for influencers','Discountcodes.com touched 25 orders worth $17K without commission, 22 of them with AMANDA10','Fewer discounts to people who would buy anyway','Lenny, Terry'],
  ['Dec 23','Win-back emails','Copy for browse, cart and checkout flows','≈ 510 carts a month end without a purchase','Flows live Jan 5','Lenny'],
  ['Dec 23','January media split by channel','≈ $275 a day, as now: Google ≈ $190, Microsoft ≈ $30, Meta ≈ $55; Meta’s extra comes from Google PMax below break-even','Each campaign at or above its break-even ROAS','January campaigns','Lenny, Terry'],
  ['Dec 23','VIGO Pro terms','Pro 10%, Pro Plus 12% from $10K, Partner personal ≥ 12% margin; prices after sign-in; 90-day price hold; first order: finish samples and jobsite delivery','All 7 B2B orders at retail price; margin 17.1% / 15.3%','Pro page on the site Jan 15','Lenny, Terry'],
@@ -514,7 +523,7 @@ const SHORT={call:'Calls: call tracking, Salesforce and ads',warm:'Win back cold
 const NAVN={call:'Calls',warm:'Win-back',mob:'Mobile',geo:'Ads',sets:'Sets',quiz:'Quiz',b2b:'VIGO Pro',coll:'Collections',srch:'Site fixes'};
 const WHEN={call:['Jan 15','calls in ads'],warm:['Dec 21','retargeting'],mob:['Dec 22','fix live'],geo:['Dec 18','relaunch'],sets:['Jan 5','launch'],quiz:['Jan 12','soft launch'],b2b:['Jan 11','emails start'],coll:['Feb 2','launch'],srch:['Jan 22','search fixed']};
 const PROB={call:['0 calls','tied to an ad source'],warm:['≈ 510 a month','carts end without a purchase'],mob:['0.64% vs 1.01%','phone vs desktop: sessions that buy'],geo:['2.70× vs 4.0×','ad ROAS vs break-even, Sep–Dec'],sets:['87 of 172','sets cost more than their parts'],quiz:['8 orders','from all Meta ads for $4,582'],b2b:['7 orders','B2B since August, all at retail price'],coll:['22.9 · 19.7 · 17.1%','margin left at 3 · 7 · 10% off'],srch:['14%','of site searches find nothing']};
-const GOAL={call:'By January 15 calls from ads and from the site are a conversion in Google and Microsoft and in Salesforce with their source; from February 9 — primary, with value',warm:'Win back at least 5% of abandoned carts — ≈ 25 orders a month',mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'Ads relaunched on Terry’s new geography by December 18; January ROAS ≥ 4.0×',sets:'Average door order value in January above December: ≈ +$8–17',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes into the menu and onto door pages',b2b:'12 Pro accounts and 6 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
+const GOAL={call:'By January 15 calls from ads and from the site are a conversion in Google and Microsoft and in Salesforce with their source; from February 9 — primary, with value',warm:'Win back at least 5% of abandoned carts — ≈ 25 orders a month',mob:'Phone add to cart from 2.25% to 2.6% by January 31',geo:'Ads relaunched on December 18 without loss-making product × state pairs (Terry’s exclusions); January ROAS ≥ 4.0×',sets:'Average door order value in January above December: ≈ +$8–17',quiz:'Quiz beats catalog ads by 25% on cost per add to cart → it goes into the menu and onto door pages',b2b:'12 Pro accounts and 6 first orders by March 3, each at ≥ 12% margin',coll:'+3 pp orders with 2+ products in February, margin per order not lower',srch:'Searches with no results from 14% to 7% by February 26'};
 const GOAL2={call:'Call assets in Google and call extensions in Microsoft — inside current campaigns, no new money; until Feb 9 calls are a secondary conversion so tROAS is not disturbed.',warm:'Retargeting by stage and emails; each audience pays back at ≈ $102 margin per order. This also works for mobile traffic: people browse on the phone and leave without buying — retargeting and emails bring them back on any device.',srch:'Plus: the first Add to cart tap works on mobile (a bug fix, no separate target).',mob:'Phone purchases from 0.64% to 0.73% of shopping sessions.',geo:'Without a site-wide sale, and no ads on SKUs that cannot ship.',sets:'Through the add-on in sets: at least 10% of door orders with an accessory; margin per order not lower.',quiz:'With at least as many orders as catalog ads; every lead lands in Klaviyo with its answers.'};
 const PN={
  call:[['0 calls','tied to ads — neither Google Ads nor Salesforce sees them','bad'],['Online only','ads optimise only for site orders',''],['Jan 11','cold email starts — calls from trade pros must reach the B2B manager','']],
@@ -528,7 +537,7 @@ const PN={
  srch:[['910 of 6,671','searches in 90 days found nothing','bad'],['“6041” → 0','numbers without “VG” not found','bad'],['1.28% vs 0.70%','search sessions buy vs all sessions','']]};
 const RS={
  call:[['Jan 15','calls from ads and the site — a conversion and a Salesforce lead with source'],['Feb 9','calls become a primary conversion with value from Salesforce'],['$0','new money: calls run inside current campaigns']],
- geo:[['From Dec 18','ads run only where VIGO sells and ships'],['ROAS ≥ 4.0×','in January — ads pay for themselves without a sale'],['0','ads on products that cannot ship']],
+ geo:[['From Dec 18','no ads for models where they lose money after freight'],['ROAS ≥ 4.0×','in January — ads pay for themselves without a sale'],['0','ads on products that cannot ship']],
  warm:[['≈ 25 orders a month','for every 5% of abandoned carts we win back'],['≈ $2.6K a month','extra margin at 5%'],['After 4 weeks','we know the real win-back rate and scale what works']],
  quiz:[['A yes or no on Feb 17','does the quiz sell doors better than catalog ads?'],['−25%','cost per add to cart vs catalog ads = the quiz wins'],['Every lead kept','in Klaviyo with its answers, for follow-up emails']],
  sets:[['No set dearer than its parts','after repricing by Dec 23'],['6–11 sets a month','if 10–20% of door orders add an accessory'],['≈ +$8–17','on the average door order (+$480–1,000 accessory sales a month)']],
@@ -541,7 +550,7 @@ const PH={
  call:[['Service, Salesforce','2026-12-10','2026-12-23','p'],['Site, check','2027-01-04','2027-01-14','p'],['Secondary','2027-01-15','2027-02-08','l'],['Primary','2027-02-09','2027-02-26','l'],['Value','2027-02-08','2027-02-08','m']],
  warm:[['Audiences, flows','2026-12-14','2026-12-20','p'],['Retargeting from Dec 21 · emails from Jan 5','2026-12-21','2027-02-26','l'],['Review','2027-02-10','2027-02-10','m']],
  mob:[['Fix','2026-12-10','2026-12-22','p'],['Win back: retargeting + emails','2026-12-22','2027-02-26','l']],
- geo:[['Geography, rebuild','2026-12-10','2026-12-17','p'],['Live on the new geography','2026-12-18','2027-02-08','l'],['Review','2027-02-08','2027-02-08','m']],
+ geo:[['Exclusions, rebuild','2026-12-09','2026-12-17','p'],['Live on the new geography','2026-12-18','2027-02-08','l'],['Review','2027-02-08','2027-02-08','m']],
  sets:[['Reprice, page, creatives','2026-12-09','2027-01-04','p'],['Live','2027-01-05','2027-02-01','l'],['Review','2027-02-03','2027-02-03','m']],
  quiz:[['Plan, build, lead path','2026-12-10','2027-01-09','p'],['Soft','2027-01-12','2027-01-18','l'],['A/B test in Meta','2027-01-19','2027-02-15','l'],['Decision','2027-02-17','2027-02-17','m']],
  b2b:[['Terms, agency, lists','2026-12-10','2027-01-10','p'],['Cold email','2027-01-11','2027-01-31','l'],['Accounts + social','2027-02-01','2027-03-07','l'],['Review','2027-03-03','2027-03-03','m']],
@@ -595,8 +604,8 @@ function secBudget(){
  const R=[['Calls — no new money','Call assets in Google and call extensions in Microsoft run inside the current campaigns, during sales hours only. From Jan 15 calls are a secondary conversion, from Feb 9 primary with value from Salesforce; no budget or tROAS changes for 2 weeks after that.'],
   ['Meta: stop the waste first','Traffic boosts, engagement and Canada campaigns are switched off in the rebuild, Dec 15–17: $842 since August for 3 purchases in the ad account. That ≈ $8 a day goes to catalog ads.'],
   ['Remarketing is not new money','It already runs and is the largest Meta campaign. From Dec 21 the same budget is split by stage, without warranty and order-tracking visitors and without buyers.'],
-  ['Where Meta’s extra $9–15 a day comes from','Google PMax campaigns below break-even after the rebuild, first “Medium income tROAS 400%” (1.6× account ROAS). Brand terms are excluded from PMax; Brand Search stays at its budget.'],
-  ['Microsoft is held, not cut','Best return in the last 5 weeks: $1.29 of margin per $1. +$10 a day only if it loses more than 10% of impressions to budget.'],
+  ['Where Meta’s extra $9–15 a day comes from','From PMax TOP 20%: 3.8× ROAS in the account vs 4.6× break-even, so its budget is not raised even though Google says “limited by budget”; from Jan 4 — 450% target ROAS. Shopping “Low performers” (10× in the account) and Brand Search are held. Brand terms are excluded from PMax.'],
+  ['Microsoft is held, not cut','Best return in the last 5 weeks: $1.29 of margin per $1. In the rebuild PMax tROAS goes from 200% to 300% — 200% is below Microsoft’s ≈ 2.9× break-even. +$10 a day only if it loses more than 10% of impressions to budget.'],
   ['How we change budgets','No tROAS changes for 2 weeks after the rebuild; at most ±20% at a time; review every Monday; a campaign below its break-even for 2 weeks with $300+ spend gets −20%.']];
  return `<section class="sl" id="budget"><p class="eb">Offer and budget</p><h2>What we advertise, and what it costs</h2><p class="lead">The budget stays at today’s pace, ≈ $275 a day. Inside it, ≈ $9–15 a day moves from Google campaigns below break-even to Meta for the quiz test and B2B lead forms; Microsoft, the best channel, is held.</p>
  <div class="tw"><table class="bud"><thead><tr><th>Month</th><th>Offer in ads</th><th>Google</th><th>Microsoft</th><th>Meta</th><th>What Meta pays for</th><th>Total</th><th>Pace</th></tr></thead><tbody><tr class="nowr"><td><b>${now[0]}</b></td><td>${now[1]}</td><td>${now[2]} a day</td><td>${now[3]} a day</td><td>${now[4]} a day</td><td>${now[5]}</td><td><b>${now[6]} a day</b></td><td>${now[7]}</td></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b>${r[4]}</b></td><td>${r[5]}</td><td><b>${r[6]}</b></td><td>${r[7]}</td></tr>`).join('')}</tbody></table></div>
@@ -606,8 +615,8 @@ function secBudget(){
  <p class="note">Each launch gets a week before the next one, so we can see what it did. Exceptions: remarketing on Dec 21 (same campaign and budget, only split by stage) and calls on Jan 15 (Google and Microsoft, while the quiz soft launch is on Meta). Emails, the site and B2B cold email run separately and do not touch the ad accounts.</p></section>`}
 function secApprovals(){
  const by={};APPR.forEach(a=>(by[a[0]]=by[a[0]]||[]).push(a));
- const unl={'Dec 14':'Unblocks the ads relaunch on Dec 18','Dec 16':'Unblocks retargeting, sets, January offer, quiz, calls','Dec 23':'Unblocks win-back emails, January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
- return `<section class="sl" id="approvals"><p class="eb">Approvals</p><h2>What we need from VIGO</h2><p class="lead">13 decisions on 5 dates. Each one unblocks the launch after it — if it comes later, the launch moves too.</p>
+ const unl={'Dec 14':'Finalises the Dec 15–17 rebuild','Dec 16':'Unblocks retargeting, sets, January offer, quiz, calls','Dec 23':'Unblocks win-back emails, January budget, B2B, cold email','Jan 13':'Unblocks collections on Feb 2','Jan 27':'Unblocks Pro accounts'};
+ return `<section class="sl" id="approvals"><p class="eb">Approvals</p><h2>What we need from VIGO</h2><p class="lead">14 decisions on 5 dates. Each one unblocks the launch after it — if it comes later, the launch moves too.</p>
  <div class="ap">${Object.entries(by).map(([d,list])=>`<div class="apc"><div class="d">${d}</div><div class="u">${unl[d]}</div><ul>${list.map(a=>`<li><b>${a[1]}</b><span>${a[2]}</span><em>Because: ${a[3]}</em></li>`).join('')}</ul></div>`).join('')}</div></section>`}
 function secTeam(){
  const H=loadMap();
