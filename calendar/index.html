@@ -247,6 +247,7 @@ details.big[open]>summary{margin-bottom:20px}
 .rh b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
 .rh span{font-size:14px;color:var(--fg2)}
 @media print{.top{display:none}section.sl{break-after:page;box-shadow:none}details{display:block}}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 26px}.mg div{background:var(--bg2,#f4f5f7);border-radius:14px;padding:14px 16px}.mg b{display:block;font-size:15px;margin-bottom:4px}.mg span{font-size:13.5px;color:var(--fg2,#4a4f57);line-height:1.45}.mgl{font-size:17px;font-weight:700;margin:6px 0 0}@media(max-width:760px){.mg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -623,6 +624,7 @@ function loadMap(){const H={};Object.keys(O).forEach(k=>H[k]=weeks.map(()=>0));
 function secOverview(){
  const rows=GROUPS.map(g=>`<div class="gh">${g[1]}</div>`+g[2].map(k=>{const s=S[k],[c]=IC[k];return `<a class="it${sel&&!has(k)?' off':''}" href="#s-${k}" style="--c:${c}"><div class="n">${s.n}</div><div class="tt">${SHORT[k]}${has(k)?`<span class="cnt" style="background:${O[sel][1]}">${LBL.tasks(cntT(k))}</span>`:''}</div><div class="pn"><b>${PROB[k][0]}</b><span>${PROB[k][1]}</span></div><div class="gl">${GOAL[k]}</div><div class="wh">${WHEN[k][0]}<span>${WHEN[k][1]}</span></div></a>`}).join('')).join('');
  return `<section class="sl" id="overview"><p class="eb">VIGO · December 2026 – February 2027</p><h1>Marketing activities calendar</h1>
+ <p class="mgl">Main goal: VIGO marketing earns a profit, not just sales.</p><div class="mg"><div><b>1. Ads pay for themselves</b><span>ROAS from 2.70× to 4.0× or more in January, with no bigger budget; no ads where VIGO loses money.</span></div><div><b>2. More from every buyer</b><span>Win back at least 5% of abandoned carts (≈ 25 orders a month); bigger orders with sets and collections at the same margin.</span></div><div><b>3. New sales without extra ad spend</b><span>The quiz, VIGO Pro for contractors (12 accounts and 6 orders by March 3), calls and email working with the ads.</span></div></div>
  <div class="list"><div class="hd"><div>#</div><div>Initiative</div><div>The problem</div><div>Goal</div><div>When</div></div>${rows}</div></section>`}
 function secRoadmap(){
  const ms=[['December','2026-12-07','2027-01-01'],['January','2027-01-01','2027-02-01'],['February','2027-02-01','2027-03-01'],['March','2027-03-01','2027-03-29']];
