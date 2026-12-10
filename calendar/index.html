@@ -375,11 +375,14 @@ const T=[
  ['coll','Result review',['nastya','vigo'],'2027-03-03','2027-03-03',2,'m'],
 
  ['srch','Search data + letter to Ihor',['nastya'],'2026-12-09','2026-12-09',3,'d'],
- ['srch','Answers: Search Console access or 404 list; who does what',['ihor'],'2026-12-10','2026-12-16',2],
- ['srch','List of discontinued models with a replacement for each',['ops'],'2026-12-17','2027-01-08',6],
- ['srch','301 redirects from old product URLs (Shopify URL redirects, CSV)',['ihor'],'2027-01-11','2027-01-22',8],
- ['srch','Search: numbers without “VG”, synonyms, no-results block',['cro'],'2027-01-11','2027-01-22',8],
- ['srch','Parts and support page with search by model number',['ihor','ops'],'2027-02-01','2027-02-26',16],
+ ['srch','Ihor answered: Search Console access granted; search without “VG” is a theme-code change; discontinued product pages are removed right away',['ihor'],'2026-12-10','2026-12-10',1,'d'],
+ ['srch','Search Console: 404s and clicks on old product URLs, model-number queries — do redirects pay off',['nastya'],'2026-12-11','2026-12-16',3],
+ ['srch','Hour estimates: search without “VG”, synonyms, no-results block',['ihor'],'2026-12-11','2026-12-16',1],
+ ['srch','Template to VIGO; list of discontinued models with a replacement for each (basis for synonyms and redirects)',['nastya','ops'],'2026-12-17','2027-01-08',6],
+ ['srch','Collections and best-sellers for the no-results block (from Shopify sales)',['nastya'],'2027-01-05','2027-01-08',1],
+ ['srch','Search in theme code: numbers without “VG”, synonyms from the list, no-results block',['ihor'],'2027-01-11','2027-01-22',8],
+ ['srch','301 redirects from old product URLs — only if Search Console shows traffic to them',['ihor'],'2027-01-18','2027-01-22',4],
+ ['srch','Parts and support page: separate project (≈ a month of Ihor’s work) — decide with VIGO whether and when',['vigo'],'2027-02-01','2027-02-01',1,'m'],
  ['srch','Check: share of searches with no results',['nastya'],'2027-02-23','2027-02-23',1,'m'],
  ['call','Current call setup: numbers on the site, who answers, Salesforce access; confirm the owner — Yuriy',['nastya'],'2026-12-10','2026-12-11',2],
  ['call','Call tracking service + Salesforce integration: call → lead or contact with source, UTM and page',['yuriy'],'2026-12-14','2026-12-23',10],
@@ -487,9 +490,9 @@ const S={
   math:['910 of 6,671 searches in 90 days found nothing (14%, ≈ 300 a month); 77% are model or SKU numbers, ≈ 9% discontinued names (Aylesbury, Palazzo, Ferrara …).',
    '“vg6041” finds 77 products, “6041” finds 0 — numbers without the prefix are not searchable.',
    'Sessions with a search buy at 1.28% vs 0.70% for all sessions (September 8 – December 6).'],
-  res:['No-results share from 14% to 7% or less within 30 days of the change.','≈ 150 more searches a month with results × 1.28% ≈ 2 orders, ≈ $800 sales, ≈ $200 margin a month. Main value: owners of older models find parts and a replacement; old URLs keep their search traffic.'],
-  dec:['By Jan 8: list of discontinued models with replacements; who writes the parts and support page (VIGO). Ihor builds it.'],
-  risk:'Redirects depend on VIGO’s list of discontinued models and replacements.',
+  res:['No-results share from 14% to 7% or less within 30 days of the change.','≈ 150 more searches a month with results × 1.28% ≈ 2 orders, ≈ $800 sales, ≈ $200 margin a month. Main value: owners of older models find a replacement by model number; old URLs keep their Google traffic if redirects are needed.'],
+  dec:['By Jan 8: list of discontinued models with replacements (VIGO). Ihor builds search in theme code (numbers without “VG” are a code change, not a Search & Discovery setting).','Redirects only if Search Console shows clicks to old product URLs. Parts and support page is a separate project (≈ a month of Ihor’s work) — VIGO decides whether and when.'],
+  risk:'Discontinued product pages are removed right away, so redirects help only visitors from Google, old links and emails. Synonyms and redirects depend on VIGO’s list.',
   links:[['Shopify: searches with no results',L.srch]]},
  call:{n:8,t:'Calls: call tracking, Salesforce and ads',dates:'Service and Salesforce Dec 14–23 · site Jan 4–8 · calls in ads Jan 15 · primary conversion Feb 9',
   why:'',
@@ -551,7 +554,7 @@ const RS={
  coll:[['+3 pp','more orders with 2+ products in February'],['Same or higher','margin per order'],['Mar 3','extend to all finishes, or stop']],
  b2b:[['12 accounts · 6 orders','by March 3: 3% replies → 40% accounts → 50% orders'],['≈ $9K sales','≈ $1.5K margin in the first 60 days'],['≥ 12%','margin on every B2B order']],
  srch:[['≤ 7%','of searches find nothing (now 14%)'],['≈ 2 orders a month','≈ $800 sales from searches that now find products'],['Mobile cart works','the first Add to cart tap adds the product']]};
-const COST={call:'no new ad budget — call assets inside current campaigns; call tracking service — cost to approve on Dec 16.',geo:'no extra budget — current campaigns are rebuilt.',warm:'no new money — the current Meta remarketing (≈ $500 a month) is split by stage; emails have no media cost.',quiz:'≈ $1,500 over January 12 – February 15 for both arms (soft launch $105 + A/B test $1,400); the quiz itself adds ≈ $805, the catalog arm is normal prospecting — see Offer and budget.',sets:'accessories 10–15% cheaper inside a set.',coll:'3% / 7% / 10% off the 2nd, 3rd and 4th+ item only.',b2b:'agency fee (to agree), up to 12% trade discount, Meta lead forms ≈ $15 a day from Feb 16 (≈ $420 for 4 weeks).',srch:'site work by Ihor and CRO; no media budget.'};
+const COST={call:'no new ad budget — call assets inside current campaigns; call tracking service — cost to approve on Dec 16.',geo:'no extra budget — current campaigns are rebuilt.',warm:'no new money — the current Meta remarketing (≈ $500 a month) is split by stage; emails have no media cost.',quiz:'≈ $1,500 over January 12 – February 15 for both arms (soft launch $105 + A/B test $1,400); the quiz itself adds ≈ $805, the catalog arm is normal prospecting — see Offer and budget.',sets:'accessories 10–15% cheaper inside a set.',coll:'3% / 7% / 10% off the 2nd, 3rd and 4th+ item only.',b2b:'agency fee (to agree), up to 12% trade discount, Meta lead forms ≈ $15 a day from Feb 16 (≈ $420 for 4 weeks).',srch:'site work by Ihor; no media budget.'};
 const LBL={showing:'Highlighted',tasks:n=>n+(n===1?' task':' tasks'),inInit:n=>'in '+n+(n===1?' initiative':' initiatives'),clear:'Show everyone ✕',list:'Full task list',none:'No tasks for',cost:'Cost'};
 const PH={
  call:[['Service, Salesforce','2026-12-10','2026-12-23','p'],['Site, check','2027-01-04','2027-01-14','p'],['Secondary','2027-01-15','2027-02-08','l'],['Primary','2027-02-09','2027-02-26','l'],['Value','2027-02-08','2027-02-08','m']],
@@ -562,7 +565,7 @@ const PH={
  quiz:[['Plan, build, lead path','2026-12-10','2027-01-09','p'],['Soft','2027-01-12','2027-01-18','l'],['A/B test in Meta','2027-01-19','2027-02-15','l'],['Decision','2027-02-17','2027-02-17','m']],
  b2b:[['Terms, agency, lists','2026-12-10','2027-01-10','p'],['Cold email','2027-01-11','2027-01-31','l'],['Accounts + social','2027-02-01','2027-03-07','l'],['Review','2027-03-03','2027-03-03','m']],
  coll:[['Pages, discount, creatives','2027-01-05','2027-02-01','p'],['Live','2027-02-02','2027-03-01','l'],['Review','2027-03-03','2027-03-03','m']],
- srch:[['Mobile fix','2026-12-10','2026-12-22','l'],['Answers, model list','2026-12-23','2027-01-08','p'],['Redirects','2027-01-11','2027-01-22','l'],['Parts page','2027-02-01','2027-02-26','l']]};
+ srch:[['Mobile fix','2026-12-10','2026-12-22','l'],['Model list','2026-12-23','2027-01-08','p'],['Search in theme code','2027-01-11','2027-01-22','l'],['Parts page: VIGO decides','2027-02-01','2027-02-01','m']]};
 const OFFERS=[['December Sale','2026-12-07','2026-12-31','#5c636e'],['','2027-01-01','2027-01-04','#b9bec6'],['Only at VIGO sets','2027-01-05','2027-02-01','#1c7ed6'],['Finish collections 3/7/10%','2027-02-02','2027-03-01','#c2255c']];
 const PAGES=[
  ['Only at VIGO sets','January offer, Shop the Look','#1c7ed6',L.sets],
