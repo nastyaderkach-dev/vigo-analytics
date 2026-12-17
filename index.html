@@ -459,6 +459,7 @@ function finance(){
 }
 
 /* ---------- 3. Acquisition ---------- */
+const KL={"aug": [24000, 19.69], "sep": [35200, 27.71], "oct": [19000, 16.12], "n1": [3350, 14.1], "n2": [6500, 20.48], "n3": [7710, 22.8], "n4": [11800, 30.29], "n5": [8710, 30.49], "n6": [9430, 17.92]};function klv(k){const ks=k==='all'?KEYS.filter(q=>q!=='all'&&q!=='aug'):[k];return ks.reduce((a,q)=>a+(KL[q]?KL[q][0]:0),0)}
 function emailCh(k){const ks=k==='all'?KEYS.filter(q=>q!=='all'&&q!=='aug'):[k];let o=0,v=0;ks.forEach(q=>{const e=(P[q].ch||[]).find(c=>c.name==='Email');if(e){o+=e.orders;v+=e.value}});return {o,v}}
 function custTable(tsp){const P0=P.all;return `<div class="tw" style="margin-top:12px"><table><thead><tr><th>New customers from ads · Sep 2 – Dec 13</th><th>New customers</th><th>Spend</th><th>CAC</th><th>Their 1st-order margin<span class="s">actual, cost model</span></th><th>Difference per customer</th></tr></thead><tbody>
 ${Object.keys(CHN).map(c=>{const n=NCH[c],sp=P0.ads[c].spend,cac=sp/n[0],d=n[1]-cac;return `<tr><td>${CHN[c]}</td><td>${n[0]}</td><td>${usd(sp)}</td><td>${usd(cac)}</td><td>${usd(n[1])}</td><td class="${d>=0?'up':'down'}">${d>=0?'+':'−'}${usd(Math.abs(d))}</td></tr>`}).join('')}
@@ -499,7 +500,7 @@ function acq(){
     const tsp=Object.values(p.ads).reduce((a,c)=>a+c.spend,0),tv=Object.values(p.ads).reduce((a,c)=>a+c.value,0),to=Object.values(p.ads).reduce((a,c)=>a+c.orders,0);
     const tr=tv/tsp;
     s2=`<div class="tw"><table><thead><tr><th>Channel · ${state.k==='all'?'Sep 2 – Dec 13':p.long}</th><th>Spend</th><th>Orders<span class="s">reconciled</span></th><th>Order value<span class="s">reconciled</span></th><th>ROAS<span class="s">Shopify + GA4</span></th><th>Modelled ROMI<span class="s">at 25% margin</span></th><th>Account claims<span class="s">own window, for tuning only</span></th></tr></thead><tbody>${rows}
-      <tr class="tot"><td>All paid</td><td>${usd(tsp)}</td><td>${to}</td><td>${usd(tv)}</td><td>${roasPill(tr,be)}</td><td>${((tv*0.25-tsp)/tsp*100).toFixed(0)}%</td><td><span class="s">not summed: one purchase can sit in several accounts</span></td></tr>${(()=>{const em=emailCh(state.k);const kl=(state.k==='all'||['n1','n2','n3','n4'].includes(state.k))?'Klaviyo, November: $34.5K<span class="s">own attribution — not comparable with Shopify</span>':'—';return `<tr class="sub"><td>Email (Klaviyo)<span class="s">not media: no ad spend · last visit in Shopify</span></td><td>—</td><td>${em.o}</td><td>${usd(em.v)}</td><td>—</td><td>—</td><td>${kl}</td></tr>`})()}</tbody></table></div>${state.k==='all'?custTable(tsp):''}
+      <tr class="tot"><td>All paid</td><td>${usd(tsp)}</td><td>${to}</td><td>${usd(tv)}</td><td>${roasPill(tr,be)}</td><td>${((tv*0.25-tsp)/tsp*100).toFixed(0)}%</td><td><span class="s">not summed: one purchase can sit in several accounts</span></td></tr>${(()=>{const em=emailCh(state.k);const kl=`Klaviyo: $${(klv(state.k)/1000).toFixed(1)}K<span class="s">own attribution — not comparable with Shopify</span>`;return `<tr class="sub"><td>Email (Klaviyo)<span class="s">not media: no ad spend · last visit in Shopify</span></td><td>—</td><td>${em.o}</td><td>${usd(em.v)}</td><td>—</td><td>—</td><td>${kl}</td></tr>`})()}</tbody></table></div>${state.k==='all'?custTable(tsp):''}
       <div class="grid4" style="margin-top:12px">
         <div class="kpi"><div class="l">Break-even ROAS</div><div class="t">base ${pct(BE_BASE)} margin / per-shipment alternative ${pct(BE_ALT)}</div><div class="v">${x(be,1)}<small>/ ${x(beA,1)}</small></div><div class="f">Ad orders by channel, Sep 2 – Dec 13: Microsoft ${pct(M.ms_m,0)} margin → ${x(1/M.ms_m,1)}; Google ${pct(M.g_m,0)} → ${x(1/M.g_m,1)}; Meta — 8 orders, too few</div></div>
         <div class="kpi"><div class="l">New customers from ads</div><div class="t">first non-cancelled order, reconciled channel</div><div class="v">${p.newc_ads}<small>of ${p.newc} new</small></div><div class="f">${p.newc_ads<20?'small sample — read as a direction, not a result':'channel split only for the whole period'}</div></div>
@@ -547,6 +548,8 @@ function acq(){
      {l:'Orders with the last visit from email',s:'Shopify; an order a GA4 ad click also claims stays with the ad',f:(o,k)=>emailCh(k).o},
      {l:'Their order sales',f:(o,k)=>usd(emailCh(k).v),cls:'sub'},
      {l:'Share of order sales',f:(o,k)=>pct(emailCh(k).v/(k==='all'?KEYS.filter(q=>q!=='all'&&q!=='aug').reduce((a,q)=>a+P[q].base,0):o.base),1),cls:'sub'},
+     {l:'Klaviyo’s own attributed revenue',s:'Klaviyo attribution: an order after an email open or click — not comparable with Shopify',f:(o,k)=>'$'+(klv(k)/1000).toFixed(1)+'K'},
+     {l:'Share of revenue Klaviyo tracks',f:(o,k)=>k==='all'?'—':(KL[k]?KL[k][1].toFixed(1)+'%':'—'),cls:'sub'},
      {h:'New customers from ads'},
      {l:'New customers from ads',f:(o,k)=>k==='aug'?'—':o.newc_ads},
      {l:'CAC',f:(o,k)=>k==='aug'?'—':usd(adsSum(o,'spend')/o.newc_ads)},
