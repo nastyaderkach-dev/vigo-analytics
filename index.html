@@ -96,7 +96,7 @@ table.txt td,table.txt th{text-align:left}
 .hide{display:none}
 .perline{margin:-2px 0 10px}.per{display:inline-block;font-size:11.5px;color:var(--fg2);background:var(--grey-l);border-radius:6px;padding:2px 8px}
 .plan{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}.plan h3{margin:0 0 6px;font-size:14px}.plan td:first-child{width:200px;color:var(--fg2);font-weight:600;font-size:12.5px}
-details.recon{margin-top:10px;font-size:12.5px}details.recon summary{cursor:pointer;color:var(--blue)}
+details.fold>summary{cursor:pointer;list-style:none}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary h2:after,details.fold>summary .fh:after{content:'  ▸ show';font-weight:400;font-size:12px;color:var(--blue)}details.fold[open]>summary h2:after,details.fold[open]>summary .fh:after{content:'  ▾ hide'}html[lang=ru] details.fold>summary h2:after,html[lang=ru] details.fold>summary .fh:after{content:'  ▸ показать'}html[lang=ru] details.fold[open]>summary h2:after,html[lang=ru] details.fold[open]>summary .fh:after{content:'  ▾ свернуть'}details.fold>summary .fh{font-size:13.5px;font-weight:700;margin:16px 0 6px;display:block}details.recon{margin-top:10px;font-size:12.5px}details.recon summary{cursor:pointer;color:var(--blue)}
 .say{font-size:13.5px;margin:2px 0 12px;color:var(--fg)}
 th.selcol,td.selcol{background:#eef2fd}
 table.ser td,table.ser th{min-width:78px}
@@ -274,7 +274,7 @@ function overview(){
   const t5=`<div class="tw"><table><thead><tr><th>Shopify sessions · ${p.long}</th><th>Phone</th>${q?'<th>Δ</th>':''}<th>Desktop</th>${q?'<th>Δ</th>':''}<th>Whole site</th>${q?'<th>Δ</th>':''}</tr></thead><tbody>
     ${cnt('Sessions',0)}${rate('Session → cart',1,0)}${cnt('Sessions with add to cart',1)}${rate('Cart → checkout',2,1)}${cnt('Sessions with checkout',2)}${rate('Checkout → purchase',3,2)}${cnt('Sessions with a purchase',3)}${rate('Session → purchase',3,0)}
     <tr class="sub"><td>Same funnel by product category × device</td><td colspan="${q?6:3}" style="text-align:left">${NA} — Shopify sessions carry no product category; needs landing-page or product-view events</td></tr>
-    <tr class="sub"><td>Affected product pages: add-to-cart attempts → successful adds</td><td colspan="${q?6:3}" style="text-align:left">${NA} — events not set up yet</td></tr></tbody></table></div>
+</tbody></table></div>
     <p class="note">Unit: Shopify sessions (whole site incl. tablets). Not comparable with the ${int(p.orders)} D2C orders in table 1, which include Shop app and manual orders.</p>`;
   const sd=SD[k];
   const chs=['Direct','Search'];
@@ -285,7 +285,7 @@ function overview(){
     <p class="note">Shopify sessions (human, excl. China) by device and referrer source, the same filter as the table above. Social, email and paid-tagged sources are left out: too few sessions (under 5% of the total). If phone trails desktop inside the same source, the gap is not explained by a different traffic mix.</p>`;
   const s5=`${p.label}: ${pct(ph[1]/ph[0])} of phone sessions added to cart vs ${pct(dk[1]/dk[0])} on desktop; after checkout started, ${pct(ph[3]/ph[2])} of phone sessions and ${pct(dk[3]/dk[2])} of desktop sessions purchased.`;
   const c100=(o)=>[o.base,-(o.base-o.mbm),o.mbm,-(o.mkt),o.after];
-  const L100=['Order sales of the period (model)','Costs counted before marketing<span class="s">product, shipping, pick &amp; pack, fees, less customer-paid shipping</span>','<b>Margin before marketing</b>','Google, Meta, Microsoft and CJ commissions','<b>Left after counted marketing</b>'];
+  const L100=['Order sales of the period (model)','Costs counted before marketing<span class="s">product, shipping, pick &amp; pack, fees, less customer-paid shipping</span>','<b>Margin before marketing</b>','Media (Google, Microsoft, Meta, Shop Campaigns) and CJ commissions','<b>Left after counted marketing</b>'];
   const f100=(v,b)=>`${v<0?'−':''}$${Math.abs(v/b*100).toFixed(2)}`;
   const t1b=`<h3 class="h3">Out of every $100 of the period’s order sales</h3><div class="tw"><table><thead><tr><th>${p.long}</th><th>$</th><th>Per $100</th>${q?`<th>Per $100 · ${q.label}</th>`:''}</tr></thead><tbody>
     ${c100(p).map((v,i)=>`<tr class="${i===2||i===4?'tot':''}"><td>${L100[i]}</td><td>${v<0?'−':''}${$(Math.abs(v))}</td><td>${f100(v,p.base)}</td>${q?`<td>${f100(c100(q)[i],q.base)}</td>`:''}</tr>`).join('')}</tbody></table></div>
@@ -300,7 +300,7 @@ function overview(){
    <div class="grid4">
     ${kp('Shopify Net Sales',usd(p.net),`${int(p.orders)} D2C orders`,q?`${dUsd(p.net,q.net)} ${vs}`:'')}
     ${kp('Left after counted marketing',usd(p.after),`${pct(p.after/p.base)} of order sales; before salaries, storage and agency fees`,q?`${dUsd(p.after,q.after)} ${vs}`:'')}
-    ${kp('Ad ROAS, reconciled',roas==null?'—':roas.toFixed(2)+'×',roas==null?'no reconciled ad data for this period':`$${(aV/1000).toFixed(1)}K of ad orders from ${usd(aSp)} of media${k==='all'?' · September 2 – December 13':''}`,roas==null?'':`<span class="${roas>=1/BE_BASE?'up':'down'}">break-even ${x(1/BE_BASE,1)} — ${roas>=1/BE_BASE?'above':'below'}</span>`)}
+    ${kp('Ad ROAS and ROMI, reconciled',roas==null?'—':roas.toFixed(2)+'×'+(()=>{const z=X2.POAS[k]?Object.values(X2.POAS[k]):null;if(!z)return '';const m=z.reduce((a,c)=>a+c.m,0),sp=z.reduce((a,c)=>a+c.spend,0);return ` <small class="${m>=sp?'up':'down'}">ROMI ${m>=sp?'+':''}${((m-sp)/sp*100).toFixed(0)}%</small>`})(),roas==null?'no reconciled ad data for this period':`$${(aV/1000).toFixed(1)}K of ad orders from ${usd(aSp)} of media${k==='all'?' · September 2 – December 13':''}`,roas==null?'':`<span class="${roas>=1/BE_BASE?'up':'down'}">break-even ${x(1/BE_BASE,1)} — ${roas>=1/BE_BASE?'above':'below'}</span>`)}
     ${kp('Refunds processed',usd(p.refund_total),`${int(p.refund_n)} refunds, incl. tax and shipping`,'')}
    </div>
    <div class="keyt">${k!=='all'&&REASONS[k]?REASONS[k].map(r=>`<p><b>${r[0]}.</b> ${r[1]}</p>`).join('')+'<p class="gl" style="margin-top:4px"><b>Whole period</b></p>':''}<p><b>Ads do not pay back yet over the whole period.</b> September 2 – December 13: reconciled ROAS ${(P.all.ads?Object.values(P.all.ads).reduce((x,a)=>x+a.value,0)/Object.values(P.all.ads).reduce((x,a)=>x+a.spend,0):0).toFixed(2)}× against a ${x(1/BE_BASE,1)} break-even. Black Friday week and both December Sale weeks were above it; December Sale week 2 was the best week of the period.</p>
@@ -310,8 +310,7 @@ function overview(){
   return key+sec(1,'Sales &amp; Contribution Margin',per(pw),t1+t1b,s1,'finance')
    +sec(2,'Refunds, Returns &amp; Cancellations',per(pw,'refunds by processing date; cancellations by order date'),t2+t2b,s2,'returns')
    +sec(3,'Shipping &amp; Fulfilment',per(p.long,'VIGO rate model, not carrier invoices'),t3,s3,'shipping')
-   +sec(4,'Marketing Payback &amp; CAC',per(k==='all'?'chain: August 1 – December 13 · channel payback: September 2 – December 13':p.long),t4a+t4,s4,'marketing')
-   +sec(5,'Site Conversion by Device',per(pw),t5+t5b,s5,'conversion');
+   +sec(4,'Marketing Payback &amp; CAC',per(k==='all'?'chain: August 1 – December 13 · channel payback: September 2 – December 13':p.long),t4a+t4,s4,'marketing');
 }
 function chart(){
   const ks=KEYS.slice(0,-1),W=900,H=250,pl=56,pr=10,pt=14,pb=40;
@@ -351,7 +350,7 @@ function convTable(p){
   const cr=(l,a,b)=>{const d=a===3&&b===0?2:1;return `<tr class="tot"><td>${l}</td><td>${pct(ph[a]/ph[b],d)}</td><td>${pct(dk[a]/dk[b],d)}</td><td>${pct(al[a]/al[b],d)}</td></tr>`};
   return `<div class="tw"><table><thead><tr><th>Step · ${p.long}</th><th>Phone</th><th>Desktop</th><th>Whole site, incl. tablets</th></tr></thead><tbody>
     ${fr('Sessions',0)}${fr('Sessions with add to cart',1)}${cr('Session → cart',1,0)}${fr('Sessions with checkout started',2)}${cr('Cart → checkout',2,1)}${fr('Sessions with a purchase',3)}${cr('Checkout → purchase',3,2)}${cr('Session → purchase',3,0)}
-    <tr class="sub"><td>Affected product pages: sessions → add-to-cart attempt → successful add</td><td colspan="3" style="text-align:left"><span class="pill p-n">needs the blocked / successful add-to-cart events</span> — this row will show the effect of the mobile fix</td></tr></tbody></table></div>`;
+</tbody></table></div>`;
 }
 /* ---------- 2. Finance ---------- */
 function finSeries(){
@@ -469,9 +468,9 @@ function adsMix(){const S=X2.SELL,nm={google:'Google Ads',microsoft:'Microsoft A
   return `<h3 class="h3">What ads sell · September 2 – December 13, reconciled orders</h3><div class="tw"><table><thead><tr><th>Channel</th><th>Orders</th><th>Average order<span class="s">at checkout</span></th><th>LTL share of product sales</th><th>Top groups</th><th>Margin before marketing</th></tr></thead><tbody>
   ${Object.keys(nm).map(c=>{const z=S[c];return `<tr class="${c==='other'?'sub':''}"><td>${nm[c]}</td><td>${z.orders}</td><td>${usd(z.aov)}</td><td>${pct(z.ltl,0)}</td><td>${z.top.map(t=>`${t[0]} ${pct(t[1],0)}`).join(' · ')}</td><td>${usd(z.m)}<span class="s">${pct(z.m/z.sales)}</span></td></tr>`}).join('')}</tbody></table></div>
   <p class="note">Google leans on shower doors with $300 freight and earns the lowest margin per dollar of sales; a bid on revenue pushes it there. Cancelled before shipping, same window: orders from ads ${cn.ads.canc} of ${cn.ads.orders} (${pct(cn.ads.canc/cn.ads.orders)}), all other orders ${cn.other.canc} of ${cn.other.orders} (${pct(cn.other.canc/cn.other.orders)}) — ad customers do not cancel more.</p>`}
-function ltvTable(){const nm={aug:'August',sep:'September',oct:'October*',nov:'November 2–29'};const cell=(z,n)=>z?`${pct(z.rep/z.elig)}<span class="s">${z.rep} of ${z.elig} · ${usd(z.m/z.elig)} margin per customer</span>`:'<span class="s">window not closed</span>';
+function ltvTable(){const nm={aug:'August',sep:'September',oct:'October*',nov:'November 2–29'};const cell=(z,n)=>z?`${pct(z.rep/z.elig)}<span class="s">${z.rep} of ${z.elig} · ${usd(z.m/z.elig)} margin per customer</span>`:`<span class="s">too early: ${n} days have not passed yet</span>`;
   return `<div class="tw"><table><thead><tr><th>New customers by month of first order</th><th>Kept the first order</th><th>Bought again within 30 days</th><th>… 60 days</th><th>… 90 days</th></tr></thead><tbody>
-  ${Object.keys(nm).map(k=>{const z=LTV[k];return `<tr><td>${nm[k]}</td><td>${z.n}</td><td>${cell(z[30])}</td><td>${cell(z[60])}</td><td>${cell(z[90])}</td></tr>`}).join('')}</tbody></table></div>
+  ${Object.keys(nm).map(k=>{const z=LTV[k];return `<tr><td>${nm[k]}</td><td>${z.n}</td><td>${cell(z[30],30)}</td><td>${cell(z[60],60)}</td><td>${cell(z[90],90)}</td></tr>`}).join('')}</tbody></table></div>
   <p class="note">Shopify orders by customer ID through December 13 (export of December 17); a window counts only when it has closed for the whole cohort. Margin of repeat orders from the cost model. With 3–6% of new customers buying again within two months and $3–10 of extra margin per customer, acquisition has to pay back on the first order; a post-purchase flow is the cheapest lever to change that.</p>`}
 function bridge(){const p=P[state.k];if(!p.prev)return '';const q=P[p.prev];
   const L=[['Product cost (LC)','lc',-1],['Shipping','ship',-1],['Pick &amp; pack','pp',-1],['Payment fees','fees',-1],['Shipping paid by customers','shipch',1]];
@@ -550,12 +549,38 @@ function acq(){
      {l:'Their 1st-order margin',f:(o,k)=>k==='aug'?'—':usd(o.fom),cls:'sub'},
      {l:'Left after CAC',f:(o,k)=>{if(k==='aug')return '—';const d=o.fom-adsSum(o,'spend')/o.newc_ads;return `<span class="${d>=0?'up':'down'}">${d>=0?'+':'−'}${usd(Math.abs(d))}</span>`},cls:'tot'}],
      '“All period” here is September 2 – December 13. Weekly new-customer counts are small (5–23), so read single weeks as a direction.')}</section>
-  <section class="card"><h2><span class="num">3</span>Repeat purchases</h2><p class="q">Does a new customer buy again — and how much does it add to what we can pay to acquire them?</p>${ltvTable()}</section>
-  <section class="card"><h2><span class="num">4</span>Google Brand vs PMax and Shopping</h2><p class="q">Brand mostly captures existing demand; PMax and Shopping should find new buyers</p>${s3}</section>
+  <section class="card"><details class="fold"><summary><h2><span class="num">3</span>Repeat purchases</h2><p class="q">Does a new customer buy again — and how much does it add to what we can pay to acquire them?</p></summary>${ltvTable()}</details></section>
+  <section class="card"><details class="fold"><summary><h2><span class="num">4</span>Google Brand vs PMax and Shopping</h2><p class="q">Brand mostly captures existing demand; PMax and Shopping should find new buyers</p></summary>${s3}</details></section>
   <section class="card" id="channels"><h2><span class="num">5</span>Where orders came from</h2><p class="q">Shares of orders and of dollars, side by side</p>${s4}</section>
-  <section class="card"><h2><span class="num">6</span>Campaign details (ad accounts)</h2><p class="q">For tuning campaigns, not for business decisions</p>${s5}</section>`;
+  <section class="card"><details class="fold"><summary><h2><span class="num">6</span>Campaign details (ad accounts)</h2><p class="q">For tuning campaigns, not for business decisions</p></summary>${s5}</details></section>`;
 }
 
+function devConv(){
+  const k=state.k,p=P[k],q=p.prev?P[p.prev]:null,same=q&&q.days===p.days;
+  const $=v=>usd(v),sgn=v=>`${v>=0?'+':'−'}${usd(Math.abs(v))}`;
+  const dUsd=(c,pr,cost)=>{if(pr==null||c==null)return '—';if(!same){const d=(c/p.days)/(pr/q.days)-1;return `<span class="${Math.abs(d)<0.005?'flat':(d>0)!==!!cost?'up':'down'}">${d>0?'+':'−'}${Math.abs(d*100).toFixed(1)}%<span class="s">per day</span></span>`}const d=c-pr;return `<span class="${Math.abs(d)<0.5?'flat':(d>0)!==!!cost?'up':'down'}">${d>0?'+':d<0?'−':''}${usd(Math.abs(d))}</span>`};
+  const dPP=(c,pr,cost)=>{if(pr==null||c==null)return '—';const v=(c-pr)*100;return `<span class="${Math.abs(v)<0.005?'flat':(v>0)!==!!cost?'up':'down'}">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(Math.abs(v)<0.1?2:1)} pp</span>`};
+  const per=(t,d)=>`<span class="per">${t}${d?` · ${d}`:''}</span>`;const pw=`${p.long}${q?` vs ${q.long}`:''}`;
+  // 5 Site Conversion by Device
+  const ph=p.funnel_dev.phone,dk=p.funnel_dev.desktop,al=[p.sessions,p.cart,p.chk,p.done];const cur=[ph,dk,al];
+  const qa=q?[q.funnel_dev.phone,q.funnel_dev.desktop,[q.sessions,q.cart,q.chk,q.done]]:null;
+  const cnt=(l,i)=>`<tr><td>${l}</td>${cur.map(a=>`<td>${int(a[i])}</td>${q?'<td></td>':''}`).join('')}</tr>`;
+  const rate=(l,a,b)=>{const d=a===3&&b===0?2:1;return `<tr class="tot"><td>${l}</td>${cur.map((v,j)=>`<td>${pct(v[a]/v[b],d)}</td>${q?`<td>${dPP(v[a]/v[b],qa[j][a]/qa[j][b])}</td>`:''}`).join('')}</tr>`};
+  const t5=`<div class="tw"><table><thead><tr><th>Shopify sessions · ${p.long}</th><th>Phone</th>${q?'<th>Δ</th>':''}<th>Desktop</th>${q?'<th>Δ</th>':''}<th>Whole site</th>${q?'<th>Δ</th>':''}</tr></thead><tbody>
+    ${cnt('Sessions',0)}${rate('Session → cart',1,0)}${cnt('Sessions with add to cart',1)}${rate('Cart → checkout',2,1)}${cnt('Sessions with checkout',2)}${rate('Checkout → purchase',3,2)}${cnt('Sessions with a purchase',3)}${rate('Session → purchase',3,0)}
+    <tr class="sub"><td>Same funnel by product category × device</td><td colspan="${q?6:3}" style="text-align:left">${NA} — Shopify sessions carry no product category; needs landing-page or product-view events</td></tr>
+</tbody></table></div>
+    <p class="note">Unit: Shopify sessions (whole site incl. tablets). Not comparable with the ${int(p.orders)} D2C orders in table 1, which include Shop app and manual orders.</p>`;
+  const sd=SD[k];
+  const chs=['Direct','Search'];
+  const cr=(a,i,j)=>a&&a[j]?a[i]/a[j]:null;
+  const t5b=`<h3 class="h3">The same funnel by traffic source · ${p.long}</h3><div class="tw"><table><thead><tr><th>Referrer source</th><th>Sessions<span class="s">phone · desktop</span></th><th>Session → cart<span class="s">phone · desktop</span></th><th>Cart → checkout<span class="s">phone · desktop</span></th><th>Session → purchase<span class="s">phone · desktop</span></th></tr></thead><tbody>
+    ${chs.map(c=>{const ph=sd['phone|'+c],dk=sd['desktop|'+c];if(!ph&&!dk)return '';const f=(i,j,d)=>`${ph&&ph[j]?pct(ph[i]/ph[j],d):'—'} · ${dk&&dk[j]?pct(dk[i]/dk[j],d):'—'}`;
+      return `<tr><td>${c}</td><td>${int(ph?ph[0]:0)} · ${int(dk?dk[0]:0)}</td><td>${f(1,0,1)}</td><td>${f(2,1,0)}</td><td>${f(3,0,2)}</td></tr>`}).join('')}</tbody></table></div>
+    <p class="note">Shopify sessions (human, excl. China) by device and referrer source, the same filter as the table above. Social, email and paid-tagged sources are left out: too few sessions (under 5% of the total). If phone trails desktop inside the same source, the gap is not explained by a different traffic mix.</p>`;
+  const s5=`${p.label}: ${pct(ph[1]/ph[0])} of phone sessions added to cart vs ${pct(dk[1]/dk[0])} on desktop; after checkout started, ${pct(ph[3]/ph[2])} of phone sessions and ${pct(dk[3]/dk[2])} of desktop sessions purchased.`;
+  return `<div class="perline">${per(pw)}</div>${t5}${t5b}<p class="say">${s5}</p>`;
+}
 /* ---------- 4. Site ---------- */
 function site(){
   const p=P[state.k];
@@ -599,12 +624,12 @@ function site(){
   <p class="note">“As reported” is the funnel used in the overview and in section 2 below: human sessions, excl. China.${p.days<=7?` Weekly purchase counts are small (phone ${mp.clean[3]}, desktop ${md.clean[3]} in this week), so one order moves the weekly rate noticeably; read the monthly and whole-period columns first.`:``}</p>`;
   const R=(dev,f,a,b)=>(o,k)=>{const v=MS[k][dev][f];return v[b]?pct(v[a]/v[b],2):'—'};
   const RR=(f,a,b)=>(o,k)=>{const x=MS[k].phone[f],y=MS[k].desktop[f];return pct((x[a]/x[b])/(y[a]/y[b]),0)};
-  const m3=series('Phone vs desktop by period',[
+  const m3='<details class="fold"><summary><span class="fh">Phone and desktop by period</span></summary>'+series('Phone vs desktop by period',[
     {h:'Session → purchase'},{l:'Phone, as reported',f:R('phone','rep',3,0)},{l:'Phone, shopping sessions',f:R('phone','clean',3,0),cls:'tot'},{l:'Desktop, as reported',f:R('desktop','rep',3,0)},{l:'Desktop, shopping sessions',f:R('desktop','clean',3,0),cls:'tot'},
     {l:'Phone as % of desktop, as reported',f:RR('rep',3,0)},{l:'Phone as % of desktop, shopping sessions',f:RR('clean',3,0),cls:'tot'},
     {h:'Session → cart'},{l:'Phone as % of desktop, as reported',f:RR('rep',1,0)},{l:'Phone as % of desktop, shopping sessions',f:RR('clean',1,0),cls:'tot'},
     {h:'What was removed from phone sessions'},{l:'Warranty registration',f:(o,k)=>pct(MS[k].phone.warr[0]/MS[k].phone.all[0])},{l:'Order tracking and order status',f:(o,k)=>pct(MS[k].phone.ord[0]/MS[k].phone.all[0])},{l:'Bots, China, Ukraine',f:(o,k)=>{const q=MS[k].phone;return pct((q.bot[0]+q.cn[0]+q.ua[0])/q.all[0])}}],
-    'Phone gap after the clean-up is smaller but still large: on shopping sessions a phone buys at about two thirds of the desktop rate over the whole period.');
+    'Phone gap after the clean-up is smaller but still large: on shopping sessions a phone buys at about two thirds of the desktop rate over the whole period.')+'</details>';
   const X=XD;
   const m4=`<h3 class="h3">The same customer on different devices · August 1 – December 6</h3><div class="tw"><table><thead><tr><th>Shopify sessions linked to a known customer</th><th>Customers</th><th>Note</th></tr></thead><tbody>
     <tr><td>Customers with sessions linked to their customer record</td><td>${int(X.customers)}</td><td>signed in, came from an email link or reached checkout</td></tr>
@@ -617,28 +642,20 @@ function site(){
   </tbody></table></div>
   <p class="note">Shopify links a session to a customer only when it knows who the visitor is: after sign-in, an email link or checkout. Anonymous browsing on another device is not linked, so these counts are a lower bound. Shopify has no visitor ID across devices; order-level customer journeys do not show the device.</p>`;
   const jc=(f,lbl,cls,fmt)=>`<tr class="${cls||''}"><td>${lbl}</td>${['mobile','desktop','all'].map(d=>{const o=JR[d];return `<td>${fmt?fmt(o):`${o[f]}<span class="s">${pct(o[f]/(o.n-o.m0),0)}</span>`}</td>`}).join('')}</tr>`;
-  const m5=`<h3 class="h3">Visits before the purchase · order card “Conversion” · orders August 1 – December 6</h3><div class="tw"><table><thead><tr><th>Online store orders above $0</th><th>Bought on the phone</th><th>Bought on desktop</th><th>All online orders<span class="s">incl. tablet and device unknown</span></th></tr></thead><tbody>
+  const m5=`<details class="fold"><summary><span class="fh">Visits before the purchase · orders August 1 – December 6</span></summary><div class="tw"><table><thead><tr><th>Online store orders above $0</th><th>Bought on the phone</th><th>Bought on desktop</th><th>All online orders<span class="s">incl. tablet and device unknown</span></th></tr></thead><tbody>
     ${jc('n','Orders','tot',o=>int(o.n))}
     ${jc('m0','… no visit data','sub',o=>o.m0)}
     ${jc('m1','1 visit')}${jc('m2_3','2–3 visits')}${jc('m4_9','4–9 visits')}${jc('m10','10+ visits')}
     ${jc('','Median / average visits','tot',o=>`${o.medM} / ${o.avgM.toFixed(1)}`)}
     ${jc('d1','Bought within a day of the first visit')}${jc('d2_7','… in 2–7 days')}${jc('d8_30','… in 8–30 days')}
   </tbody></table></div>
-  <p class="note">From each order’s customer journey (the “Sessions: N sessions over N days” line in the order card), pulled for all ${int(JR.all.n)} online store orders. Shopify counts visits of the browser that placed the order, over at most 30 days, so visits from another device are not in the count. Purchase device = the device of the session in which this customer completed checkout on the order day (known for ${JR.mobile.n+JR.desktop.n} orders plus 11 on tablets). Shares are of orders with visit data.</p>`;
+  <p class="note">From each order’s customer journey (the “Sessions: N sessions over N days” line in the order card), pulled for all ${int(JR.all.n)} online store orders. Shopify counts visits of the browser that placed the order, over at most 30 days, so visits from another device are not in the count. Purchase device = the device of the session in which this customer completed checkout on the order day (known for ${JR.mobile.n+JR.desktop.n} orders plus 11 on tablets). Shares are of orders with visit data.</p></details>`;
   const m0say=`${p.label}: ${pct(mp.warr[0]/mp.all[0])} of phone sessions were warranty registrations and ${pct(mp.ord[0]/mp.all[0])} order tracking, against ${pct(md.warr[0]/md.all[0])} and ${pct(md.ord[0]/md.all[0])} on desktop. On shopping sessions the phone converts at ${pct(cr(mp.clean,3,0),2)} vs ${pct(cr(md.clean,3,0),2)} on desktop — ${pct(cr(mp.clean,3,0)/cr(md.clean,3,0),0)} of the desktop rate (as reported: ${pct(cr(mp.rep,3,0)/cr(md.rep,3,0),0)}). Few customers start on the phone and finish on desktop, and phone buyers need no more visits than desktop buyers (median ${JR.mobile.medM} on both), so the gap is not explained by device switching or a longer path.`;
   const s0=m1+m2+m3+m4+m5;
   return `
   <section class="card"><h2><span class="num">1</span>Mobile conversion without warranty and bot traffic · ${p.long}</h2><p class="q">Phones bring service visits — warranty registration and order tracking — that are not shopping. Remove them and bots, then compare phone and desktop again.</p>${s0}<p class="say">${m0say}</p>${mlink('mobile')}</section>
-  <section class="card"><h2><span class="num">2</span>One funnel for phone and desktop · ${p.long}</h2><p class="q">Sessions → cart → checkout → purchase</p>${s1}</section>
-  <section class="card"><h2><span class="num">3</span>Conversion by period</h2><p class="q">Which change can bring more purchases from the traffic we already have?</p>${s2}</section>
-  <section class="card"><h2><span class="num">4</span>Affected product pages</h2><p class="q">Mobile pages where the first Add to cart tap was blocked although a variant was shown as selected (Clarity, last 30 days to December 4)</p>
-    <div class="tw"><table class="txt"><thead><tr><th>Product page</th><th>What was seen</th><th>Add-to-cart attempts</th><th>Successful adds</th></tr></thead><tbody>
-    <tr><td>Bristol soap dispenser</td><td>Reproduced on the live site; repeated taps in a recording</td><td>${NA}</td><td>${NA}</td></tr>
-    <tr><td>Davidson faucet</td><td>Three blocked taps, then a variant tap and an add</td><td>${NA}</td><td>${NA}</td></tr>
-    <tr><td>Hart</td><td>Blocked tap, variant tap, add</td><td>${NA}</td><td>${NA}</td></tr>
-    <tr><td>Elan E-Class (from Google Shopping, variant in the link)</td><td>Variant had to be chosen again</td><td>${NA}</td><td>${NA}</td></tr></tbody></table></div>
-    <p class="note">Attempts and successful adds per page need separate blocked / successful add-to-cart events.</p></section>
-  <section class="card"><h2><span class="num">5</span>What the Clarity recordings show</h2><p class="q">Mobile, last 30 days, checked December 3–4</p>${s3}</section>
+  <section class="card"><h2><span class="num">2</span>Site conversion by device · ${p.long}</h2><p class="q">Sessions → cart → checkout → purchase on phone and desktop, compared with the previous period</p>${devConv()}${mlink('conversion')}</section>
+  <section class="card"><details class="fold"><summary><h2><span class="num">3</span>What the Clarity recordings show</h2><p class="q">Mobile, last 30 days, checked December 3–4</p></summary>${s3}</details></section>
 `;
 }
 
