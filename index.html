@@ -112,7 +112,7 @@ footer{font-size:12px;color:var(--mut);margin-top:24px}
 <header class="top">
   <div>
     <h1>VIGO · D2C performance</h1>
-    <div class="sub">vigoindustries.com, D2C excluding 9 B2B orders · data <b>August 1 – December 20, 2026</b> · data updated <b>December 22</b>, decisions <b>December 22, 2026</b> · v2 draft</div>
+    <div class="sub">vigoindustries.com · <b>D2C only: 9 B2B orders ($5.1K) are not counted in any number</b> · data <b>August 1 – December 20, 2026</b> · data updated <b>December 22</b>, decisions <b>December 22, 2026</b> · v2 draft</div>
   </div>
   <div class="links"><a href="ru/">RU</a><a href="calendar/">Marketing calendar Dec – Feb →</a><a href="methodology.html">Methodology and metric checks →</a><a href="https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/analytics/en/">Previous version (v1) →</a></div>
 </header>
@@ -157,6 +157,7 @@ function delta(cur,prev,mode){ // mode: 'pct' relative, 'pp' percentage points
 }
 function roasPill(r,be){if(r==null)return '—';const c=r>=be?'p-g':r>=be*0.85?'p-a':'p-r';return `<span class="pill ${c}">${x(r)}</span>`}
 
+const B2BO={"aug": [["2523", 240.63], ["2618", 424.9]], "sep": [["2809", 1199.43], ["2817", 1384.2]], "oct": [["3048", 189.9]], "n2": [["3180", 1131.01], ["3186", 139.8]], "n6": [["3517", 44.9]], "n7": [["3592", 344.9]]};
 function renderPeriods(){
   const el=$('#periods');el.querySelectorAll('.chip').forEach(c=>c.remove());
   KEYS.forEach(k=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=P[k].label;b.setAttribute('aria-pressed',k===state.k);el.appendChild(b)});
@@ -164,6 +165,7 @@ function renderPeriods(){
   if(p.prev)t+=` · compared with ${P[p.prev].long}${p.days!==P[p.prev].days?' (per day, periods differ in length)':''}`;
   if(state.k==='oct')t+=' · *October here includes November 1; calendar months need a new Shopify export';
   if(state.tab==='acq'&&state.k==='all')t+=' · ad payback uses September 2 – December 20 (no reconciliation for August)';
+  {const b=state.k==='all'?Object.values(B2BO).flat():(B2BO[state.k]||[]);if(b.length)t+=` · <b>B2B not counted:</b> ${b.map(x=>'#'+x[0]).join(', ')} (${usd(b.reduce((a,x)=>a+x[1],0))})`;}
   $('#pnote').innerHTML=t;
 }
 
