@@ -192,17 +192,19 @@ function aiv(){
   const inTop=A.queries.filter(r=>r[1]>0).length;
   const CHAT=['ChatGPT','Gemini','Copilot'], AG=['Meta AI'], S=(m,K,i)=>K.reduce((t,c)=>t+m[c][i],0);
   const tot={}; [...CHAT,...AG].forEach(c=>tot[c]=[0,1,2].map(i=>A.months.reduce((t,m)=>t+m[1][c][i],0)));
-  const mrow=(name,m,b)=>`<tr${b?B:''}><td>${name}</td><td>${S(m,CHAT,0).toLocaleString('en-US')}</td><td>${S(m,CHAT,1)}</td><td>${$$(S(m,CHAT,2))}</td><td>${$$(m.ChatGPT[2])}</td><td>${S(m,AG,1)||'—'}</td><td>${S(m,AG,2)?$$(S(m,AG,2)):'—'}</td><td>${$$(S(m,CHAT,2)+S(m,AG,2))}</td></tr>`;
+  const cl=v=>(v[1]||v[2])?`${$$(v[2])}<span class="s">${v[1]} ${v[1]===1?'order':'orders'}${v[0]?' · '+v[0].toLocaleString('en-US')+' visits':''}</span>`:(v[0]?`—<span class="s">${v[0].toLocaleString('en-US')} visits</span>`:'—');
+  const mrow=(name,m,b)=>{const ct=[0,1,2].map(i=>S(m,CHAT,i)), at=[0,1,2].map(i=>S(m,AG,i)); return `<tr${b?B:''}><td>${name}</td><td>${cl(m.ChatGPT)}</td><td>${cl(m.Copilot)}</td><td>${cl(m.Gemini)}</td><td>${cl(ct)}</td><td>${cl(m['Meta AI'])}</td><td>${$$(ct[2]+at[2])}<span class="s">${ct[1]+at[1]} orders</span></td></tr>`};
   const mo=A.months.map(r=>mrow(r[0],r[1])).join('')+mrow('August 1 – December 23',tot,1);
   const g=A.gaps.map((r,i)=>`<li style="margin:6px 0"><b>${r[0]}.</b> ${r[1]}</li>`).join('');
   const a=A.actions.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
   return `<style>.lt td,.lt th{text-align:left!important}</style><section class="card"><h2><span class="num">1</span>How AI channels sell VIGO</h2><p class="q">Last 30 days to ${A.asof}: ${$$(allS)} from AI. Chats ${$$(cT[6])}, agents ${$$(aT[6])} (Shopify Agentic Storefronts)</p>
+  <h3 style="margin:14px 0 6px">Last 30 days</h3>
   <div class="tw"><table><thead><tr><th>Channel</th><th>Visits to the site<span class="s">vs previous 30 days</span></th><th>Orders</th><th>Sales</th></tr></thead><tbody>${ch}</tbody></table></div>
   <p class="note"><b>Chats</b>: Shopify counts an order when the shopper came from the AI and later bought on the site, so this is wider than the “AI assistants” channel on the Acquisition tab, which counts only the last visit before the order. <b>Agents</b>: ChatGPT, Copilot and Gemini have no orders placed inside them yet. The Shop app is not counted: Shopify lists it with these channels, but its orders are ordinary purchases in the app and Shop Campaigns ads, so it is on the Acquisition tab.</p>
-  <h3 style="margin:18px 0 6px">By month</h3><p class="q">Calendar months, chats and agents (Shopify Agentic Storefronts)</p>
-  <div class="tw"><table><thead><tr><th rowspan="2">Month</th><th colspan="4" style="text-align:center">Chats: order on the site</th><th colspan="2" style="text-align:center">Agents: order inside the AI</th><th rowspan="2">All AI sales</th></tr>
-  <tr><th>Visits</th><th>Orders</th><th>Sales</th><th>of which ChatGPT</th><th>Orders</th><th>Sales</th></tr></thead><tbody>${mo}</tbody></table></div>
-  <p class="note">Other chats: Gemini $450 (1 order, September); Copilot $1,160 (1 order, October) and $38 (1 order, November). Agents: Meta AI and Muse only. December runs to December 23.</p></section>
+  <h3 style="margin:18px 0 6px">By month</h3><p class="q">The same channels by calendar month (Shopify Agentic Storefronts)</p>
+  <div class="tw"><table><thead><tr><th rowspan="2">Month</th><th colspan="4" style="text-align:center">Chats: order on the site</th><th style="text-align:center">Agents: order inside the AI</th><th rowspan="2">All AI channels</th></tr>
+  <tr><th>ChatGPT</th><th>Microsoft Copilot</th><th>Google AI Mode and Gemini</th><th>Chats total</th><th>Meta AI and Muse</th></tr></thead><tbody>${mo}</tbody></table></div>
+  <p class="note">Each cell: sales, then orders and visits to the site. December runs to December 23.</p></section>
   <section class="card"><h2><span class="num">2</span>Where agents show our products</h2><p class="q">Shopify Catalog search (what ChatGPT, Copilot, Gemini, Meta AI and the Shop app draw from), United States, checked ${A.asof}: VIGO in the top 10 for ${inTop} of ${A.queries.length} searches</p>
   <div class="tw"><table class="lt"><thead><tr><th>Search</th><th>VIGO in the top 10</th><th>VIGO product shown first or closest</th></tr></thead><tbody>${q}</tbody></table></div>
   <p class="note"><b>Recent searches where VIGO products appeared</b> (Shopify): ${A.seen.map(x=>'“'+x+'”').join(', ')}. <b>Related searches in the category</b>: ${A.related.map(x=>'“'+x+'”').join(', ')}.</p></section>
